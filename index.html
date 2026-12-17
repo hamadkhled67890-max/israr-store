@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISRĀR Caps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--fs-xs:12px;--fs-sm:14px;--fs-md:16px;--fs-lg:18px;--fs-h3:clamp(18px,1.6vw,21px);--fs-h2:clamp(28px,3.2vw,40px);--fs-h1:clamp(34px,4.4vw,52px);--fs-num:clamp(56px,7vw,96px);--sp:clamp(64px,8vw,112px);--bg:#F5F5F3;--paper:#FFFFFF;--ink:#0A0A0A;--mute:#6B6B68;--line:#DCDCD8;--soft:#ECECE8;--dark:#0A0A0A;--f:'Montserrat','IBM Plex Sans Arabic',system-ui,sans-serif;--fa:'IBM Plex Sans Arabic','Montserrat',system-ui,sans-serif;--w:1240px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fa);overflow-x:clip}
+html[lang=en] body{font-family:var(--f)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.lat{font-family:'Montserrat',sans-serif}
+.lbl{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.32em;text-transform:uppercase;font-weight:500}
+.muted{color:var(--mute)}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.1}
+h2{font-size:var(--fs-h2);letter-spacing:-.005em}h1{font-size:var(--fs-h1)}p{max-width:62ch}
+.lbl{font-size:11px!important}
+p{margin:0}
+
+/* signature row */
+.sig{display:inline-flex;align-items:center;gap:clamp(12px,1.4vw,18px);font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.3em;font-weight:500;direction:ltr}
+.sig svg{width:40px;height:22px}.sig span{margin-right:-.3em}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;background:var(--ink);color:#fff;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:background .25s,color .25s}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}
+.btn.light:hover{background:transparent;color:#fff}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.link{border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* top bar + header */
+.bar{background:var(--dark);color:#fff;font-size:13px;text-align:center;padding:9px 16px}
+.bar b{font-weight:600}
+header.hd{position:sticky;top:0;z-index:40;background:rgba(245,245,243,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;gap:16px;position:relative}
+.hd .home{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.nav{display:flex;gap:28px;font-size:14px}
+.nav a{padding:6px 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav a.on{border-color:var(--ink)}
+.tools{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.ib{width:44px;height:44px;display:grid;place-items:center;position:relative}
+.ib svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.5}
+.cnt{position:absolute;top:5px;inset-inline-end:3px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:#fff;font:600 10px/18px 'Montserrat';text-align:center;padding:0 4px}
+.cnt:empty{display:none}
+.lang{font:600 12px 'Montserrat';letter-spacing:.12em;height:44px;padding:0 10px}
+.burger{display:none}
+@media(max-width:900px){.nav{display:none}.burger{display:grid}}
+@media(max-width:600px){.tools .lang,.tools a.ib{display:none}.hd .sig{gap:9px;font-size:11px;letter-spacing:.22em}.hd .sig span{margin-right:-.22em}.hd .sig svg{width:30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card h3{font-size:13px}.card .info span.muted{font-size:12px!important}}
+
+/* mobile menu, drawers, modals */
+.scrim{position:fixed;inset:0;background:rgba(10,10,10,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100%);background:var(--bg);z-index:70;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .4s var(--ease)}
+[dir=rtl] .drawer{transform:translateX(-105%)}
+.drawer.left{inset-inline-end:auto;inset-inline-start:0;transform:translateX(-105%)}
+[dir=rtl] .drawer.left{transform:translateX(105%)}
+.drawer.on{transform:none!important}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
+.db{flex:1;overflow:auto;padding:8px 24px}
+.df{padding:20px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
+.mnav a{display:block;font-size:24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;pointer-events:none;opacity:0;transition:opacity .25s}
+.modal.on{opacity:1;pointer-events:auto}
+.mbox{background:var(--bg);width:min(720px,100%);max-height:88vh;overflow:auto;padding:clamp(20px,4vw,40px);position:relative}
+.mbox .x{position:absolute;top:10px;inset-inline-end:10px}
+
+/* cart line */
+.ln{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.ln img{width:84px;height:104px;object-fit:cover;background:var(--soft)}
+.ln h4{margin:0;font-size:15px;font-weight:600}
+.qty{display:inline-flex;border:1px solid var(--line);margin-top:10px}
+.qty button{width:36px;height:36px}
+.qty span{width:30px;display:grid;place-items:center;font:500 14px 'Montserrat'}
+.rm{font-size:13px;color:var(--mute);text-decoration:underline;margin-top:8px}
+.prog{height:3px;background:var(--line);margin-top:8px}
+.prog i{display:block;height:100%;background:var(--ink);transition:width .4s}
+.row{display:flex;justify-content:space-between;gap:12px}
+.price{font-family:'Montserrat',sans-serif;font-weight:500;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;background:#111;color:#fff;min-height:min(86vh,820px);display:grid;place-items:center;overflow:hidden;text-align:center}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) contrast(1.05);transform:scale(1.04);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.12) translateX(-2%)}}
+.hero .in{position:relative;padding:60px 16px;display:grid;justify-items:center;gap:22px}
+.hero .logo{width:clamp(190px,24vw,300px)}
+.hero .tag{margin-top:8px;font:300 clamp(13px,1.6vw,17px)/1 'Montserrat';letter-spacing:.6em;margin-inline-start:.6em}
+.hero .sub{font-size:var(--fs-lg);font-weight:300}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.hero .meta{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:space-between;padding:0 clamp(16px,4vw,40px);font:500 12px 'Montserrat';letter-spacing:.06em;opacity:.85;direction:ltr}
+@media(max-width:600px){.hero .meta span:nth-child(2),.hero .meta span:nth-child(3){display:none}}
+
+/* editorial word row */
+.words{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;font:600 var(--fs-lg) 'Montserrat';direction:ltr}
+.ed{padding:var(--sp) 0;text-align:center}
+.ed .wrap{max-width:880px;display:grid;gap:28px;justify-items:center}
+.ed p.big{font-size:clamp(18px,1.8vw,22px);line-height:1.8;font-weight:300}
+
+/* section head */
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.sh .lbl{display:block;margin-bottom:12px;color:var(--mute)}
+section.s{padding:var(--sp) 0}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:clamp(14px,2vw,24px)}
+.card{display:block;position:relative}
+.card .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--soft)}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),opacity .5s}
+.card .ph img.b{opacity:0}
+.card:hover .ph img.a{transform:scale(1.05)}
+.card:hover .ph img.b{opacity:1}
+.card .badge{position:absolute;top:12px;inset-inline-start:12px;background:var(--bg);font:600 11px 'Montserrat';letter-spacing:.18em;padding:6px 10px;text-transform:uppercase}
+.card .heart{position:absolute;top:6px;inset-inline-end:6px}
+.card .info{padding:14px 2px 0;display:grid;gap:4px}
+.card h3{font-size:15px;font-weight:600;line-height:1.35}
+.sw{display:flex;gap:8px;margin-top:6px}
+.sw i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:block}
+.heart svg{fill:none}
+.heart.on svg{fill:var(--ink)}
+
+/* craft band */
+.craft{background:var(--dark);color:#fff}
+.craft .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(56px,8vw,100px);padding-bottom:clamp(56px,8vw,100px)}
+.craft video{width:100%;aspect-ratio:1;object-fit:cover}
+.craft .num{font:200 var(--fs-num)/1 'Montserrat';letter-spacing:-.02em;direction:ltr}
+.craft .t{display:grid;gap:22px}
+.craft p{color:#BDBDB8;font-size:var(--fs-md);max-width:46ch}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #333}
+.specs div{padding:16px 0;border-bottom:1px solid #333}
+.specs b{display:block;font:500 11px 'Montserrat';letter-spacing:.2em;text-transform:uppercase;color:#8d8d88;margin-bottom:4px}
+@media(max-width:800px){.craft .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* split story */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper)}
+.split>img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.split .t{padding:clamp(32px,6vw,88px);display:grid;align-content:center;gap:24px}
+.split .t p{font-size:var(--fs-md);max-width:48ch}
+@media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* service row */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.svc div{padding:28px clamp(12px,2vw,28px);border-inline-start:1px solid var(--line);display:grid;gap:6px}
+.svc div:first-child{border-inline-start:0}
+.svc h4{margin:0;font-size:15px}
+.svc p{font-size:14px;color:var(--mute)}
+.svc svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.4;margin-bottom:6px}
+@media(max-width:800px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.svc div:nth-child(3){border-inline-start:0}.svc div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* film */
+.film{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(24px,5vw,72px);align-items:center}
+.film video{width:100%;max-width:420px;aspect-ratio:9/16;object-fit:cover;background:#000;justify-self:center}
+@media(max-width:800px){.film{grid-template-columns:minmax(0,1fr)}}
+
+/* newsletter */
+.news{background:var(--dark);color:#fff;text-align:center}
+.news .wrap{display:grid;justify-items:center;gap:20px;padding-top:80px;padding-bottom:80px}
+.news form{display:flex;width:min(520px,100%);border-bottom:1px solid #fff}
+.news input{flex:1;background:none;border:0;padding:14px 4px;font-size:16px;color:#fff}
+.news input::placeholder{color:#8d8d88}
+.news button{font:600 12px 'Montserrat';letter-spacing:.24em;padding:0 8px;min-height:48px}
+
+/* footer */
+footer{background:var(--bg);border-top:1px solid var(--line);padding-top:64px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.fbrand{display:grid;justify-items:center;text-align:center;gap:14px;padding:40px 0 48px;border-top:1px solid var(--line)}.fbrand img{width:130px}.fbrand .pay{justify-content:center;margin-top:4px}
+.fg h5{margin:0 0 14px;font:600 12px 'Montserrat';letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.fg a{display:block;padding:5px 0;font-size:15px}
+.fg a:hover{text-decoration:underline}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pay span{border:1px solid var(--line);padding:5px 10px;font:600 11px 'Montserrat';letter-spacing:.06em;background:var(--paper)}
+.fmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px 0;margin-top:48px;border-top:1px solid var(--line);font:500 12px 'Montserrat';direction:ltr}
+.note{font-size:13px;color:var(--mute);text-align:center;padding:0 0 28px}
+@media(max-width:800px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* page head */
+.ph1{padding:clamp(48px,7vw,88px) 0 clamp(28px,4vw,44px);text-align:center;display:grid;justify-items:center;gap:16px;border-bottom:1px solid var(--line)}
+.ph1 h1{font-size:var(--fs-h1)}
+.ph1 p{max-width:56ch;color:var(--mute)}
+.crumbs{font-size:13px;color:var(--mute);padding:18px 0}
+.crumbs a:hover{text-decoration:underline}
+
+/* shop toolbar */
+.tb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:20px 0 28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 16px;border:1px solid var(--line);font-size:14px;background:var(--paper)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+select.sel{min-height:44px;border:1px solid var(--line);background:var(--paper);padding:0 14px;font-size:16px}
+
+/* product page */
+.pdp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding-bottom:72px}
+.gal{display:grid;gap:12px;align-self:start}
+.main{position:relative;aspect-ratio:4/5;background:var(--soft);overflow:hidden;cursor:zoom-in}
+.main img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.main.z img{transform:scale(1.9)}
+.thumbs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.thumbs button{flex:none;width:84px;aspect-ratio:4/5;scroll-snap-align:start;opacity:.55;border:1px solid transparent}
+.thumbs button.on{opacity:1;border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.buy{position:sticky;top:96px;align-self:start;display:grid;gap:22px}
+.buy h1{font-size:var(--fs-h2)}
+.buy .price{font-size:22px}
+.opt h6{margin:0 0 10px;font-size:14px;font-weight:500;display:flex;justify-content:space-between}
+.colors{display:flex;gap:12px;flex-wrap:wrap}
+.colors button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid transparent}
+.colors button i{width:32px;height:32px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.colors button.on{border-color:var(--ink)}
+.size{display:flex;gap:10px;flex-wrap:wrap}
+.size .pill{white-space:nowrap;display:inline-flex!important;align-items:center;gap:6px;min-height:44px;padding:0 18px;display:grid;place-items:center;border:1px solid var(--ink);font-size:14px}
+.acc{border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:500;display:flex;justify-content:space-between}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:'+';font:300 22px/1 'Montserrat'}
+.acc details[open] summary::after{content:'−'}
+.acc .c{padding:0 0 20px;color:#3a3a38;font-size:15px}
+.acc ul{margin:0;padding-inline-start:18px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.perks{display:grid;gap:8px;font-size:14px;color:#3a3a38}
+.perks div{display:flex;gap:10px;align-items:center}
+.perks svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.5;flex:none}
+.sticky-buy{display:none}
+@media(max-width:900px){.pdp{grid-template-columns:minmax(0,1fr)}.buy{position:static}
+.sticky-buy{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:35;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center;transform:translateY(110%);transition:transform .3s}
+.sticky-buy.on{transform:none}.sticky-buy .btn{flex:1}}
+
+/* text pages */
+.prose{max-width:720px;margin:0 auto;padding:56px 0 var(--sp);display:grid;gap:22px;font-size:var(--fs-lg);line-height:1.8}
+.prose>.sig{justify-self:center}.mood.clar,.mood.drop{padding-top:calc(var(--sp) + 24px)}
+.prose h2{font-size:var(--fs-h3);margin-top:18px}
+.prose ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+table.t{width:100%;border-collapse:collapse;font-size:15px;background:var(--paper)}
+.t th,.t td{padding:14px;border-bottom:1px solid var(--line);text-align:start}
+.t th{font:600 12px 'Montserrat';letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps div{background:var(--paper);padding:22px;display:grid;gap:6px}
+.steps b{font:300 34px/1 'Montserrat'}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* forms */
+.fld{display:grid;gap:6px}
+.fld label{font-size:13px;color:var(--mute)}
+.fld input,.fld select,.fld textarea{width:100%;min-height:50px;border:1px solid var(--line);background:var(--paper);padding:12px 14px;font-size:16px;border-radius:0}
+.fld textarea{min-height:130px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
+.fld.err input,.fld.err select{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.fld small{color:var(--ink);font-size:12px;display:none}.fld.err small{display:block}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.phone{display:flex}.phone span{display:grid;place-items:center;padding:0 12px;border:1px solid var(--line);border-inline-end:0;background:var(--soft);font:500 14px 'Montserrat';direction:ltr}
+.phone input{direction:ltr;text-align:start}
+
+/* checkout */
+.co{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding:32px 0 88px}
+.co .sum{background:var(--paper);padding:28px;align-self:start;position:sticky;top:96px;display:grid;gap:14px}
+.stp{display:flex;gap:8px;margin-bottom:28px;font-size:13px;flex-wrap:wrap}
+.stp span{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.stp span b{width:26px;height:26px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font:600 12px 'Montserrat'}
+.stp span.on{color:var(--ink)}.stp span.on b{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stp i{width:24px;height:1px;background:var(--line);align-self:center}
+.opts{display:grid;gap:10px}
+.opt2{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+.opt2:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt2 input{accent-color:#0a0a0a;width:18px;height:18px}
+.opt2 .g{flex:1;display:grid}
+.opt2 small{color:var(--mute)}
+.code{display:flex;gap:8px}.code input{flex:1;min-height:46px;border:1px solid var(--line);padding:0 12px;font-size:16px;background:var(--bg)}
+.code button{padding:0 16px;border:1px solid var(--ink);font-size:14px}
+@media(max-width:900px){.co{grid-template-columns:minmax(0,1fr)}.co .sum{position:static;order:-1}}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;padding:40px 0 88px}
+.faq h3{font:600 12px 'Montserrat';letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin:36px 0 6px}
+
+/* toast + search */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,200%);background:var(--ink);color:#fff;padding:14px 22px;z-index:90;font-size:14px;transition:transform .35s var(--ease);display:flex;gap:16px;align-items:center;max-width:calc(100% - 32px)}
+.toast:not(.on){visibility:hidden}.toast.on{transform:translate(-50%,0)}
+.toast a{text-decoration:underline;white-space:nowrap}
+.srch{position:fixed;top:0;left:0;right:0;z-index:75;background:var(--bg);padding:24px 0 32px;transform:translateY(-105%);transition:transform .35s var(--ease)}
+.srch.on{transform:none}
+.srch input{width:100%;border:0;border-bottom:1px solid var(--ink);background:none;font-size:clamp(22px,3vw,32px);padding:10px 0}
+.srch input:focus{outline:none}
+.sres{display:grid;gap:4px;margin-top:16px}
+.sres a{display:flex;gap:14px;align-items:center;padding:8px 0}
+.sres img{width:52px;height:64px;object-fit:cover}
+
+.empty{text-align:center;padding:64px 0;display:grid;gap:18px;justify-items:center}
+.done{text-align:center;padding:72px 0 96px;display:grid;justify-items:center;gap:20px}
+.done .ok{width:72px;height:72px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.done .ok svg{width:34px;stroke:#fff;fill:none;stroke-width:2}
+.track{display:grid;gap:0;max-width:520px;margin:28px auto 0;text-align:start}
+.track div{display:grid;grid-template-columns:22px 1fr;gap:14px;padding-bottom:22px;position:relative}
+.track div::before{content:'';width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);margin-top:6px;background:var(--bg)}
+.track div.on::before{background:var(--ink)}
+.track div:not(:last-child)::after{content:'';position:absolute;inset-inline-start:6px;top:22px;bottom:2px;width:1px;background:var(--line)}
+
+/* ---- mood scenes (Rise / Focus / Speed / Clarity) ---- */
+.mood{position:relative;background:#050505;color:#fff;overflow:hidden;isolation:isolate}
+.mood .bl{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.55) 35%,transparent 70%);filter:blur(28px);opacity:.6;z-index:-1;animation:float 14s ease-in-out infinite alternate}
+.mood .bl:nth-child(2){animation-duration:19s;animation-direction:alternate-reverse}
+.mood .bl:nth-child(3){animation-duration:23s}
+@keyframes float{to{transform:translate(9%,-7%) scale(1.18)}}
+.mood .sk{position:absolute;inset:0;z-index:-1}
+.mood .sk i{position:absolute;height:2px;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:streak linear infinite;transform:translateX(-120%)}
+@keyframes streak{to{transform:translateX(320%)}}
+.mood .grain{position:absolute;inset:0;z-index:-1;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mcorner{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;font:500 11px 'Montserrat';letter-spacing:.24em;direction:ltr;opacity:.85}
+.mtag{font:300 clamp(12px,1.4vw,15px)/1 'Montserrat';letter-spacing:.5em;margin-inline-start:.5em}
+
+/* hero slides */
+.hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s var(--ease)}
+.hero .slide.on{opacity:1}
+.hero .slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) contrast(1.05);animation:drift 18s ease-in-out infinite alternate}
+.hero .tagx{display:grid;justify-items:center;gap:12px;min-height:56px}
+.hero .tagx>*{transition:opacity .6s}
+.hdots{position:absolute;bottom:60px;left:0;right:0;display:flex;justify-content:center;gap:22px;direction:ltr}
+.hdots button{font:500 11px 'Montserrat';letter-spacing:.24em;color:#fff;opacity:.45;padding:12px 0;border-bottom:1px solid transparent;min-height:44px}
+.hdots button.on{opacity:1;border-color:#fff}
+
+/* speed marquee */
+.speed{height:120px;display:flex;align-items:center}
+.mq span{flex:none}.mq{display:flex;width:max-content;gap:56px;white-space:nowrap;direction:ltr;animation:mq 28s linear infinite;font:300 clamp(18px,2.4vw,28px) 'Montserrat';letter-spacing:.42em;direction:ltr}
+.mq span:nth-child(even){font-family:'IBM Plex Sans Arabic';letter-spacing:0;font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* mirrored second-language line */
+.mir{font:400 var(--fs-md)/1.5 'Montserrat','IBM Plex Sans Arabic';opacity:.62;margin-top:6px}
+.man p small{display:block;font:400 var(--fs-md)/1.6 'Montserrat','IBM Plex Sans Arabic';opacity:.55;margin:2px 0 10px}
+.xfer{border:1px solid var(--line);padding:16px 18px;border-radius:10px;max-width:520px;line-height:1.9}
+.trk{margin:0 calc(50% - 50vw);width:100vw}.trk img{width:100%;max-height:560px;object-fit:cover;object-position:center top;display:block}
+.story-end{display:grid;justify-items:center;gap:10px;margin-top:28px;text-align:center}.story-end b{font-size:var(--fs-h3)}
+/* clarity split */
+.clar{padding:var(--sp) 0;text-align:center}
+.clar .stage{position:relative;width:min(480px,80vw);aspect-ratio:348/300;margin:64px auto 0;touch-action:pan-y;cursor:ew-resize;user-select:none}
+.clar .stage img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.clar .stage .bz{filter:blur(14px);opacity:.75}
+.clar .stage .sh{clip-path:inset(0 0 0 var(--x,50%))}
+.clar .bar2{position:absolute;top:-6%;bottom:-6%;left:var(--x,50%);width:1px;background:#fff;pointer-events:none}
+.clar .bar2::after{content:'';position:absolute;top:50%;left:-22px;width:44px;height:44px;border-radius:50%;border:1px solid #fff;transform:translateY(-50%);background:rgba(0,0,0,.35);backdrop-filter:blur(4px)}
+.clar input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.clar .lr{display:flex;justify-content:space-between;width:min(480px,80vw);margin:28px auto 0;font:500 11px 'Montserrat';letter-spacing:.24em;direction:ltr}
+.clar .lr span{display:grid;gap:4px}.clar .lr small{font:400 13px 'IBM Plex Sans Arabic';letter-spacing:0;opacity:.7}
+
+/* daily + streak */
+.daily{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(14px,2vw,24px)}
+.daily>div{background:var(--paper);padding:clamp(28px,4vw,48px);display:grid;gap:18px;align-content:start}
+.daily .q{font-size:var(--fs-h2);font-weight:500;line-height:1.3}
+.quote2{background:var(--ink)!important;color:#fff}.quote2 .qe{color:#8d8d88!important}
+.daily .qe{font:400 var(--fs-md)/1.5 'Montserrat','IBM Plex Sans Arabic';color:var(--mute)}
+.dots7{display:flex;gap:10px}
+.dots7 i{flex:1;height:44px;border:1px solid var(--ink);display:grid;place-items:center;font:500 12px 'Montserrat';font-style:normal}
+.dots7 i.on{background:var(--ink);color:#fff}
+.reward{border:1px dashed var(--ink);padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reward b{font:600 18px 'Montserrat';letter-spacing:.14em}
+@media(max-width:800px){.daily{grid-template-columns:minmax(0,1fr)}}
+
+/* countdown */
+.drop{padding:var(--sp) 0;text-align:center}
+.drop .wrap{display:grid;justify-items:center;gap:22px}
+.drop .lg{width:clamp(160px,22vw,260px);filter:blur(16px);opacity:.4;transition:filter 2.2s var(--ease),opacity 2.2s}
+.drop.in .lg{filter:none;opacity:1}
+.cd{display:flex;gap:clamp(14px,3vw,40px);direction:ltr}
+.cd div{display:grid;gap:6px}
+.cd b{font:200 var(--fs-num)/1 'Montserrat';font-variant-numeric:tabular-nums}
+.cd small{font:500 10px 'Montserrat';letter-spacing:.3em;opacity:.7}
+
+/* journal */
+.jgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.jc{display:grid;gap:12px}
+.jc .mood{aspect-ratio:4/5;display:grid;place-items:center;transition:transform .6s var(--ease)}
+.jc .mood img{width:44%;filter:blur(6px);transition:filter .8s var(--ease)}
+.jc:hover .mood img{filter:none}
+.jc:hover .mood{transform:translateY(-4px)}
+.jc h3{font-size:var(--fs-h3)}
+.jc p{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jhead{min-height:min(70vh,620px);display:grid;place-items:center;text-align:center}
+.jhead .in{display:grid;justify-items:center;gap:18px;padding:80px 16px}
+.jhead img{width:clamp(160px,22vw,260px)}
+
+/* box */
+.box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.pkg{aspect-ratio:1;background:radial-gradient(120% 80% at 50% 0,#ECECE8,#DADAD5);display:grid;place-items:center;perspective:900px}
+.pkg.photo{background:#ECECE9;overflow:hidden;aspect-ratio:4/5}.pkg.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.bag{width:52%;position:relative;transition:transform 1s var(--ease)}.bag svg{width:100%;display:block;overflow:visible}.bag img{position:absolute;left:50%;top:66%;width:40%;transform:translate(-50%,-50%);opacity:.92}.pkg:hover .bag{transform:translateY(-6px)}
+.pkg .bx{width:62%;aspect-ratio:1.25;background:linear-gradient(160deg,#1a1a1a,#050505);box-shadow:0 40px 60px -20px rgba(0,0,0,.55);display:grid;place-items:center;transform:rotateX(14deg) rotateZ(-6deg);transition:transform 1s var(--ease)}
+.pkg:hover .bx{transform:rotateX(4deg) rotateZ(0)}
+.pkg .bx img{width:34%}
+@media(max-width:800px){.box{grid-template-columns:minmax(0,1fr)}}
+
+
+.hero2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#050505;color:#fff;min-height:min(88vh,860px)}
+.hero2 .pic{position:relative;overflow:hidden;background:#111}
+.hero2 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 60%}
+.hero2 .txt{position:relative;display:grid;align-content:center;justify-items:center;text-align:center;gap:22px;padding:clamp(48px,6vw,88px) clamp(20px,4vw,56px) 80px}
+.hero2 .logo{width:clamp(150px,16vw,210px)}
+.hero2 h1{font-size:var(--fs-h1);font-weight:600}
+.hero2 p{color:#BDBDB8;font-size:var(--fs-lg);max-width:34ch}
+.hero2 .pr{display:grid;gap:6px;font-size:24px}
+.hero2 .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero2 .meta{position:absolute;bottom:22px;left:24px;right:24px;display:flex;justify-content:space-between;font:500 11px 'Montserrat';letter-spacing:.06em;opacity:.6;direction:ltr}
+@media(max-width:860px){.hero2{grid-template-columns:minmax(0,1fr)}.hero2 .pic{height:62vh}.hero2 .meta span:nth-child(2),.hero2 .meta span:nth-child(3){display:none}}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.fimg{aspect-ratio:3/4;overflow:hidden;background:var(--soft)}.fimg img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}.fimg:hover img{transform:scale(1.04)}
+.ft{display:grid;gap:20px}.ft p{font-size:var(--fs-md)}.ft ul{margin:0;padding-inline-start:18px;display:grid;gap:6px;font-size:15px}
+@media(max-width:800px){.feat{grid-template-columns:minmax(0,1fr)}}
+.man{display:grid;gap:4px;justify-items:center;text-align:center}.man p{font-size:var(--fs-h2);font-weight:500;line-height:1.35;max-width:none;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.drop.in .man p{opacity:1;transform:none}.man p:nth-child(2){font-weight:700}
+.card .ph,.main{aspect-ratio:3/4!important}
+.hero3{min-height:min(88vh,860px);display:grid;place-items:center;text-align:center}
+.hero3 .in{display:grid;justify-items:center;gap:20px;padding:150px 16px 120px}
+.hero3 .logo{width:clamp(200px,24vw,300px);display:block;margin-inline:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero3 .ar{font-size:var(--fs-lg);opacity:.85;margin-top:-6px}
+.hero3 .hr{width:44px;height:1px;background:rgba(255,255,255,.55);margin:6px 0 2px}
+.hero3 h1.w1{font-size:clamp(34px,4.4vw,52px);font-weight:600;line-height:1.1;margin:0}
+.hero3 .w2{font:300 clamp(15px,1.7vw,20px)/1 'Montserrat';letter-spacing:.6em;margin-right:-.6em;opacity:.9}
+.hero3 .cta .btn{min-width:168px;justify-content:center}
+.hero3 .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:clamp(44px,5vw,64px)}
+.hero3 .foot{position:absolute;bottom:26px;left:0;right:0;font:500 11px 'Montserrat';letter-spacing:.3em;opacity:.7}
+@media(max-width:600px){:root{--fs-h1:28px;--fs-h2:24px;--fs-h3:17px;--fs-lg:16px;--fs-md:15px;--fs-num:52px;--sp:56px}
+.hero3{min-height:auto}.hero3 .in{padding:104px 16px 80px;gap:14px}.hero3 .logo{width:150px}.hero3 .cta .btn{min-width:140px}
+.btn{min-height:48px;padding:0 22px;font-size:14px}.mtag{font-size:11px;letter-spacing:.38em}
+.speed{height:84px}.mq{font-size:15px;gap:36px}.daily>div{padding:24px}.dots7 i{height:36px}
+.clar .stage{width:72vw;margin-top:36px}.clar .lr{width:72vw}.ed .wrap{gap:0}.ed p.big{font-size:16px}
+.split .t{padding:40px 20px}.bag{width:58%}.news .wrap{padding-top:56px;padding-bottom:56px}
+.bar{font-size:12px;padding:7px 12px}.craft .wrap{gap:28px}footer{padding-top:44px}.fmeta{margin-top:28px;font-size:11px}}
+.ed .big2{font:300 clamp(13px,1.2vw,15px)/1.9 'Montserrat','IBM Plex Sans Arabic';letter-spacing:.04em;color:var(--mute);max-width:60ch;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+/* hello + loader */
+.hello{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:10px 16px;display:none}
+.hello.on{display:block}
+#loader{position:fixed;inset:0;z-index:100;background:#050505;color:#fff;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+#loader.off{opacity:0;visibility:hidden}
+#loader .in{display:grid;justify-items:center;gap:18px}
+#loader svg{width:60px;height:34px}
+#loader .ln2{width:180px;height:1px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
+#loader .ln2::after{content:'';position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;animation:fill 1.1s var(--ease) forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.nav a,.fg a{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 1px;transition:background-size .4s var(--ease)}
+.nav a:hover,.fg a:hover{background-size:100% 1px;text-decoration:none}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="in"><span class="sig" style="color:#fff"><span>ISRĀR</span><svg viewBox="0 0 80 44"><path d="M4 34 C3 16 15 5 31 5 C45 5 54 14 56 28 C64 28 74 30 78 34 C79 36 77 38 74 37 C64 35 52 35 40 36 C26 37 12 38 4 34 Z" fill="currentColor"/></svg><span>CAPS</span></span><div class="ln2"></div></div></div>
+<div class="bar" id="bar"></div><div class="hello" id="hello"></div>
+<header class="hd">
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:4px">
+      <button class="ib burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+      <nav class="nav" id="nav"></nav>
+    </div>
+    <a href="#home" class="home" aria-label="ISRĀR home"><span class="sig" id="sigHead"></span></a>
+    <div class="tools">
+      <button class="lang" id="lang">EN</button>
+      <button class="ib" id="sBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a class="ib" href="#wishlist" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span class="cnt" id="wCnt"></span></a>
+      <button class="ib" id="cBtn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cCnt"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg" id="fg"></div>
+    <div class="fmeta"><span>Headwear</span><span>2026</span><span>Collection 01</span><span>Created BY ISRĀR</span></div>
+    <div class="fbrand" id="fbrand"></div>
+  </div>
+  <p class="note" id="note"></p>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cart" aria-label="Cart"></aside>
+<aside class="drawer left" id="menu" aria-label="Menu"></aside>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="srch" id="srch"><div class="wrap"><div class="row" style="align-items:center"><input id="q" type="search" autocomplete="off"><button class="ib" id="sClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sres" id="sres"></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="sticky-buy" id="sticky"></div>
+
+<script>
+{
+const CAP='<svg viewBox="0 0 80 44" aria-hidden="true"><path d="M4 34 C3 16 15 5 31 5 C45 5 54 14 56 28 C64 28 74 30 78 34 C79 36 77 38 74 37 C64 35 52 35 40 36 C26 37 12 38 4 34 Z" fill="currentColor"/><circle cx="31" cy="5" r="2.4" fill="currentColor"/></svg>';
+const SIG='<span>ISRĀR</span>'+CAP+'<span>CAPS</span>';
+const IC={
+ x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>',
+ truck:'<svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>',
+ lock:'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+ back:'<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>',
+ needle:'<svg viewBox="0 0 24 24"><path d="M4 20 19 5M16 4l4 4M7 14c-3 1-3 4 0 5"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>'
+};
+
+/* ---------- catalogue (prices are sample prices) ---------- */
+const P=[
+ {id:'realm',name:{ar:'Israr Realm',en:'Israr Realm'},line:{ar:'Classic and Luxury · تطريز بارز',en:'Classic and Luxury · raised embroidery'},price:99,soon:false,
+  colors:[{k:'cream',code:'IR-CP001',ar:'كريمي',en:'Cream',thread:{ar:'تطريز أخضر',en:'Green embroidery'},hex:'#ece6d6',img:'img/cap-original.webp'}],extra:null}
+];
+const byId=id=>P.find(p=>p.id===id);
+const colorOf=(p,k)=>p.colors.find(c=>c.k===k)||p.colors[0];
+
+/* ---------- copy ---------- */
+const T={
+ar:{
+ hello:n=>`أهلًا من جديد. حيّاك في مكانك`,
+ dailyLbl:'سطر اليوم',dailyP:'سطر جديد عن الإصرار كل يوم',streakLbl:'أيام الإصرار',streakP:n=>n>=7?'كملت 7 أيام. هذي مكافأتك:':`زرنا ${7-n} أيام زيادة على التوالي وتفتح لك مكافأة.`,copy:'نسخ',copied:'انسخ ✓',rewardNote:'خصم 15% على طلبك الجاي',
+ manLbl:'Manifesto',man:['ليس مجرد كاب','إصرار ترتديه كل يوم','تذكير بأنك بدأت','وبأنك قادر','وبأنك لن تتوقف'],cdL:['DAYS','HOURS','MIN','SEC'],
+ clarLbl:'Clarity',clarH:'اسحب. شوف الفرق.',clarL:['DOUBT','شك'],clarR:['CLARITY','وضوح'],
+ jLbl:'Journal',jH:'المجلة',jP:'قصص قصيرة عن الإصرار.',read:'اقرأ',
+ boxLbl:'The pouch',boxH:'يصلك في كيس إصرار',boxP:'كل كاب يصلك في كيس رمادي مرن يحمل شعار إصرار باللون الأسود في منتصفه، ويُغلق من الأعلى بخيط أسود.',
+ seenH:'شفتها مؤخرًا',heroTags:[],
+ bar:'شحن مجاني داخل السعودية لما تطلب <b>كابين أو أكثر</b> · استرجاع خلال 14 يوم',
+ nav:[['shop','المتجر'],['story','قصتنا'],['faq','المساعدة']],
+ heroH:'إصرار',heroSub:'',heroCta:'اطلبه الآن',shopNow:'تسوّق الآن',ourStory:'قصتنا',
+ edLbl:'Collection 01',edP:'فيه ناس توقف عند أول عثرة، وفيه ناس تطيح وتقوم وتكمل. إصرار مو كاب تلبسه وتنساه، هو تذكير فوق راسك كل يوم: إنك بدأت، وإنك قدها، وإنك ما بتوقف.',
+ colLbl:'Collection 01',colH:'الإصدار الأول',featP:'قطعة واحدة تحمل اسم إصرار.',featB:['تطريز «Israr Realm»','مقاس واحد يناسب 54–62 سم','يصلك في كيس إصرار'],launch:'سعر الإطلاق',viewAll:'عرض الكل',
+ craftLbl:'The craft',craftH:'الإصرار غرزة بعد غرزة',craftP:'لا شيء عظيم يُصنع بحركة واحدة. التطريز مثل الإصرار، غرزة بعد غرزة حتى يكتمل الاسم.',
+ 
+ storyLbl:'Our story',storyH:'الإصرار هويتنا',storyP:'إصرار ليست كلمة نطبعها، بل طريقة نمشي بها. بدأنا من فكرة واحدة: أن يرافقك في يومك الطويل شيء يذكّرك بأنك لم تتوقف، وبأن كل خطوة تقرّبك.',readStory:'اقرأ القصة',
+ svc:[['truck','شحن سريع','٢–٤ أيام عمل داخل المملكة'],['lock','دفع آمن','مدى، Apple Pay، فيزا، STC Bank، برق'],['back','استرجاع سهل','خلال 14 يوم من الاستلام'],['needle','تطريز بارز','عالي الكثافة، ما يبهت مع الغسيل']],
+ filmLbl:'Film',filmH:'Every Stitch',filmP:'فيلم قصير عن اللي يصير قبل ما يوصلك الكاب. شغّل الصوت.',
+ newsH:'انضم لمجتمع إصرار',newsP:'كن أول من يعرف بالإصدارات الجديدة',newsPh:'بريدك الإلكتروني',join:'اشترك',newsOk:'تمام، سجلناك. بتوصلك أخبارنا أول بأول.',
+ f:[['المتجر',[['shop','كل المنتجات'],['realm','Israr Realm'],['wishlist','المفضلة']]],['المساعدة',[['faq','الأسئلة الشائعة'],['shipping','الشحن والاسترجاع'],['size','دليل المقاس'],['track','تتبع طلبك']]],['إصرار',[['story','قصتنا'],['care','العناية بالكاب'],['contact','تواصل معنا'],['terms','الشروط والخصوصية']]]],
+ fAbout:'كابات سعودية تحمل معنى الإصرار',
+ note:'وضع تجريبي: الدفع الحقيقي يتفعّل بعد إضافة مفاتيح ميسّر.',
+ sar:'ر.س',add:'أضف للسلة',buyNow:'اشترِ الآن',notify:'نبّهني عند التوفر',soon:'قريبًا',new:'جديد',
+ color:'اللون',size:'المقاس',oneSize:'مقاس واحد · قابل للتعديل',sizeGuide:'دليل المقاس',qty:'الكمية',
+ vat:'السعر شامل ضريبة القيمة المضافة',
+ perks:[['truck','يوصلك خلال ٢–٤ أيام عمل'],['back','استرجاع مجاني خلال 14 يوم'],['lock','دفع آمن ومشفّر']],
+ acc:{details:'التفاصيل',spec:'المواصفات',care:'العناية',ship:'الشحن والاسترجاع'},
+ details:['تطريز "Israr Realm" بخط كلاسيكي','عبارة "Classic and Luxury"'],
+ careT:['امسحه بقطعة قماش رطبة أو اغسله يدويًا بماء بارد','لا تستخدم المبيض ولا المجفف','جففه على شكله بعيد عن الشمس المباشرة','لا تكوي التطريز مباشرة'],
+ shipT:['شحن عادي داخل السعودية: ٢–٤ أيام عمل، 25 ر.س، مجاني لكابين أو أكثر','شحن سريع للرياض وجدة والدمام: يوم إلى يومين، 39 ر.س','دول الخليج: ٥–٧ أيام عمل','استرجاع أو استبدال خلال 14 يوم بحالته الأصلية'],
+ reviews:'التقييمات',noReviews:'ما فيه تقييمات للحين. كن أول من يقيّم بعد ما يوصلك طلبك.',
+ also:'ممكن يعجبك',
+ added:'انضاف للسلة',viewCart:'عرض السلة',notifyOk:'بننبهك أول ما يتوفر.',
+ cart:'السلة',empty:'سلتك فاضية',emptyP:'ابدأ من المجموعة الأولى.',sub:'المجموع الفرعي',checkout:'إتمام الطلب',cont:'كمّل التسوق',remove:'إزالة',
+ freeLeft:n=>`باقي ${n} ر.س وتحصل شحن مجاني`,freeOk:'مبروك، شحنك مجاني',taxNote:'الشحن يُحسب في الخطوة الجاية',
+ shopH:'المتجر',shopP:'كل الكابات في مكان واحد. اختر اللون اللي يشبهك.',all:'الكل',avail:'متوفر',sort:'الترتيب',sorts:[['f','المميز'],['lo','السعر: من الأقل'],['hi','السعر: من الأعلى']],items:n=>`${n} منتج`,
+ home:'الرئيسية',
+ wishH:'المفضلة',wishE:'ما أضفت شي للمفضلة للحين.',
+ search:'ابحث عن كاب أو لون…',noRes:'ما لقينا نتيجة.',
+ /* checkout */
+ coH:'إتمام الطلب',steps:['البيانات','الشحن','الدفع'],
+ fName:'الاسم الكامل',fPhone:'رقم الجوال',fEmail:'البريد الإلكتروني',fCity:'المدينة',fDist:'الحي',fStreet:'الشارع ورقم المبنى',fShort:'العنوان الوطني المختصر (اختياري)',fNotes:'ملاحظات للمندوب (اختياري)',
+ req:'هذا الحقل مطلوب',badPhone:'اكتب رقم جوال سعودي صحيح يبدأ بـ 5',badEmail:'اكتب بريد صحيح',
+ cities:['الرياض','جدة','الدمام','الخبر','مكة المكرمة','المدينة المنورة','الطائف','أبها','القصيم','تبوك','حائل','جازان','نجران','الأحساء','مدينة أخرى'],
+ ships:[['std','شحن عادي','٢–٤ أيام عمل',25],['exp','شحن سريع','يوم إلى يومين · الرياض، جدة، الدمام',39]],
+ pays:[['mada','مدى',''],['apple','Apple Pay',''],['card','بطاقة ائتمانية','Visa · Mastercard'],['stcpay','STC Bank',''],['barq','برق','تحويل لرقم المتجر بعد الطلب'],['stcbank','STC Bank','تحويل لرقم المتجر بعد الطلب'],['cod','الدفع عند الاستلام','رسوم إضافية 15 ر.س']],
+ payNote:'بعد التأكيد تنتقل لصفحة الدفع الآمنة (ميسّر) لإتمام الدفع. بيانات بطاقتك ما تمر على سيرفرنا ولا تنحفظ عندنا.',
+ next:'التالي',back:'رجوع',place:'تأكيد الطلب',summary:'ملخص الطلب',shipping:'الشحن',free:'مجاني',codFee:'رسوم الدفع عند الاستلام',disc:'الخصم',total:'الإجمالي',vatInc:v=>`شامل ضريبة 15%: ${v} ر.س`,
+ promo:'كود الخصم',apply:'تطبيق',promoOk:'تم تطبيق الخصم 10%',promoBad:'الكود غير صحيح',promoHint:'',
+ doneH:'شكرًا، طلبك وصلنا',xferH:(w,a,n,no)=>`حوّل <b>${a}</b> عبر ${w} إلى الرقم <b class="lat" dir="ltr">${n}</b> واكتب رقم الطلب <b class="lat">${no}</b> في ملاحظة التحويل. نؤكد طلبك أول ما يوصلنا التحويل`,doneP:'رقم طلبك',doneP2:'بنرسل لك تحديثات الشحن على جوالك.',track:'تتبع الطلب',
+ trackH:'تتبع طلبك',trackP:'اكتب رقم الطلب وآخر ٤ أرقام من جوالك.',trackPh:'آخر ٤ أرقام من الجوال',stLabels:{awaiting_transfer:'بانتظار التحويل',pending_payment:'بانتظار الدفع',payment_failed:'لم يكتمل الدفع',cancelled:'ملغي',refunded:'مسترجع'},payFailed:'ما اكتمل الدفع. جرّب مرة ثانية أو اختر طريقة ثانية.',orderErr:'ما قدرنا ننشئ الطلب، جرّب مرة ثانية.',sending:'جاري التحويل للدفع…',trackBtn:'تتبع',trackNo:'ما لقينا طلب بهذي البيانات.',
+ tSteps:['تم استلام الطلب','جاري التجهيز والتطريز','تم الشحن','تم التوصيل'],
+ contactH:'تواصل معنا',contactP:'فريقنا يرد خلال يوم عمل، من الأحد للخميس، ٩ص–٥م.',cName:'الاسم',cMsg:'رسالتك',cTopic:'الموضوع',topics:['استفسار عن طلب','المقاسات','الاسترجاع والاستبدال','طلبات الجملة والشركات','أخرى'],send:'إرسال',cOk:'وصلتنا رسالتك، بنرد عليك خلال يوم عمل.',cErr:'صار خطأ، جرّب مرة ثانية.',
+ ways:[['واتساب','+966 5X XXX XXXX'],['البريد','hello@israr.sa'],['إنستقرام','@israr']],
+},
+en:{
+ hello:n=>`Welcome back. Good to see you again`,
+ dailyLbl:'Line of the day',dailyP:'A new line on persistence, every day',streakLbl:'Persistence days',streakP:n=>n>=7?'Seven days in a row. Here is your reward:':`Visit ${7-n} more days in a row to unlock a reward.`,copy:'Copy',copied:'Copied ✓',rewardNote:'15% off your next order',
+ manLbl:'Manifesto',man:['Not just a cap','Persistence you wear every day','A reminder that you started','That you can','And that you will not stop'],cdL:['DAYS','HOURS','MIN','SEC'],
+ clarLbl:'Clarity',clarH:'Drag. See the difference.',clarL:['DOUBT','شك'],clarR:['CLARITY','وضوح'],
+ jLbl:'Journal',jH:'Journal',jP:'Short stories about persistence.',read:'Read',
+ boxLbl:'The pouch',boxH:'Delivered in the Isrār pouch',boxP:'Every cap arrives in a flexible grey pouch with the Isrār logo in black at its centre, closed at the top with a black drawstring.',
+ seenH:'Recently viewed',heroTags:[],
+ bar:'Free shipping in Saudi Arabia on <b>2 caps or more</b> · 14-day returns',
+ nav:[['shop','Shop'],['story','Story'],['faq','Help']],
+ heroH:'Isrār',heroSub:'',heroCta:'Order now',shopNow:'Shop now',ourStory:'Our story',
+ edLbl:'Collection 01',edP:'Some stop at the first stumble. Others fall, rise, and keep going. Isrār is not a cap you wear and forget. It is a reminder above your head, every day: you started, you can, and you won’t stop.',
+ colLbl:'Collection 01',colH:'The first edition',featP:'One piece that carries the name Isrār.',featB:['“Israr Realm” embroidery','One size fits 54–62 cm','Arrives in the Isrār pouch'],launch:'Launch price',viewAll:'View all',
+ craftLbl:'The craft',craftH:'Persistence, stitch by stitch',craftP:'Nothing great is made in one move. Embroidery is like persistence, stitch after stitch until the name is complete.',
+ 
+ storyLbl:'Our story',storyH:'Persistence is our identity',storyP:'Isrār is not a word we print, it is the way we move. We started from one idea: that through your long day, something stays with you to remind you that you have not stopped, and that every step brings you closer.',readStory:'Read the story',
+ svc:[['truck','Fast shipping','2–4 business days in KSA'],['lock','Secure payment','mada, Apple Pay, Visa, STC Bank, barq'],['back','Easy returns','Within 14 days of delivery'],['needle','Raised embroidery','High density, built to last']],
+ filmLbl:'Film',filmH:'Every Stitch',filmP:'A short film about what happens before the cap reaches you. Sound on.',
+ newsH:'Join the Isrār community',newsP:'Be the first to know about new releases',newsPh:'Your email',join:'Join',newsOk:'You’re in. We’ll keep you posted.',
+ f:[['Shop',[['shop','All products'],['realm','Israr Realm'],['wishlist','Wishlist']]],['Help',[['faq','FAQ'],['shipping','Shipping & returns'],['size','Size guide'],['track','Track your order']]],['Isrār',[['story','Our story'],['care','Cap care'],['contact','Contact'],['terms','Terms & privacy']]]],
+ fAbout:'Saudi caps that carry the meaning of persistence',
+ note:'Demo mode: live payments switch on once the Moyasar keys are added.',
+ sar:'SAR',add:'Add to cart',buyNow:'Buy now',notify:'Notify me',soon:'Soon',new:'New',
+ color:'Colour',size:'Size',oneSize:'One size · adjustable',sizeGuide:'Size guide',qty:'Qty',
+ vat:'Price includes VAT',
+ perks:[['truck','Delivered in 2–4 business days'],['back','Free returns within 14 days'],['lock','Secure, encrypted checkout']],
+ acc:{details:'Details',spec:'Specifications',care:'Care',ship:'Shipping & returns'},
+ details:['"Israr Realm" embroidery in classic script','"Classic and Luxury" lettering'],
+ careT:['Spot clean with a damp cloth or hand wash cold','No bleach, no tumble dryer','Dry in shape, away from direct sun','Do not iron the embroidery'],
+ shipT:['Standard in Saudi Arabia: 2–4 business days, 25 SAR, free on 2+ caps','Express to Riyadh, Jeddah, Dammam: 1–2 days, 39 SAR','GCC: 5–7 business days','Return or exchange within 14 days in original condition'],
+ reviews:'Reviews',noReviews:'No reviews yet. Be the first once your order arrives.',
+ also:'You may also like',
+ added:'Added to cart',viewCart:'View cart',notifyOk:'We will let you know the moment it drops.',
+ cart:'Cart',empty:'Your cart is empty',emptyP:'Start with the first collection.',sub:'Subtotal',checkout:'Checkout',cont:'Continue shopping',remove:'Remove',
+ freeLeft:n=>`${n} SAR away from free shipping`,freeOk:'You have free shipping',taxNote:'Shipping is calculated at the next step',
+ shopH:'Shop',shopP:'Every cap in one place. Pick the colour that feels like you.',all:'All',avail:'Available',sort:'Sort',sorts:[['f','Featured'],['lo','Price: low to high'],['hi','Price: high to low']],items:n=>`${n} products`,
+ home:'Home',
+ wishH:'Wishlist',wishE:'Nothing saved yet.',
+ search:'Search caps or colours…',noRes:'No results.',
+ coH:'Checkout',steps:['Details','Shipping','Payment'],
+ fName:'Full name',fPhone:'Mobile number',fEmail:'Email',fCity:'City',fDist:'District',fStreet:'Street and building no.',fShort:'National short address (optional)',fNotes:'Notes for the courier (optional)',
+ req:'This field is required',badPhone:'Enter a valid Saudi mobile starting with 5',badEmail:'Enter a valid email',
+ cities:['Riyadh','Jeddah','Dammam','Khobar','Makkah','Madinah','Taif','Abha','Qassim','Tabuk','Hail','Jazan','Najran','Al-Ahsa','Other city'],
+ ships:[['std','Standard','2–4 business days',25],['exp','Express','1–2 days · Riyadh, Jeddah, Dammam',39]],
+ pays:[['mada','mada',''],['apple','Apple Pay',''],['card','Credit card','Visa · Mastercard'],['stcpay','STC Bank',''],['barq','barq','Transfer to the store number after ordering'],['stcbank','STC Bank','Transfer to the store number after ordering'],['cod','Cash on delivery','Extra 15 SAR fee']],
+ payNote:'After you confirm, you continue to the secure Moyasar payment page. Your card details never touch or stay on our servers.',
+ next:'Continue',back:'Back',place:'Place order',summary:'Order summary',shipping:'Shipping',free:'Free',codFee:'Cash on delivery fee',disc:'Discount',total:'Total',vatInc:v=>`Includes 15% VAT: ${v} SAR`,
+ promo:'Discount code',apply:'Apply',promoOk:'10% discount applied',promoBad:'Invalid code',promoHint:'',
+ doneH:'Thank you, your order is in',xferH:(w,a,n,no)=>`Transfer <b>${a}</b> via ${w} to <b class="lat" dir="ltr">${n}</b> and write order number <b class="lat">${no}</b> in the transfer note. We confirm your order as soon as the transfer arrives`,doneP:'Your order number',doneP2:'Shipping updates will be sent to your mobile.',track:'Track order',
+ trackH:'Track your order',trackP:'Enter your order number and the last 4 digits of your mobile.',trackPh:'Last 4 digits of mobile',stLabels:{awaiting_transfer:'Awaiting transfer',pending_payment:'Awaiting payment',payment_failed:'Payment not completed',cancelled:'Cancelled',refunded:'Refunded'},payFailed:'Payment was not completed. Try again or choose another method.',orderErr:'We could not create the order, please try again.',sending:'Redirecting to payment…',trackBtn:'Track',trackNo:'No order matches these details.',
+ tSteps:['Order received','Preparing and embroidering','Shipped','Delivered'],
+ contactH:'Contact us',contactP:'Our team replies within one business day, Sunday to Thursday, 9am–5pm.',cName:'Name',cMsg:'Your message',cTopic:'Topic',topics:['Order question','Sizing','Returns & exchanges','Wholesale & corporate','Other'],send:'Send',cOk:'Message received. We’ll reply within one business day.',cErr:'Something went wrong, please try again.',
+ ways:[['WhatsApp','+966 5X XXX XXXX'],['Email','hello@israr.sa'],['Instagram','@israr']],
+}};
+
+/* long-form pages */
+const PAGES={
+ story:{ar:{h:'قصتنا',lbl:'Our story',p:'الإصرار هويتنا',body:`<p>كل واحد منا مرّ بعثرة لم يخترها. مرض أتعب الجسد، خسارة كسرت القلب، باب أُغلق في وجهه، أو حلم تأخر سنين. لحظة يصبح فيها التوقف أسهل من أي شيء آخر، ويهمس صوت من الداخل: يكفي.</p><p>عند هذه اللحظة ينقسم الناس. فيه من يتوقف عند أول عثرة، وفيه من يسقط ثم ينهض ويكمل. لا تفرّق بينهما القوة ولا الحظ، يفرّق بينهما شيء واحد: الإصرار.</p><h2>من هنا بدأنا</h2><p>وُلدت إصرار من هذه اللحظة بالذات. من سرير مستشفى قام صاحبه أقوى مما كان، ومن محاولة جاءت بعد عشر محاولات لم تنجح، ومن كل شخص قرر أن عثرته ليست نهايته. أردنا أن نصنع شيئًا يرافقك في هذه الأيام تحديدًا، حين لا يرى تعبك أحد.</p><h2>تذكير فوق رأسك</h2><p>الكاب عندنا ليس مجرد قطعة ترتديها. هو وعد تحمله كل يوم: بأنك بدأت، وبأنك قادر، وبأنك لن تتوقف مهما تعثرت. وكلما رأيته تذكّرت لماذا بدأت.</p><h2>بالأسود والأبيض</h2><p>اخترنا هوية أحادية اللون لأن الإصرار لا يحتاج إلى ضجيج. من يعرف طريقه لا يرفع صوته، خطواته تكفي.</p><div class="story-end"><b>استمر</b><span class="mtag">KEEP MOVING</span></div>`},
+     en:{h:'Our story',lbl:'Our story',p:'Persistence is our identity',body:`<p>Every one of us has faced a stumble we did not choose. An illness that wore down the body, a loss that broke the heart, a door closed in our face, or a dream delayed for years. A moment when stopping feels easier than anything else, and a voice inside whispers: enough.</p><p>At that moment people split in two. Some stop at the first stumble. Others fall, rise and keep going. It is not strength or luck that separates them. It is one thing: persistence.</p><h2>Where we began</h2><p>Isrār was born from that exact moment. From a hospital bed someone left stronger than before, from an attempt that came after ten that failed, from everyone who decided their stumble was not their end. We wanted to make something that stays with you on those exact days, when no one sees how tired you are.</p><h2>A reminder above your head</h2><p>To us a cap is not just something you wear. It is a promise you carry every day: that you started, that you can, and that you will not stop however you stumble. Every time you see it, you remember why you began.</p><h2>In black and white</h2><p>We chose a monochrome identity because persistence needs no noise. Whoever knows their road does not raise their voice. Their steps are enough.</p><div class="story-end"><b>KEEP MOVING</b><span>استمر</span></div>`}},
+ size:{ar:{h:'دليل المقاس',lbl:'Size & fit',p:'مقاس واحد يناسب أغلب الرؤوس، بحزام قابل للتعديل.',body:`<div class="steps"><div><b>01</b><strong>جيب شريط قياس</strong><span class="muted">أو خيط ومسطرة.</span></div><div><b>02</b><strong>قِس محيط الرأس</strong><span class="muted">فوق الأذن بـ ١ سم، ومن منتصف الجبهة.</span></div><div><b>03</b><strong>قارن بالجدول</strong><span class="muted">لو كنت بين مقاسين، الحزام يضبطها.</span></div></div><table class="t stack"><thead><tr><th>المقاس</th><th>محيط الرأس</th><th>الملاءمة</th></tr></thead><tbody><tr><td>ضيق</td><td class="lat">54–56 cm</td><td>شد الحزام لآخر فتحاته</td></tr><tr><td>متوسط</td><td class="lat">56–59 cm</td><td>الحزام في المنتصف</td></tr><tr><td>واسع</td><td class="lat">59–62 cm</td><td>الحزام مفتوح للآخر</td></tr></tbody></table>`},
+     en:{h:'Size guide',lbl:'Size & fit',p:'One size fits most, with an adjustable strap.',body:`<div class="steps"><div><b>01</b><strong>Grab a tape</strong><span class="muted">Or a string and a ruler.</span></div><div><b>02</b><strong>Measure your head</strong><span class="muted">1 cm above the ears, across mid-forehead.</span></div><div><b>03</b><strong>Check the table</strong><span class="muted">Between sizes? The strap takes care of it.</span></div></div><table class="t stack"><thead><tr><th>Fit</th><th>Head circumference</th><th>Strap</th></tr></thead><tbody><tr><td>Snug</td><td>54–56 cm</td><td>Tightest holes</td></tr><tr><td>Regular</td><td>56–59 cm</td><td>Middle</td></tr><tr><td>Relaxed</td><td>59–62 cm</td><td>Fully open</td></tr></tbody></table>`}},
+ shipping:{ar:{h:'الشحن والاسترجاع',lbl:'Shipping & returns',p:'نوصل لكل مدن المملكة ودول الخليج.',body:`<table class="t stack"><thead><tr><th>الطريقة</th><th>المدة</th><th>الرسوم</th></tr></thead><tbody><tr><td>شحن عادي (السعودية)</td><td>٢–٤ أيام عمل</td><td>25 ر.س · مجاني لكابين أو أكثر</td></tr><tr><td>شحن سريع</td><td>يوم إلى يومين · الرياض، جدة، الدمام</td><td>39 ر.س</td></tr><tr><td>دول الخليج</td><td>٥–٧ أيام عمل</td><td>يحدد عند الدفع</td></tr></tbody></table><h2>الاسترجاع والاستبدال</h2><ul><li>تقدر ترجع أو تستبدل خلال 14 يوم من الاستلام.</li><li>الكاب لازم يكون بحالته الأصلية، غير ملبوس، ومعه كيس إصرار.</li><li>الاسترجاع مجاني داخل السعودية، نرسل لك المندوب.</li><li>نرجع المبلغ لنفس طريقة الدفع خلال ٥–١٠ أيام عمل بعد فحص المنتج.</li></ul><h2>كيف أبدأ الاسترجاع؟</h2><p>تواصل معنا من صفحة <a class="link" href="#contact">تواصل معنا</a> برقم الطلب، ونرتب لك كل شي.</p>`},
+     en:{h:'Shipping & returns',lbl:'Shipping & returns',p:'We deliver across Saudi Arabia and the GCC.',body:`<table class="t stack"><thead><tr><th>Method</th><th>Time</th><th>Fee</th></tr></thead><tbody><tr><td>Standard (KSA)</td><td>2–4 business days</td><td>25 SAR · free on 2+ caps</td></tr><tr><td>Express</td><td>1–2 days · Riyadh, Jeddah, Dammam</td><td>39 SAR</td></tr><tr><td>GCC</td><td>5–7 business days</td><td>At checkout</td></tr></tbody></table><h2>Returns & exchanges</h2><ul><li>Return or exchange within 14 days of delivery.</li><li>Caps must be unworn, in original condition, with the Isrār pouch.</li><li>Returns are free within Saudi Arabia; we send a courier.</li><li>Refunds go back to the original payment method within 5–10 business days after inspection.</li></ul><h2>How do I start a return?</h2><p>Reach us on the <a class="link" href="#contact">contact page</a> with your order number and we will handle the rest.</p>`}},
+ care:{ar:{h:'العناية بالكاب',lbl:'Care',p:'عشان يعيش معك سنين.',body:`<ul><li>امسح البقع بقطعة قماش رطبة وصابون خفيف.</li><li>لو احتجت غسيل كامل: يدويًا بماء بارد، بدون فرك على التطريز.</li><li>لا تحطه في الغسالة ولا المجفف، ولا تستخدم مبيض.</li><li>جففه على شكله، ويفضل على شي دائري، بعيد عن الشمس المباشرة.</li><li>خزّنه في علبته عشان يحافظ على شكل التاج.</li></ul>`},
+     en:{h:'Cap care',lbl:'Care',p:'So it stays with you for years.',body:`<ul><li>Spot clean with a damp cloth and mild soap.</li><li>Full wash: by hand in cold water, without scrubbing the embroidery.</li><li>No washing machine, no dryer, no bleach.</li><li>Dry in shape, ideally on something round, away from direct sun.</li><li>Store it in its box to keep the crown shape.</li></ul>`}},
+ terms:{ar:{h:'الشروط والخصوصية',lbl:'Terms & privacy',p:'باختصار وبوضوح.',body:`<h2>الطلبات والأسعار</h2><p>كل الأسعار بالريال السعودي وشاملة ضريبة القيمة المضافة 15%. نأكد الطلب بعد نجاح الدفع، ونحتفظ بحق إلغاء الطلبات المشبوهة مع إعادة المبلغ كامل.</p><h2>خصوصيتك</h2><p>نستخدم بياناتك (الاسم، الجوال، العنوان، البريد) لتوصيل طلبك والتواصل معك بخصوصه فقط. ما نبيع بياناتك لأي طرف. بيانات البطاقة تتم عبر بوابة دفع مرخصة ولا تُحفظ عندنا.</p><h2>التواصل التسويقي</h2><p>ما نرسل لك عروض إلا إذا اشتركت، وتقدر تلغي اشتراكك بأي وقت.</p><p class="muted">هذا نص مبدئي، ويُراجع قانونيًا قبل الإطلاق.</p>`},
+     en:{h:'Terms & privacy',lbl:'Terms & privacy',p:'Short and clear.',body:`<h2>Orders and prices</h2><p>All prices are in Saudi riyals and include 15% VAT. Orders are confirmed once payment succeeds; we may cancel suspicious orders with a full refund.</p><h2>Your privacy</h2><p>We use your name, mobile, address and email only to deliver your order and contact you about it. We never sell your data. Card details go through a licensed payment gateway and are never stored by us.</p><h2>Marketing</h2><p>We only send offers if you subscribe, and you can unsubscribe any time.</p><p class="muted">Draft text, to be reviewed legally before launch.</p>`}}
+};
+const FAQ={
+ ar:[['الطلب',[['كيف أطلب؟','اختر الكاب، أضفه للسلة، وكمّل الدفع. توصلك رسالة تأكيد برقم الطلب.'],['أقدر أعدّل طلبي بعد ما أأكده؟','تواصل معنا خلال ساعتين من الطلب وقبل ما يبدأ التجهيز، ونعدّله لك.'],['كيف يتغلف الكاب؟','كل كاب يصلك في كيس إصرار الرمادي بخيط أسود.']]],['الدفع',[['وش طرق الدفع المتوفرة؟','مدى، Apple Pay، فيزا وماستركارد، STC Bank، برق، والدفع عند الاستلام. تتوفر الطرق حسب ما يظهر لك في صفحة الدفع.'],['هل الأسعار شاملة الضريبة؟','نعم، كل الأسعار شاملة ضريبة القيمة المضافة 15%.']]],['الشحن',[['متى يوصلني الطلب؟','داخل السعودية ٢–٤ أيام عمل، والشحن السريع يوم إلى يومين للرياض وجدة والدمام.'],['كيف أتتبع طلبي؟','من صفحة تتبع الطلب برقم طلبك، أو من رابط التتبع اللي يوصلك على الجوال.']]],['المنتج',[['المقاس يناسبني؟','الكاب مقاس واحد بحزام قابل للتعديل من 54 إلى 62 سم، يناسب أغلب الرؤوس.'],['ليش السعر ٩٩ ريال بس؟','لأننا نبي الإصرار يكون بمتناول كل واحد. نبيع مباشرة بدون وسطاء، فالجودة نفسها بسعر أقل.']]]],
+ en:[['Orders',[['How do I order?','Choose your cap, add it to the cart and check out. You will get a confirmation with your order number.'],['Can I change my order after confirming?','Contact us within two hours and before it is prepared, and we will update it.'],['Is gift wrapping available?','Every cap arrives in the grey Isrār pouch with a black drawstring.']]],['Payment',[['Which payment methods do you accept?','mada, Apple Pay, Visa and Mastercard, STC Bank, barq and cash on delivery. Available methods are shown at checkout.'],['Do prices include VAT?','Yes, all prices include 15% VAT.']]],['Shipping',[['When will my order arrive?','2–4 business days in Saudi Arabia; express is 1–2 days for Riyadh, Jeddah and Dammam.'],['How do I track my order?','Use the Track order page with your order number, or the link sent to your mobile.']]],['Product',[['Will it fit me?','One size with an adjustable strap from 54 to 62 cm. It fits most heads.'],['Why only 99 SAR?','Because persistence should be within everyone’s reach. We sell direct with no middlemen, so you get the same quality for less.']]]]
+};
+
+/* ---------- state ---------- */
+const ls={get(k,d){try{const v=localStorage.getItem('israr.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('israr.'+k,JSON.stringify(v))}catch(e){}}};
+let cfg={},L=ls.get('lang','ar'),cart=ls.get('cart',[]),wish=ls.get('wish',[]),orders=ls.get('orders',[]);
+cart=cart.filter(l=>byId(l.id)).map(l=>({...l,c:colorOf(byId(l.id),l.c).k}));wish=wish.filter(k=>P.some(p=>p.colors.some(c=>k===p.id+'-'+c.k)));
+let ui={filter:'all',sort:'f',color:{},img:0,step:0,form:{},ship:'std',pay:'mada',promo:''};
+const t=k=>T[L][k];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>`<span class="price">${(+n).toLocaleString('en-US',{maximumFractionDigits:2})} ${t('sar')}</span>`;
+const save=()=>{ls.set('cart',cart);ls.set('wish',wish);ls.set('orders',orders);counts()};
+
+/* ---------- moods, daily, streak, drop ---------- */
+const MOODS={
+ rise:{en:'',ar:'',corner:'RISE',blobs:[[-10,-15,60],[55,40,55],[10,70,40]]},
+ focus:{en:'NEVER GIVE UP',ar:'لا تستسلم',corner:'FOCUS',blobs:[[25,20,55],[60,-10,40],[-15,65,45]]},
+ speed:{en:'FASTER THAN DOUBT',ar:'أسرع من الشك',corner:'SPEED',streaks:true},
+ clarity:{en:'THE DIFFERENCE IS ISRĀR',ar:'الفرق بينهم إصرار',corner:'CLARITY',blobs:[[-20,-10,55],[55,50,50]]}
+};
+const moodBg=k=>{const m=MOODS[k];return (m.blobs||[]).map(([x,y,s])=>`<span class="bl" style="left:${x}%;top:${y}%;width:${s}%;aspect-ratio:1"></span>`).join('')+(m.streaks?`<span class="sk">${Array.from({length:14},(_,i)=>`<i style="top:${6+i*6.6}%;animation-duration:${(1.6+(i*37%10)/5).toFixed(2)}s;animation-delay:-${(i*0.73%2).toFixed(2)}s;opacity:${(.25+(i*53%7)/10).toFixed(2)}"></i>`).join('')}</span>`:'')+'<span class="grain"></span>'};
+const LINES=[['الإصرار عادة لا لحظة','Persistence is a habit, not a moment'],['من يستمر يصل','Those who keep going arrive'],['ابدأ قبل أن تكون جاهزًا','Start before you are ready'],['خطوة اليوم أصدق من خطة الغد','Today’s step beats tomorrow’s plan'],['لا أحد يصفّق في اللفة العاشرة فاستمر','No one claps on lap ten, so keep going'],['التعب يزول والإنجاز يبقى','The fatigue fades, the achievement stays'],['قارن نفسك بالأمس فقط','Compare yourself only to yesterday'],['السقوط ليس نهاية الطريق','A fall is not the end of the road'],['البداية صعبة والتوقف أصعب','Starting is hard, stopping is harder'],['كل غرزة صبر','Every stitch is patience'],['ابقَ في مسارك واستمر','Stay in your lane and keep going'],['الصبر نصف الإصرار','Patience is half of persistence'],['تعب اليوم راحة الغد','Today’s effort is tomorrow’s rest'],['مرة أخرى ثم مرة أخرى','Again, and again']];
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const dayNo=()=>{const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)};
+let visit=ls.get('visit',{last:'',n:0,total:0});
+(()=>{const td=today();if(visit.last!==td){const y=new Date();y.setDate(y.getDate()-1);const ys=`${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,'0')}-${String(y.getDate()).padStart(2,'0')}`;visit.n=visit.last===ys?visit.n+1:1;visit.total++;visit.last=td;ls.set('visit',visit)}})();
+const DROP=new Date('2027-01-15T20:00:00+03:00');
+let seen=ls.get('seen',[]);
+let timers=[];const clearTimers=()=>{timers.forEach(clearInterval);timers=[]};
+
+
+const JOURNAL=[
+ {k:'rise',no:'05',ar:{h:'الساعة خمس الفجر',s:'عن اللحظة اللي ما يشوفها أحد.',b:['الصباح الباكر ما فيه جمهور. ما فيه أحد يشوفك وأنت تلبس حذاءك وتطلع. وهنا بالضبط يبدأ الفرق.','الإصرار ما يحتاج شاهد. يحتاج عادة. يوم ورا يوم، لين يصير الصعود جزء منك.','ارتفع خطوة واحدة عن أمس. بس.']},en:{h:'Five in the morning',s:'About the moment nobody sees.',b:['Early mornings have no audience. Nobody watches you lace up and head out. That is exactly where the difference begins.','Persistence needs no witness. It needs a habit. Day after day, until rising becomes part of you.','One step above yesterday. That is all.']}},
+ {k:'focus',no:'07',ar:{h:'أقرب مما تتوقع',s:'عن الهدف اللي يوضح كل ما قربت.',b:['من بعيد، كل هدف يبان ضبابي. ما تعرف تفاصيله ولا متى بتوصل.','بس كل خطوة تقرّب الصورة. ومع الوقت، اللي كان حلم يصير شي تقدر تلمسه.','كمّل. الهدف أقرب مما تتوقع.']},en:{h:'Closer than you think',s:'About the goal that sharpens as you approach.',b:['From far away, every goal looks blurry. You cannot see its details or when you will get there.','But every step brings the picture closer. In time, what was a dream becomes something you can touch.','Keep going. The goal is closer than you think.']}},
+ {k:'speed',no:'08',ar:{h:'أسرع من الشك',s:'عن الصوت اللي يقول وقّف.',b:['الشك ما يختفي. يمشي جنبك طول الطريق ويقول لك: وش الفايدة؟','ما تحتاج تسكته. تحتاج تسبقه. كل قرار تاخذه بسرعة، كل خطوة قبل ما تفكر مرتين، تبعدك عنه.','خلك أسرع من شكك.']},en:{h:'Faster than doubt',s:'About the voice that says stop.',b:['Doubt does not disappear. It runs beside you the whole way, asking: what is the point?','You do not need to silence it. You need to outrun it. Every quick decision, every step before second thoughts, puts distance between you.','Be faster than your doubt.']}},
+ {k:'clarity',no:'12',ar:{h:'الفرق بينهم إصرار',s:'عن خط رفيع بين اثنين.',b:['اثنين بدأوا نفس اليوم، بنفس الحماس. واحد وقف عند أول صعوبة، والثاني كمّل.','من برا يبانون نفس الشي. الفرق ما يبان إلا مع الوقت: واحد بقى في الضباب، والثاني صار واضح.','الفرق بينهم؟ إصرار.']},en:{h:'The difference is Isrār',s:'About a thin line between two people.',b:['Two people started on the same day with the same drive. One stopped at the first obstacle. The other kept going.','From the outside they look the same. The difference only shows with time: one stayed in the blur, the other became clear.','The difference between them? Isrār.']}}
+];
+const jcard=a=>`<a class="jc reveal" href="#j-${a.k}"><div class="mood">${moodBg(a.k)}<img src="img/logo-w.svg" alt=""></div><h3>${a[L].h}</h3><p>${a[L].s}</p></a>`;
+const journalGrid=()=>`<div class="jgrid">${JOURNAL.map(jcard).join('')}</div>`;
+/* ---------- pieces ---------- */
+const card=(p,c)=>{const w=wish.includes(p.id+'-'+c.k);return `<div class="card reveal"><a href="#${p.id}-${c.k}"><div class="ph"><img class="a" src="${c.img}" alt="${esc(p.name[L]+' '+c[L])}" loading="lazy">${p.extra?`<img class="b" src="${p.extra}" alt="" loading="lazy">`:''}${p.soon?`<span class="badge">${t('soon')}</span>`:''}</div></a><button class="ib heart${w?' on':''}" data-wish="${p.id}-${c.k}" aria-label="Wishlist">${IC.heart}</button><a class="info" href="#${p.id}-${c.k}"><h3>${p.name[L]}</h3><span class="muted" style="font-size:14px">${c[L]} · ${c.thread[L]}</span>${money(p.price)}<span class="sw">${p.colors.map(x=>`<i style="background:${x.hex}"></i>`).join('')}</span></a></div>`};
+const allCards=()=>P.flatMap(p=>p.colors.map(c=>({p,c})));
+const head=(lbl,h,p)=>`<div class="ph1"><h1>${h}</h1>${p?`<p>${p}</p>`:''}</div>`;
+const crumbs=a=>`<div class="wrap crumbs"><a href="#home">${t('home')}</a> / ${a}</div>`;
+
+/* ---------- views ---------- */
+const V={
+home(){const tags=t('heroTags');const line=LINES[dayNo()%LINES.length];const n=Math.min(visit.n,7);
+ const seenList=seen.map(x=>x.split('-')).filter(([i,c])=>byId(i)).slice(0,4);
+ return `
+<section class="mood hero3">${moodBg('rise')}
+ <div class="in"><img class="logo" src="img/logo-w.svg" alt="إصرار ISRĀR"><h1 class="sr">إصرار ISRĀR</h1>
+ <div class="cta"><a class="btn light" href="#realm">${t('heroCta')}</a><a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#story">${t('ourStory')}</a></div></div>
+</section>
+<section class="ed"><div class="wrap reveal"><p class="big">${t('edP')}</p><p class="big2" dir="${L==='ar'?'ltr':'rtl'}">${T[L==='ar'?'en':'ar'].edP}</p></div></section>
+
+<section class="mood speed" aria-hidden="true">${moodBg('speed')}<div class="mq">${Array(2).fill(['KEEP GOING','استمر','NEVER GIVE UP','لا تستسلم','ONE MORE TIME','مرة أخرى'].map(x=>`<span>${x}</span>`).join('')).join('')}</div></section>
+<section class="s"><div class="wrap daily">
+ <div class="reveal"><span class="lbl muted">${t('dailyLbl')} · <span class="lat">${today().split('-').reverse().join('.')}</span></span><p class="q">${L==='ar'?line[0]:line[1]}</p><p class="qe">${L==='ar'?line[1]:line[0]}</p><small class="muted">${t('dailyP')}</small></div>
+ <div class="reveal quote2"><p class="q">${L==='ar'?'لا يهم كم مرة سقطت<br>المهم أن تنهض في كل مرة':'It does not matter how many times you fall<br>What matters is that you rise every time'}</p><p class="qe">${L==='ar'?'It does not matter how many times you fall<br>What matters is that you rise every time':'لا يهم كم مرة سقطت<br>المهم أن تنهض في كل مرة'}</p></div></div>
+</div></section>
+<section class="craft"><div class="wrap"><video src="img/craft-loop.mp4" poster="img/craft-poster.jpg" autoplay muted loop playsinline></video>
+ <div class="t reveal"><h2>${t('craftH')}</h2><p class="mir">${T[L==='ar'?'en':'ar'].craftH}</p><p>${t('craftP')}</p></div></div></section>
+
+<section class="mood drop" id="drop" style="background:#0A0A0A"><div class="wrap"><div class="man">${t('man').map((x,i)=>`<p style="transition-delay:${i*0.25}s">${x}<small>${T[L==='ar'?'en':'ar'].man[i]}</small></p>`).join('')}</div></div></section>
+
+<section class="split"><div class="mood" style="aspect-ratio:4/5;display:grid;place-items:center">${moodBg('focus')}<div style="display:grid;justify-items:center;gap:18px"><img src="img/logo-w.svg" alt="إصرار" style="width:clamp(160px,22vw,260px)"><span style="font-size:var(--fs-lg);font-weight:600">لا تستسلم</span><span class="mtag">NEVER GIVE UP</span></div></div><div class="t reveal"><h2>${t('storyH')}</h2><p class="mir">${T[L==='ar'?'en':'ar'].storyH}</p><p>${t('storyP')}</p><div><a class="btn ghost" href="#story">${t('readStory')}</a></div></div></section>
+
+
+<section class="news"><div class="wrap"><span class="sig">${SIG}</span><h2>${t('newsH')}</h2><p style="color:#BDBDB8">${t('newsP')}</p><form id="newsF"><input id="newsE" type="email" required placeholder="${t('newsPh')}" aria-label="${t('newsPh')}"><button>${t('join').toUpperCase()}</button></form><p id="newsMsg" style="color:#BDBDB8;font-size:14px"></p></div></section>`},
+
+journal(){return `<section class="mood jhead">${moodBg('focus')}<div class="in"><span class="sig" style="color:#fff">${SIG}</span><h1 style="font-size:clamp(34px,5vw,56px)">${t('jH')}</h1><p style="opacity:.8">${t('jP')}</p></div></section><div class="wrap" style="padding:56px clamp(16px,4vw,40px) 88px">${journalGrid()}</div>`},
+
+article(k){const a=JOURNAL.find(x=>x.k===k);const m=MOODS[k];const others=JOURNAL.filter(x=>x.k!==k);
+ return `<section class="mood jhead">${moodBg(k)}<div class="in"><img src="img/logo-w.svg" alt="إصرار"><span class="mtag">${m.en}</span><span style="opacity:.85">${m.ar}</span></div></section>
+ <div class="wrap"><article class="prose"><span class="sig">${SIG}</span><h1 style="font-size:clamp(30px,4vw,46px)">${a[L].h}</h1>${a[L].b.map(p=>`<p>${p}</p>`).join('')}<p class="mtag" style="text-align:center;margin-top:24px">${m.en}</p><div style="text-align:center"><a class="btn" href="#shop">${t('shopNow')}</a></div></article>
+ <div class="sh"><h2>${t('jH')}</h2></div><div class="jgrid" style="grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));padding-bottom:88px">${others.map(jcard).join('')}</div></div>`},
+
+
+shop(){let list=allCards();if(ui.filter==='in')list=list.filter(x=>!x.p.soon);if(ui.filter==='soon')list=list.filter(x=>x.p.soon);
+ if(ui.sort==='lo')list=[...list].sort((a,b)=>a.p.price-b.p.price);if(ui.sort==='hi')list=[...list].sort((a,b)=>b.p.price-a.p.price);
+ return head('',t('shopH'),t('shopP'))+`<div class="wrap"><div class="tb"><div class="chips">${[['all',t('all')],['in',t('avail')],['soon',t('soon')]].map(([k,v])=>`<button class="chip${ui.filter===k?' on':''}" data-filter="${k}">${v}</button>`).join('')}</div><div style="display:flex;gap:12px;align-items:center"><span class="muted" style="font-size:14px">${t('items')(list.length)}</span><select class="sel" id="sortSel" aria-label="${t('sort')}">${t('sorts').map(([k,v])=>`<option value="${k}"${ui.sort===k?' selected':''}>${v}</option>`).join('')}</select></div></div>
+ <div class="grid" style="padding-bottom:88px">${list.map(({p,c})=>card(p,c)).join('')}</div></div>`},
+
+product(id,ck){const p=byId(id);const c=colorOf(p,ck||ui.color[id]);ui.color[id]=c.k;
+ const imgs=[c.img,...(p.extra?[p.extra]:[]),...p.colors.filter(x=>x.k!==c.k).map(x=>x.img)];if(ui.img>=imgs.length)ui.img=0;
+ const w=wish.includes(p.id+'-'+c.k);
+ const others=allCards().filter(x=>!(x.p.id===p.id&&x.c.k===c.k)).slice(0,4);
+ return crumbs(`<a href="#shop">${t('shopH')}</a> / ${p.name[L]}`)+`<div class="wrap"><div class="pdp">
+ <div class="gal"><div class="main" id="mainImg"><img src="${imgs[ui.img]}" alt="${esc(p.name[L]+' '+c[L])}"></div>${imgs.length>1?`<div class="thumbs">${imgs.map((s,i)=>`<button class="${i===ui.img?'on':''}" data-img="${i}" aria-label="${i+1}"><img src="${s}" alt=""></button>`).join('')}</div>`:''}</div>
+ <div class="buy"><div style="display:grid;gap:10px">${p.soon?`<span class="lbl">${t('soon')}</span>`:''}<h1>${p.name[L]}</h1><span class="muted">${p.line[L]}</span>${money(p.price)}<span class="muted" style="font-size:13px">${t('vat')}</span></div>
+  <div class="opt"><h6><span>${t('color')}: <b>${c[L]}</b> · ${c.thread[L]}</span></h6><div class="colors">${p.colors.map(x=>`<button class="${x.k===c.k?'on':''}" data-color="${x.k}" aria-label="${esc(x[L])}" title="${esc(x[L])}"><i style="background:${x.hex}"></i></button>`).join('')}</div></div>
+  <div class="opt"><h6><span>${t('size')}</span><button class="link" id="sgBtn" style="font-size:13px">${t('sizeGuide')}</button></h6><div class="size"><span class="pill">${t('oneSize')} · <bdi class="lat" dir="ltr">54–62 cm</bdi></span></div></div>
+  ${p.soon?`<button class="btn full" id="notifyBtn">${t('notify')}</button>`:`<div style="display:flex;gap:10px"><div class="qty" style="margin:0"><button data-pq="-1" aria-label="-">−</button><span id="pq">1</span><button data-pq="1" aria-label="+">+</button></div><button class="btn" style="flex:1" id="addBtn">${t('add')}</button><button class="ib heart${w?' on':''}" data-wish="${p.id}-${c.k}" aria-label="Wishlist" style="border:1px solid var(--line);width:52px;height:52px">${IC.heart}</button></div><button class="btn ghost full" id="buyBtn">${t('buyNow')}</button>`}
+  <div class="perks">${t('perks').map(([i,s])=>`<div>${IC[i]}${s}</div>`).join('')}</div>
+  <div class="acc"><details open><summary>${t('acc').details}</summary><div class="c"><ul>${t('details').map(d=>`<li>${d}</li>`).join('')}</ul></div></details>
+  <details><summary>${t('acc').ship}</summary><div class="c"><ul>${t('shipT').map(d=>`<li>${d}</li>`).join('')}</ul></div></details>
+  <details><summary>${t('reviews')}</summary><div class="c">${t('noReviews')}</div></details></div>
+ </div></div>
+ ${others.length?`<div class="sh"><h2>${t('also')}</h2></div><div class="grid" style="padding-bottom:88px">${others.map(({p,c})=>card(p,c)).join('')}</div>`:'<div style="height:40px"></div>'}</div>`},
+
+wishlist(){const list=allCards().filter(({p,c})=>wish.includes(p.id+'-'+c.k));
+ return head('',t('wishH'))+`<div class="wrap" style="padding:40px clamp(16px,4vw,40px) 88px">${list.length?`<div class="grid">${list.map(({p,c})=>card(p,c)).join('')}</div>`:`<div class="empty"><p>${t('wishE')}</p><a class="btn" href="#shop">${t('shopNow')}</a></div>`}</div>`},
+
+page(k){const d=PAGES[k][L];return head(d.lbl,d.h,d.p)+`<div class="wrap">${k==='story'?'<figure class="trk"><img src="img/story-track.webp" alt=""></figure>':''}<article class="prose">${d.body}</article></div>`},
+
+faq(){return head('',L==='ar'?'الأسئلة الشائعة':'FAQ',L==='ar'?'إذا ما لقيت جوابك، كلمنا.':'Can’t find your answer? Talk to us.')+`<div class="wrap"><div class="faq acc">${FAQ[L].map(([g,qs])=>`<h3>${g}</h3>${qs.map(([q,a])=>`<details><summary>${q}</summary><div class="c">${a}</div></details>`).join('')}`).join('')}<div style="margin-top:40px;text-align:center"><a class="btn ghost" href="#contact">${t('contactH')}</a></div></div></div>`},
+
+contact(){return head('',t('contactH'),t('contactP'))+`<div class="wrap"><div class="co" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)"><form id="cF" novalidate style="display:grid;gap:14px">
+ <div class="two"><div class="fld"><label for="c_name">${t('cName')}</label><input id="c_name" required><small>${t('req')}</small></div><div class="fld"><label for="c_email">${t('fEmail')}</label><input id="c_email" type="email" required><small>${t('badEmail')}</small></div></div>
+ <div class="fld"><label for="c_topic">${t('cTopic')}</label><select id="c_topic">${t('topics').map(x=>`<option>${x}</option>`).join('')}</select></div>
+ <div class="fld"><label for="c_msg">${t('cMsg')}</label><textarea id="c_msg" required></textarea><small>${t('req')}</small></div>
+ <button class="btn">${t('send')}</button><p id="cMsgOut" class="muted" style="font-size:14px"></p></form>
+ <div class="sum" style="background:var(--paper);padding:28px;display:grid;gap:18px;align-self:start">${t('ways').map(([a,b])=>`<div><span class="lbl muted" style="font-size:11px">${a}</span><div class="lat" style="font-size:18px;direction:ltr;text-align:start">${b}</div></div>`).join('')}<span class="muted" style="font-size:13px">${t('note')}</span></div></div></div>`},
+
+track(){return head('',t('trackH'),t('trackP'))+`<div class="wrap" style="padding:40px clamp(16px,4vw,40px) 88px;max-width:640px"><form id="tF" class="code" style="flex-wrap:wrap"><input id="t_no" placeholder="ISR-000000" aria-label="${t('trackP')}" class="lat" style="min-width:160px"><input id="t_ph" inputmode="numeric" maxlength="4" placeholder="${t('trackPh')}" aria-label="${t('trackPh')}" style="max-width:190px"><button class="btn" style="min-height:46px">${t('trackBtn')}</button></form><div id="tOut"></div></div>`},
+
+checkout(){if(!cart.length)return head('',t('coH'))+`<div class="empty"><p>${t('empty')}</p><a class="btn" href="#shop">${t('shopNow')}</a></div>`;
+ const s=ui.step,f=ui.form;
+ const fld=(id,lbl,type='text',extra='')=>`<div class="fld" data-f="${id}"><label for="f_${id}">${lbl}</label><input id="f_${id}" type="${type}" value="${esc(f[id]||'')}" ${extra}><small></small></div>`;
+ let body='';
+ if(s===0)body=`<div style="display:grid;gap:14px">${fld('name',t('fName'),'text','autocomplete="name"')}<div class="two"><div class="fld" data-f="phone"><label for="f_phone">${t('fPhone')}</label><div class="phone"><span>+966</span><input id="f_phone" type="tel" inputmode="numeric" placeholder="5X XXX XXXX" value="${esc(f.phone||'')}" autocomplete="tel-national"></div><small></small></div>${fld('email',t('fEmail'),'email','autocomplete="email"')}</div>
+  <div class="two"><div class="fld" data-f="city"><label for="f_city">${t('fCity')}</label><select id="f_city"><option value="">—</option>${t('cities').map((c,i)=>`<option value="${i}"${String(f.city)===String(i)?' selected':''}>${c}</option>`).join('')}</select><small></small></div>${fld('dist',t('fDist'))}</div>${fld('street',t('fStreet'),'text','autocomplete="street-address"')}<div class="two">${fld('short',t('fShort'),'text','placeholder="ABCD1234" class="lat"')}${fld('notes',t('fNotes'))}</div></div>`;
+ if(s===1)body=`<div class="opts">${t('ships').map(([k,a,b,fee])=>`<label class="opt2"><input type="radio" name="ship" value="${k}"${ui.ship===k?' checked':''}><span class="g"><b>${a}</b><small>${b}</small></span>${k==='std'&&sub()>=198?`<b>${t('free')}</b>`:money(fee)}</label>`).join('')}</div>`;
+ if(s===2)body=`<div class="opts">${t('pays').filter(([k])=>!cfg.pays||cfg.pays.includes(k)).map(([k,a,b])=>`<label class="opt2"><input type="radio" name="pay" value="${k}"${ui.pay===k?' checked':''}><span class="g"><b>${a}</b>${b?`<small>${b}</small>`:''}</span></label>`).join('')}</div><p class="muted" style="font-size:14px;margin-top:16px;display:flex;gap:10px">${IC.lock.replace('<svg','<svg style="width:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5"')}${t('payNote')}</p>`;
+ return `<div class="wrap"><div class="crumbs"><a href="#home">${t('home')}</a> / ${t('coH')}</div><div class="co"><div>
+  <div class="stp">${t('steps').map((x,i)=>`${i?'<i></i>':''}<span class="${i<=s?'on':''}"><b>${i+1}</b>${x}</span>`).join('')}</div>
+  <form id="coF" novalidate>${body}<div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap">${s?`<button type="button" class="btn ghost" id="coBack">${t('back')}</button>`:''}<button class="btn" style="flex:1">${s<2?t('next'):t('place')}</button></div></form></div>
+  <aside class="sum" id="sum">${summary()}</aside></div></div>`},
+
+done(){const o=ui.done;if(!o)return `<div class="wrap done"><p class="muted">…</p></div>`;return `<div class="wrap done"><div class="ok">${IC.check}</div><h1 style="font-size:var(--fs-h1)">${t('doneH')}</h1><p class="muted">${t('doneP')}</p><div class="lat" style="font-size:28px;letter-spacing:.12em">${o.no}</div>${o.transfer?`<p class="xfer">${t('xferH')(o.pay==='barq'?(L==='ar'?'برق':'barq'):'STC Bank',o.total+' '+t('sar'),o.transfer,o.no)}</p>`:''}<p class="muted">${t('doneP2')}</p><div class="track">${t('tSteps').map((x,i)=>`<div class="${i===0?'on':''}"><span>${x}</span></div>`).join('')}</div><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn" href="#shop">${t('cont')}</a><a class="btn ghost" href="#track">${t('track')}</a></div></div>`}
+};
+
+/* ---------- cart maths ---------- */
+const sub=()=>cart.reduce((a,l)=>a+byId(l.id).price*l.q,0);
+const totals=()=>{const s=sub();const d=ui.promo==='ISRAR10'?Math.round(s*10)/100:0;const sh=ui.step>=1?(ui.ship==='exp'?39:(s>=198?0:25)):null;const cod=ui.pay==='cod'&&ui.step>=2?15:0;const tot=s-d+(sh||0)+cod;return{s,d,sh,cod,tot,vat:(tot-tot/1.15).toFixed(2)}};
+function summary(){const x=totals();return `<h3 style="font-size:18px">${t('summary')}</h3>${cart.map(l=>{const p=byId(l.id),c=colorOf(p,l.c);return `<div class="row" style="align-items:center"><div style="display:flex;gap:12px;align-items:center"><div style="position:relative"><img src="${c.img}" alt="" style="width:56px;height:70px;object-fit:cover"><span class="cnt" style="top:-6px;inset-inline-end:-8px">${l.q}</span></div><div><b style="font-size:14px">${p.name[L]}</b><div class="muted" style="font-size:13px">${c[L]}</div></div></div>${money(p.price*l.q)}</div>`}).join('')}
+ <form class="code" id="promoF"><input id="promo" placeholder="${t('promo')}" value="${esc(ui.promo)}" class="lat" aria-label="${t('promo')}"><button>${t('apply')}</button></form><small class="muted" id="promoMsg">${ui.promo?(ui.promo==='KEEPMOVING'?t('promoOk').replace('10','15'):t('promoOk')):t('promoHint')}</small>
+ <div style="border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px;font-size:15px"><div class="row"><span>${t('sub')}</span>${money(x.s)}</div>${x.d?`<div class="row"><span>${t('disc')}</span><span class="price">−${x.d} ${t('sar')}</span></div>`:''}<div class="row"><span>${t('shipping')}</span>${x.sh===null?`<span class="muted" style="font-size:13px">${t('taxNote')}</span>`:x.sh===0?`<span>${t('free')}</span>`:money(x.sh)}</div>${x.cod?`<div class="row"><span>${t('codFee')}</span>${money(x.cod)}</div>`:''}</div>
+ <div class="row" style="border-top:1px solid var(--ink);padding-top:14px;font-size:20px;font-weight:600"><span>${t('total')}</span>${money(x.tot)}</div><small class="muted">${t('vatInc')(x.vat)}</small>`}
+
+function renderCart(){const s=sub();const left=Math.max(0,198-s);
+ $('#cart').innerHTML=`<div class="dh"><b style="font-size:18px">${t('cart')} <span class="muted lat" style="font-weight:400">(${cart.reduce((a,l)=>a+l.q,0)})</span></b><button class="ib" data-close aria-label="Close">${IC.x}</button></div>
+ ${cart.length?`<div style="padding:16px 24px 0"><small>${left?t('freeLeft')(left):t('freeOk')}</small><div class="prog"><i style="width:${Math.min(100,s/1.98)}%"></i></div></div><div class="db">${cart.map((l,i)=>{const p=byId(l.id),c=colorOf(p,l.c);return `<div class="ln"><a href="#${p.id}-${c.k}" data-close><img src="${c.img}" alt=""></a><div><h4>${p.name[L]}</h4><div class="muted" style="font-size:13px">${c[L]} · ${t('oneSize')}</div><div class="qty"><button data-q="${i}" data-d="-1" aria-label="-">−</button><span>${l.q}</span><button data-q="${i}" data-d="1" aria-label="+">+</button></div><div><button class="rm" data-rm="${i}">${t('remove')}</button></div></div>${money(p.price*l.q)}</div>`}).join('')}</div>
+ <div class="df"><div class="row" style="font-size:17px;font-weight:600"><span>${t('sub')}</span>${money(s)}</div><small class="muted">${t('taxNote')}</small><a class="btn full" href="#checkout" data-close>${t('checkout')}</a><button class="btn ghost full" data-close>${t('cont')}</button></div>`
+ :`<div class="db empty"><span class="sig">${SIG}</span><b>${t('empty')}</b><p class="muted">${t('emptyP')}</p><a class="btn" href="#shop" data-close>${t('shopNow')}</a></div>`}`}
+
+function counts(){const n=cart.reduce((a,l)=>a+l.q,0);$('#cCnt').textContent=n||'';$('#wCnt').textContent=wish.length||''}
+
+/* ---------- chrome ---------- */
+function chrome(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ $('#lang').textContent=L==='ar'?'EN':'عربي';$('#bar').innerHTML=t('bar');$('#sigHead').innerHTML=SIG;
+ $('#nav').innerHTML=t('nav').map(([h,v])=>`<a href="#${h}" data-nav="${h}">${v}</a>`).join('');
+ $('#menu').innerHTML=`<div class="dh"><span class="sig">${SIG}</span><button class="ib" data-close aria-label="Close">${IC.x}</button></div><div class="db mnav">${[['home',t('home')],...t('nav'),['size',t('sizeGuide')],['shipping',PAGES.shipping[L].h],['track',t('trackH')],['contact',t('contactH')]].map(([h,v])=>`<a href="#${h}" data-close>${v}</a>`).join('')}</div><div class="df"><button class="btn ghost" id="lang2">${L==='ar'?'English':'العربية'}</button></div>`;
+ $('#fbrand').innerHTML=`<img src="img/logo-k.svg" alt="إصرار ISRĀR"><p class="muted">${t('fAbout')}</p><div class="pay">${['mada','Apple Pay','VISA','Mastercard','STC Bank','barq'].map(x=>`<span>${x}</span>`).join('')}</div>`;$('#fg').innerHTML=t('f').map(([h,ls])=>`<div><h5>${h}</h5>${ls.map(([a,b])=>`<a href="#${a}">${b}</a>`).join('')}</div>`).join('');
+ $('#note').textContent=t('note');$('#q').placeholder=t('search');renderCart();counts()}
+
+/* ---------- router ---------- */
+function route(keep){const h=(location.hash||'#home').slice(1);const app=$('#app');let html,nav=h;
+ let m=h.match(/^(realm)(?:-([a-z]+))?$/);
+ if(h==='shop')m=['shop','realm'];
+ if(m){if(!keep)ui.img=0;html=V.product(m[1],m[2]);nav=h==='shop'?'shop':m[1]}
+ else if(PAGES[h])html=V.page(h);
+ else if(V[h]&&!['product','page','article','journal'].includes(h))html=V[h]();
+ else html=V.home();
+ if(h!=='checkout'&&h!=='done')ui.step=0;
+ app.innerHTML=html;
+ document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===nav));
+ const st=$('#sticky');if(m&&byId(m[1])&&!byId(m[1]).soon){st.innerHTML=`<div style="display:grid"><b style="font-size:14px">${byId(m[1]).name[L]}</b>${money(byId(m[1]).price)}</div><button class="btn" id="addBtn2">${t('add')}</button>`;}else{st.innerHTML='';st.classList.remove('on')}
+ document.title=h==='home'?'ISRĀR Caps — إصرار':`${(app.querySelector('h1')?.textContent||'ISRĀR')} · ISRĀR Caps`;
+ if(!keep)window.scrollTo(0,0);observe();after(h,m)}
+
+function after(h,m){clearTimers();
+ const hero=$('#hero');if(hero){let i=0;const go=n=>{i=n;hero.querySelectorAll('.slide').forEach((s,k)=>s.classList.toggle('on',k===i));hero.querySelectorAll('[data-slide]').forEach((b,k)=>b.classList.toggle('on',k===i));const tg=t('heroTags')[i];$('#hTag').textContent=tg[0];$('#hSub').textContent=L==='ar'?tg[1]:''};hero._go=go;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timers.push(setInterval(()=>go((i+1)%3),6500))}
+ const cd=$('#cd');if(cd){const tick=()=>{let d=Math.max(0,DROP-Date.now())/1000;const v=[Math.floor(d/86400),Math.floor(d%86400/3600),Math.floor(d%3600/60),Math.floor(d%60)];cd.innerHTML=v.map((x,k)=>`<div><b>${String(x).padStart(2,'0')}</b><small>${t('cdL')[k]}</small></div>`).join('')};tick();timers.push(setInterval(tick,1000))}
+ const dr=$('#drop');if(dr)io.observe(dr);
+ if(m){const key=m[1]+'-'+ui.color[m[1]];seen=[key,...seen.filter(x=>x!==key&&!x.startsWith(m[1]+'-'))].slice(0,6);ls.set('seen',seen)}
+}
+let io;function observe(){io?.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}
+
+
+const api=(u,body)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.ok?r.json():r.json().then(j=>Promise.reject(j)));
+const trackHtml=o=>{const order=['received','preparing','shipped','delivered'];const i=order.indexOf(o.status);if(i<0)return `<p style="margin-top:20px"><b class="lat">${esc(o.no)}</b> · ${esc(t('stLabels')[o.status]||o.status)}</p>`;return `<p style="margin-top:20px" class="lat"><b>${esc(o.no)}</b>${o.tracking?` · ${esc(o.tracking)}`:''}</p><div class="track">${t('tSteps').map((x,k)=>`<div class="${k<=i?'on':''}"><span>${x}</span></div>`).join('')}</div>`};
+/* ---------- overlays ---------- */
+const open=id=>{$('#'+id).classList.add('on');$('#scrim').classList.add('on')};
+const closeAll=()=>{['cart','menu','modal','srch'].forEach(i=>$('#'+i).classList.remove('on'));$('#scrim').classList.remove('on')};
+let tt;function toast(msg,link){const el=$('#toast');el.innerHTML=`<span>${msg}</span>${link?`<a href="#" data-opencart>${t('viewCart')}</a>`:''}`;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3200)}
+function addToCart(buy){const h=location.hash.slice(1).match(/^(realm|shop)/);if(!h)return;h[1]='realm';const id=h[1],c=ui.color[id];const q=+($('#pq')?.textContent||1);const l=cart.find(x=>x.id===id&&x.c===c);l?l.q+=q:cart.push({id,c,q});save();renderCart();if(buy){location.hash='checkout'}else{open('cart')}}
+function sizeModal(){$('#mbox').innerHTML=`<button class="ib x" data-close aria-label="Close">${IC.x}</button><h2 style="margin-bottom:18px">${PAGES.size[L].h}</h2><div style="display:grid;gap:18px">${PAGES.size[L].body}</div>`;open('modal')}
+function search(){const q=$('#q').value.trim().toLowerCase();const r=q?allCards().filter(({p,c})=>[p.name.ar,p.name.en,c.ar,c.en,c.code].join(' ').toLowerCase().includes(q)):[];
+ $('#sres').innerHTML=q?(r.length?r.map(({p,c})=>`<a href="#${p.id}-${c.k}" data-close><img src="${c.img}" alt=""><span><b>${p.name[L]}</b><br><span class="muted">${c[L]}</span></span><span style="margin-inline-start:auto">${money(p.price)}</span></a>`).join(''):`<p class="muted">${t('noRes')}</p>`):''}
+
+function validate(){const f=ui.form,errs={};const g=id=>$('#f_'+id)?.value.trim()||'';['name','phone','email','city','dist','street','short','notes'].forEach(k=>f[k]=g(k));
+ if(!f.name)errs.name=t('req');const ph=f.phone.replace(/\D/g,'').replace(/^0/,'');if(!/^5\d{8}$/.test(ph))errs.phone=t('badPhone');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email))errs.email=t('badEmail');if(f.city==='')errs.city=t('req');if(!f.dist)errs.dist=t('req');if(!f.street)errs.street=t('req');
+ document.querySelectorAll('[data-f]').forEach(el=>{const k=el.dataset.f;el.classList.toggle('err',!!errs[k]);el.querySelector('small').textContent=errs[k]||''});
+ const first=Object.keys(errs)[0];if(first)$('#f_'+first).focus();return !first}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const el=e.target.closest('button,a,[data-close]');if(!el)return;const d=el.dataset;
+ if(d.close!==undefined){closeAll()}
+ if(d.opencart!==undefined){e.preventDefault();open('cart');return}
+ if(d.wish){e.preventDefault();const i=wish.indexOf(d.wish);i<0?wish.push(d.wish):wish.splice(i,1);save();document.querySelectorAll(`[data-wish="${d.wish}"]`).forEach(b=>b.classList.toggle('on',i<0));if(location.hash==='#wishlist')route(true);return}
+ if(d.quick){const l=cart.find(x=>x.id==='realm');l?l.q++:cart.push({id:'realm',c:'cream',q:1});save();renderCart();open('cart');return}
+ if(d.slide){$('#hero')._go(+d.slide);clearTimers();return}
+ if(el.id==='copyCode'){navigator.clipboard?.writeText('KEEPMOVING').then(()=>el.textContent=t('copied')).catch(()=>{});return}
+ if(d.filter){ui.filter=d.filter;route(true);return}
+ if(d.color){const id='realm';history.replaceState(null,'','#'+id+'-'+d.color);ui.img=0;route(true);return}
+ if(d.img){ui.img=+d.img;route(true);return}
+ if(d.pq){const s=$('#pq');s.textContent=Math.max(1,Math.min(10,+s.textContent+ +d.pq));return}
+ if(d.q){const l=cart[+d.q];l.q=Math.max(1,Math.min(10,l.q+ +d.d));save();renderCart();if(location.hash==='#checkout')$('#sum').innerHTML=summary();return}
+ if(d.rm){cart.splice(+d.rm,1);save();renderCart();if(location.hash==='#checkout')route(true);return}
+ switch(el.id){
+  case 'cBtn':open('cart');break;case 'burger':open('menu');break;
+  case 'lang':case 'lang2':L=L==='ar'?'en':'ar';ls.set('lang',L);closeAll();chrome();route(true);break;
+  case 'sBtn':open('srch');setTimeout(()=>$('#q').focus(),300);break;case 'sClose':closeAll();break;
+  case 'addBtn':case 'addBtn2':addToCart(false);break;case 'buyBtn':addToCart(true);break;
+  case 'sgBtn':sizeModal();break;
+  case 'notifyBtn':toast(t('notifyOk'));break;
+  case 'coBack':ui.step--;route(true);window.scrollTo(0,0);break;
+  case 'mainImg':break;
+ }});
+$('#scrim').addEventListener('click',closeAll);$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeAll()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();const th=document.querySelector('.thumbs');if(th&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){const n=th.children.length;let d=e.key==='ArrowRight'?1:-1;if(L==='ar')d=-d;ui.img=(ui.img+d+n)%n;route(true)}});
+document.addEventListener('change',e=>{if(e.target.id==='sortSel'){ui.sort=e.target.value;route(true)}if(e.target.name==='ship'){ui.ship=e.target.value;$('#sum').innerHTML=summary()}if(e.target.name==='pay'){ui.pay=e.target.value;$('#sum').innerHTML=summary()}});
+document.addEventListener('input',e=>{if(e.target.id==='q')search();if(e.target.id==='clarR')$('#stage').style.setProperty('--x',(L==='ar'?100-e.target.value:e.target.value)+'%')});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='newsF'){api('/api/subscribe',{email:$('#newsE').value}).then(()=>{$('#newsMsg').textContent=t('newsOk');f.reset()}).catch(()=>{$('#newsMsg').textContent=t('cErr')})}
+ if(f.id==='promoF'){const v=$('#promo').value.trim().toUpperCase();ui.promo=v==='ISRAR10'?v:'';$('#sum').innerHTML=summary();if(v&&!ui.promo)$('#promoMsg').textContent=t('promoBad')}
+ if(f.id==='cF'){let ok=true;[['c_name',v=>v],['c_email',v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)],['c_msg',v=>v]].forEach(([id,fn])=>{const el=$('#'+id),bad=!fn(el.value.trim());el.closest('.fld').classList.toggle('err',bad);if(bad)ok=false});if(ok){api('/api/contact',{name:$('#c_name').value,email:$('#c_email').value,topic:$('#c_topic').value,message:$('#c_msg').value}).then(()=>{$('#cMsgOut').textContent=t('cOk');f.reset()}).catch(()=>{$('#cMsgOut').textContent=t('cErr')})}}
+ if(f.id==='tF'){const no=$('#t_no').value.trim().toUpperCase(),ph=$('#t_ph').value.trim();fetch(`/api/track?no=${encodeURIComponent(no)}&phone=${encodeURIComponent(ph)}`).then(r=>r.ok?r.json():Promise.reject()).then(o=>{$('#tOut').innerHTML=trackHtml(o)}).catch(()=>{$('#tOut').innerHTML=`<p class="muted" style="margin-top:20px">${t('trackNo')}</p>`})}
+ if(f.id==='coF'){if(ui.step===0&&!validate())return;if(ui.step<2){ui.step++;route(true);window.scrollTo(0,0);return}
+  const btn=f.querySelector('button.btn:not(#coBack)');btn.disabled=true;btn.textContent=t('sending');
+  api('/api/orders',{items:cart,customer:{...ui.form,city:T.ar.cities[+ui.form.city]||''},ship:ui.ship,pay:ui.pay,promo:ui.promo}).then(r=>{location.href=r.next}).catch(()=>{btn.disabled=false;btn.textContent=t('place');toast(t('orderErr'))})}
+});
+$('#app').addEventListener('click',e=>{const m=e.target.closest('#mainImg');if(m)m.classList.toggle('z')});
+addEventListener('scroll',()=>{const st=$('#sticky'),b=$('#addBtn');if(st.innerHTML&&b)st.classList.toggle('on',b.getBoundingClientRect().bottom<0)},{passive:true});
+addEventListener('hashchange',()=>{closeAll();route()});
+
+const qs=new URLSearchParams(location.search);
+if(qs.get('order')){cart=[];ui.promo='';ui.step=0;save();fetch('/api/order-summary?no='+encodeURIComponent(qs.get('order'))).then(r=>r.ok?r.json():null).then(o=>{ui.done=o;if(location.hash==='#done')route(true)});history.replaceState(null,'',location.pathname+location.hash)}
+if(qs.get('payment')==='failed'){history.replaceState(null,'',location.pathname+'#checkout');setTimeout(()=>toast(t('payFailed')),400)}
+fetch('/api/config').then(r=>r.json()).then(c=>{cfg=c;if(!c.pays.includes(ui.pay))ui.pay=c.pays[0];if(!c.demo)$('#note').textContent='';if(location.hash==='#checkout')route(true)}).catch(()=>{});
+chrome();route();
+if(visit.total>1&&visit.n>1){const hb=$('#hello');hb.textContent=t('hello')(visit.n);hb.classList.add('on')}
+{const ld=$('#loader');let first=true;try{first=!sessionStorage.getItem('israr.ld');sessionStorage.setItem('israr.ld','1')}catch(e){}setTimeout(()=>ld.classList.add('off'),first?1300:0)}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>لوحة إصرار</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F3;--ink:#0A0A0A;--mute:#6B6B68;--line:#DCDCD8;--paper:#fff}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'IBM Plex Sans Arabic',system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.lat{font-family:'Montserrat',sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,3vw,32px);background:var(--ink);color:#fff;gap:12px;flex-wrap:wrap}
+.sig{display:inline-flex;align-items:center;gap:18px;font:500 12px 'Montserrat';letter-spacing:.3em;direction:ltr}.sig svg{width:34px;height:19px}
+main{max-width:1240px;margin:0 auto;padding:24px clamp(16px,3vw,32px) 64px;display:grid;gap:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--paper);padding:18px;display:grid;gap:4px}.tile b{font:500 28px 'Montserrat'}.tile span{color:var(--mute);font-size:13px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tabs button,.chip{min-height:40px;padding:0 16px;border:1px solid var(--line);background:var(--paper)}
+.tabs button.on,.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+input.s{min-height:40px;border:1px solid var(--line);padding:0 12px;background:var(--paper);flex:1;min-width:180px;font-size:16px}
+a.btn,button.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;background:var(--ink);color:#fff;border:1px solid var(--ink);text-decoration:none}
+button.ghost{background:transparent;color:inherit;border:1px solid currentColor;min-height:36px;padding:0 12px}
+.list{display:grid;gap:8px}
+.o{background:var(--paper);border:1px solid transparent}
+.o>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:110px minmax(0,1fr) 110px 100px 120px;gap:12px;padding:14px 16px;align-items:center}
+.o>summary::-webkit-details-marker{display:none}.o[open]{border-color:var(--ink)}
+.st{font-size:12px;padding:4px 10px;border:1px solid var(--ink);justify-self:start;white-space:nowrap}
+.st.received{background:var(--ink);color:#fff}.st.pending_payment,.st.payment_failed,.st.cancelled{border-style:dashed;color:var(--mute);border-color:var(--mute)}
+.body{padding:0 16px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;border-top:1px solid var(--line);padding-top:16px}
+.body h4{margin:0 0 6px;font-size:12px;color:var(--mute);font-weight:500}
+.act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.act select,.act input{min-height:40px;border:1px solid var(--line);padding:0 10px;background:var(--bg);font-size:16px}
+.muted{color:var(--mute)}
+.login{min-height:100vh;display:grid;place-items:center}.login form{background:var(--paper);padding:36px;display:grid;gap:14px;width:min(360px,92vw);text-align:center}
+.login input{min-height:48px;border:1px solid var(--line);padding:0 12px;font-size:16px}
+@media(max-width:700px){.o>summary{grid-template-columns:1fr auto;}.o>summary .h{display:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+{
+const CAP='<svg viewBox="0 0 80 44"><path d="M4 34 C3 16 15 5 31 5 C45 5 54 14 56 28 C64 28 74 30 78 34 C79 36 77 38 74 37 C64 35 52 35 40 36 C26 37 12 38 4 34 Z" fill="currentColor"/></svg>';
+const SIG=`<span class="sig"><span>ISRĀR</span>${CAP}<span>CAPS</span></span>`;
+const ST={pending_payment:'بانتظار الدفع',payment_failed:'فشل الدفع',received:'طلب جديد',preparing:'قيد التجهيز',shipped:'تم الشحن',delivered:'تم التوصيل',cancelled:'ملغي',refunded:'مسترجع'};
+const PAY={mada:'مدى',apple:'Apple Pay',card:'بطاقة',stcpay:'STC Pay',cod:'عند الاستلام'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+let tab='orders',filter='active',q='',data={orders:[],messages:[],subscribers:[],stats:{}};
+const get=u=>fetch(u).then(r=>{if(r.status===401)throw 401;return r.json()});
+async function load(){try{const [o,s,m,sub]=await Promise.all(['/api/admin/orders','/api/admin/stats','/api/admin/messages','/api/admin/subscribers'].map(get));data={orders:o,stats:s,messages:m,subscribers:sub};render()}catch(e){if(e===401)login();else $('#root').textContent='Error'}}
+function login(msg=''){ $('#root').innerHTML=`<div class="login"><form id="lf">${SIG}<b>لوحة التحكم</b><input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password"><button class="btn" style="justify-content:center">دخول</button><small class="muted" id="lm">${esc(msg)}</small></form></div>`;
+ $('#lf').onsubmit=e=>{e.preventDefault();fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#pw').value})}).then(r=>r.ok?load():r.json().then(j=>{$('#lm').textContent=j.error==='admin_password_not_set'?'اضبط ADMIN_PASSWORD في إعدادات السيرفر':'كلمة المرور غلط'}))}}
+const money=n=>`<span class="lat">${Number(n).toFixed(2)} ر.س</span>`;
+const fmt=d=>new Date(d.replace(' ','T')+'Z').toLocaleString('ar-SA-u-nu-latn',{dateStyle:'medium',timeStyle:'short'});
+function orders(){let l=data.orders;if(filter==='active')l=l.filter(o=>['received','preparing','shipped'].includes(o.status));else if(filter!=='all')l=l.filter(o=>o.status===filter);
+ if(q){const k=q.toLowerCase();l=l.filter(o=>[o.no,o.customer.name,o.customer.phone,o.customer.email,o.customer.city].join(' ').toLowerCase().includes(k))}
+ return `<div class="bar">${[['active','النشطة'],['received','جديدة'],['preparing','قيد التجهيز'],['shipped','مشحونة'],['delivered','موصّلة'],['pending_payment','بانتظار الدفع'],['all','الكل']].map(([k,v])=>`<button class="chip${filter===k?' on':''}" data-f="${k}">${v}</button>`).join('')}</div>
+ <div class="bar"><input class="s" id="q" placeholder="بحث برقم الطلب أو الاسم أو الجوال" value="${esc(q)}"><a class="btn" href="/api/admin/orders.csv">تصدير Excel</a></div>
+ <div class="list">${l.length?l.map(o=>`<details class="o"><summary><b class="lat">${esc(o.no)}</b><span>${esc(o.customer.name)} · <span class="muted">${esc(o.customer.city)}</span></span><span class="h muted" style="font-size:13px">${fmt(o.created_at)}</span><span class="h">${money(o.total)}</span><span class="st ${o.status}">${ST[o.status]||o.status}</span></summary>
+ <div class="body"><div><h4>العميل</h4>${esc(o.customer.name)}<br><span class="lat" dir="ltr">+966 ${esc(o.customer.phone)}</span><br>${esc(o.customer.email)}</div>
+ <div><h4>العنوان</h4>${esc(o.customer.city)} · ${esc(o.customer.dist)}<br>${esc(o.customer.street)}${o.customer.short?`<br><span class="lat">${esc(o.customer.short)}</span>`:''}${o.customer.notes?`<br><span class="muted">${esc(o.customer.notes)}</span>`:''}</div>
+ <div><h4>الطلب</h4>${o.items.map(i=>`${esc(i.name_ar)} · ${esc(i.color)} × ${i.q}`).join('<br>')}<br><span class="muted">الشحن: ${o.ship==='exp'?'سريع':'عادي'} · الدفع: ${PAY[o.pay]||o.pay}${o.promo?` · كود ${esc(o.promo)}`:''}</span><br>المجموع ${money(o.total)}</div>
+ <div><h4>تحديث الحالة</h4><div class="act"><select data-s="${esc(o.no)}">${['received','preparing','shipped','delivered','cancelled','refunded'].map(k=>`<option value="${k}"${o.status===k?' selected':''}>${ST[k]}</option>`).join('')}</select><input data-t="${esc(o.no)}" placeholder="رقم الشحنة" value="${esc(o.tracking||'')}"><button class="btn" data-save="${esc(o.no)}">حفظ</button></div></div></div></details>`).join(''):'<p class="muted">ما فيه طلبات هنا.</p>'}</div>`}
+function render(){const s=data.stats;
+ $('#root').innerHTML=`<header>${SIG}<div class="bar"><a href="/" style="color:#fff">المتجر ↗</a><button class="ghost" id="out" style="color:#fff">خروج</button></div></header><main>
+ <div class="tiles"><div class="tile"><span>الطلبات</span><b>${s.orders||0}</b></div><div class="tile"><span>المبيعات</span><b>${Number(s.revenue||0).toLocaleString('en')}</b><span>ر.س شامل الضريبة</span></div><div class="tile"><span>جديدة</span><b>${s.new||0}</b></div><div class="tile"><span>قيد التجهيز</span><b>${s.preparing||0}</b></div><div class="tile"><span>مشحونة</span><b>${s.shipped||0}</b></div></div>
+ <div class="bar tabs">${[['orders','الطلبات'],['messages',`الرسائل (${data.messages.length})`],['subscribers',`المشتركين (${data.subscribers.length})`]].map(([k,v])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${v}</button>`).join('')}</div>
+ ${tab==='orders'?orders():tab==='messages'?`<div class="list">${data.messages.map(m=>`<div class="o" style="padding:16px"><b>${esc(m.name)}</b> · <span class="muted">${esc(m.email)} · ${esc(m.topic)} · ${fmt(m.at)}</span><p style="margin:8px 0 0;white-space:pre-wrap">${esc(m.message)}</p></div>`).join('')||'<p class="muted">ما فيه رسائل.</p>'}</div>`
+ :`<div class="o" style="padding:16px"><textarea readonly style="width:100%;min-height:200px;border:0;font:14px 'Montserrat'">${esc(data.subscribers.map(x=>x.email).join('\n'))}</textarea></div>`}</main>`;
+ $('#q')?.addEventListener('input',e=>{q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.f){filter=b.dataset.f;render()}
+ if(b.dataset.tab){tab=b.dataset.tab;render()}
+ if(b.id==='out')fetch('/api/admin/logout',{method:'POST'}).then(()=>login());
+ if(b.dataset.save){const no=b.dataset.save;b.disabled=true;fetch('/api/admin/orders/'+encodeURIComponent(no),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:document.querySelector(`[data-s="${no}"]`).value,tracking:document.querySelector(`[data-t="${no}"]`).value})}).then(r=>r.json()).then(()=>load())}
+});
+load();
+}
+</script>
+</body>
+</html>

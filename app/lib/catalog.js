@@ -1,6 +1,6 @@
 // Single source of truth for prices. The browser never decides the amount.
 const CATALOG = [
-  { id: 'realm', name: 'Isrār Realm', name_ar: 'إصرار ريلم', price: 99, active: true,
+  { id: 'realm', name: 'Israr Realm', name_ar: 'Israr Realm', price: 99, active: true,
     colors: [{ k: 'cream', code: 'IR-CP001', en: 'Cream', ar: 'كريمي' }] }
 ];
 const SHIPPING = {
@@ -9,7 +9,7 @@ const SHIPPING = {
 };
 const PROMOS = { ISRAR10: 0.10 };          // code -> discount rate
 const COD_FEE = 15;
-const PAYS = ['mada', 'apple', 'card', 'stcpay', 'cod'];
+const PAYS = ['mada', 'apple', 'card', 'stcpay', 'barq', 'stcbank', 'cod'];
 
 function quote(b) {
   const raw = Array.isArray(b.items) ? b.items.slice(0, 20) : [];

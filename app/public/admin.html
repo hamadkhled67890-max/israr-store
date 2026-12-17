@@ -41,8 +41,8 @@ button.ghost{background:transparent;color:inherit;border:1px solid currentColor;
 {
 const CAP='<svg viewBox="0 0 80 44"><path d="M4 34 C3 16 15 5 31 5 C45 5 54 14 56 28 C64 28 74 30 78 34 C79 36 77 38 74 37 C64 35 52 35 40 36 C26 37 12 38 4 34 Z" fill="currentColor"/></svg>';
 const SIG=`<span class="sig"><span>ISRĀR</span>${CAP}<span>CAPS</span></span>`;
-const ST={pending_payment:'بانتظار الدفع',payment_failed:'فشل الدفع',received:'طلب جديد',preparing:'قيد التجهيز',shipped:'تم الشحن',delivered:'تم التوصيل',cancelled:'ملغي',refunded:'مسترجع'};
-const PAY={mada:'مدى',apple:'Apple Pay',card:'بطاقة',stcpay:'STC Pay',cod:'عند الاستلام'};
+const ST={awaiting_transfer:'بانتظار التحويل',pending_payment:'بانتظار الدفع',payment_failed:'فشل الدفع',received:'طلب جديد',preparing:'قيد التجهيز',shipped:'تم الشحن',delivered:'تم التوصيل',cancelled:'ملغي',refunded:'مسترجع'};
+const PAY={mada:'مدى',apple:'Apple Pay',card:'بطاقة',stcpay:'STC Bank',barq:'تحويل برق',stcbank:'تحويل STC Bank',cod:'عند الاستلام'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 let tab='orders',filter='active',q='',data={orders:[],messages:[],subscribers:[],stats:{}};
@@ -52,15 +52,15 @@ function login(msg=''){ $('#root').innerHTML=`<div class="login"><form id="lf">$
  $('#lf').onsubmit=e=>{e.preventDefault();fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#pw').value})}).then(r=>r.ok?load():r.json().then(j=>{$('#lm').textContent=j.error==='admin_password_not_set'?'اضبط ADMIN_PASSWORD في إعدادات السيرفر':'كلمة المرور غلط'}))}}
 const money=n=>`<span class="lat">${Number(n).toFixed(2)} ر.س</span>`;
 const fmt=d=>new Date(d.replace(' ','T')+'Z').toLocaleString('ar-SA-u-nu-latn',{dateStyle:'medium',timeStyle:'short'});
-function orders(){let l=data.orders;if(filter==='active')l=l.filter(o=>['received','preparing','shipped'].includes(o.status));else if(filter!=='all')l=l.filter(o=>o.status===filter);
+function orders(){let l=data.orders;if(filter==='active')l=l.filter(o=>['awaiting_transfer','received','preparing','shipped'].includes(o.status));else if(filter!=='all')l=l.filter(o=>o.status===filter);
  if(q){const k=q.toLowerCase();l=l.filter(o=>[o.no,o.customer.name,o.customer.phone,o.customer.email,o.customer.city].join(' ').toLowerCase().includes(k))}
- return `<div class="bar">${[['active','النشطة'],['received','جديدة'],['preparing','قيد التجهيز'],['shipped','مشحونة'],['delivered','موصّلة'],['pending_payment','بانتظار الدفع'],['all','الكل']].map(([k,v])=>`<button class="chip${filter===k?' on':''}" data-f="${k}">${v}</button>`).join('')}</div>
+ return `<div class="bar">${[['active','النشطة'],['received','جديدة'],['preparing','قيد التجهيز'],['shipped','مشحونة'],['delivered','موصّلة'],['awaiting_transfer','بانتظار التحويل'],['pending_payment','بانتظار الدفع'],['all','الكل']].map(([k,v])=>`<button class="chip${filter===k?' on':''}" data-f="${k}">${v}</button>`).join('')}</div>
  <div class="bar"><input class="s" id="q" placeholder="بحث برقم الطلب أو الاسم أو الجوال" value="${esc(q)}"><a class="btn" href="/api/admin/orders.csv">تصدير Excel</a></div>
  <div class="list">${l.length?l.map(o=>`<details class="o"><summary><b class="lat">${esc(o.no)}</b><span>${esc(o.customer.name)} · <span class="muted">${esc(o.customer.city)}</span></span><span class="h muted" style="font-size:13px">${fmt(o.created_at)}</span><span class="h">${money(o.total)}</span><span class="st ${o.status}">${ST[o.status]||o.status}</span></summary>
  <div class="body"><div><h4>العميل</h4>${esc(o.customer.name)}<br><span class="lat" dir="ltr">+966 ${esc(o.customer.phone)}</span><br>${esc(o.customer.email)}</div>
  <div><h4>العنوان</h4>${esc(o.customer.city)} · ${esc(o.customer.dist)}<br>${esc(o.customer.street)}${o.customer.short?`<br><span class="lat">${esc(o.customer.short)}</span>`:''}${o.customer.notes?`<br><span class="muted">${esc(o.customer.notes)}</span>`:''}</div>
  <div><h4>الطلب</h4>${o.items.map(i=>`${esc(i.name_ar)} · ${esc(i.color)} × ${i.q}`).join('<br>')}<br><span class="muted">الشحن: ${o.ship==='exp'?'سريع':'عادي'} · الدفع: ${PAY[o.pay]||o.pay}${o.promo?` · كود ${esc(o.promo)}`:''}</span><br>المجموع ${money(o.total)}</div>
- <div><h4>تحديث الحالة</h4><div class="act"><select data-s="${esc(o.no)}">${['received','preparing','shipped','delivered','cancelled','refunded'].map(k=>`<option value="${k}"${o.status===k?' selected':''}>${ST[k]}</option>`).join('')}</select><input data-t="${esc(o.no)}" placeholder="رقم الشحنة" value="${esc(o.tracking||'')}"><button class="btn" data-save="${esc(o.no)}">حفظ</button></div></div></div></details>`).join(''):'<p class="muted">ما فيه طلبات هنا.</p>'}</div>`}
+ <div><h4>تحديث الحالة</h4><div class="act"><select data-s="${esc(o.no)}">${['awaiting_transfer','received','preparing','shipped','delivered','cancelled','refunded'].map(k=>`<option value="${k}"${o.status===k?' selected':''}>${ST[k]}</option>`).join('')}</select><input data-t="${esc(o.no)}" placeholder="رقم الشحنة" value="${esc(o.tracking||'')}"><button class="btn" data-save="${esc(o.no)}">حفظ</button></div></div></div></details>`).join(''):'<p class="muted">ما فيه طلبات هنا.</p>'}</div>`}
 function render(){const s=data.stats;
  $('#root').innerHTML=`<header>${SIG}<div class="bar"><a href="/" style="color:#fff">المتجر ↗</a><button class="ghost" id="out" style="color:#fff">خروج</button></div></header><main>
  <div class="tiles"><div class="tile"><span>الطلبات</span><b>${s.orders||0}</b></div><div class="tile"><span>المبيعات</span><b>${Number(s.revenue||0).toLocaleString('en')}</b><span>ر.س شامل الضريبة</span></div><div class="tile"><span>جديدة</span><b>${s.new||0}</b></div><div class="tile"><span>قيد التجهيز</span><b>${s.preparing||0}</b></div><div class="tile"><span>مشحونة</span><b>${s.shipped||0}</b></div></div>

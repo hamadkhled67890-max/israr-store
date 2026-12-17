@@ -15,7 +15,15 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 const DEMO = !moyasar.enabled && process.env.DEMO_PAYMENTS === '1';
 const ONLINE = moyasar.enabled || DEMO;
-const PAY_METHODS = ONLINE ? ['mada', 'apple', 'card', 'stcpay', 'cod'] : ['cod'];
+// Manual wallet transfers (customer sends money to your number, you confirm in /admin)
+const WALLETS = { barq: (process.env.BARQ_NUMBER || '').trim(), stcbank: (process.env.STCBANK_NUMBER || '').trim() };
+const PAY_METHODS = [
+  ...(ONLINE ? ['mada', 'apple', 'card', 'stcpay'] : []),
+  ...(WALLETS.barq ? ['barq'] : []),
+  ...(WALLETS.stcbank && !ONLINE ? ['stcbank'] : []),
+  'cod'
+];
+const isWallet = p => p === 'barq' || p === 'stcbank';
 
 const app = express();
 app.disable('x-powered-by');
@@ -82,9 +90,9 @@ app.post('/api/orders', limit(10, 60_000), async (req, res) => {
 
   let no; do { no = orderNo(); } while (db.getOrder(no));
   if (!PAY_METHODS.includes(q.pay)) return res.status(400).json({ error: 'pay_method_unavailable' });
-  const online = q.pay !== 'cod';
+  const online = q.pay !== 'cod' && !isWallet(q.pay);
   db.createOrder({
-    no, status: online ? 'pending_payment' : 'received', customer, items: q.items,
+    no, status: isWallet(q.pay) ? 'awaiting_transfer' : online ? 'pending_payment' : 'received', customer, items: q.items,
     ship: q.ship, pay: q.pay, promo: q.promo, subtotal: q.subtotal, discount: q.discount,
     shipping: q.shipping, cod_fee: q.codFee, total: q.total
   });
@@ -176,7 +184,7 @@ app.get('/api/order-summary', (req, res) => {
   // minimal, non-sensitive summary for the thank-you page
   const o = db.getOrder(str(req.query.no, 20));
   if (!o || o.status === 'pending_payment' || o.status === 'payment_failed') return res.status(404).json({ error: 'not_found' });
-  res.json({ no: o.no, status: o.status, total: o.total, pay: o.pay });
+  res.json({ no: o.no, status: o.status, total: o.total, pay: o.pay, transfer: o.status === 'awaiting_transfer' ? WALLETS[o.pay] || '' : '' });
 });
 
 app.post('/api/subscribe', limit(5, 60_000), (req, res) => {
@@ -215,7 +223,7 @@ app.get('/api/admin/orders', admin, (req, res) => res.json(db.listOrders()));
 app.get('/api/admin/stats', admin, (req, res) => res.json(db.stats()));
 app.patch('/api/admin/orders/:no', admin, (req, res) => {
   const st = str(req.body?.status, 30);
-  const allowed = ['received', 'preparing', 'shipped', 'delivered', 'cancelled', 'refunded'];
+  const allowed = ['awaiting_transfer', 'received', 'preparing', 'shipped', 'delivered', 'cancelled', 'refunded'];
   if (!allowed.includes(st)) return res.status(400).json({ error: 'bad_status' });
   const o = db.getOrder(req.params.no);
   if (!o) return res.status(404).json({ error: 'not_found' });

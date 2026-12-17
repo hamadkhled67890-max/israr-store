@@ -28,8 +28,8 @@ h2{font-size:var(--fs-h2);letter-spacing:-.005em}h1{font-size:var(--fs-h1)}p{max
 p{margin:0}
 
 /* signature row */
-.sig{display:inline-flex;align-items:center;gap:clamp(22px,3vw,40px);font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.3em;font-weight:500;direction:ltr}
-.sig svg{width:40px;height:22px}
+.sig{display:inline-flex;align-items:center;gap:clamp(12px,1.4vw,18px);font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.3em;font-weight:500;direction:ltr}
+.sig svg{width:40px;height:22px}.sig span{margin-right:-.3em}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;background:var(--ink);color:#fff;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:background .25s,color .25s}
@@ -59,7 +59,7 @@ header.hd{position:sticky;top:0;z-index:40;background:rgba(245,245,243,.92);back
 .lang{font:600 12px 'Montserrat';letter-spacing:.12em;height:44px;padding:0 10px}
 .burger{display:none}
 @media(max-width:900px){.nav{display:none}.burger{display:grid}}
-@media(max-width:600px){.tools .lang,.tools a.ib{display:none}.hd .sig{gap:12px;font-size:11px;letter-spacing:.22em}.hd .sig svg{width:30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card h3{font-size:13px}.card .info span.muted{font-size:12px!important}}
+@media(max-width:600px){.tools .lang,.tools a.ib{display:none}.hd .sig{gap:9px;font-size:11px;letter-spacing:.22em}.hd .sig span{margin-right:-.22em}.hd .sig svg{width:30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card h3{font-size:13px}.card .info span.muted{font-size:12px!important}}
 
 /* mobile menu, drawers, modals */
 .scrim{position:fixed;inset:0;background:rgba(10,10,10,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -174,7 +174,8 @@ section.s{padding:var(--sp) 0}
 
 /* footer */
 footer{background:var(--bg);border-top:1px solid var(--line);padding-top:64px}
-.fg{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.fbrand{display:grid;justify-items:center;text-align:center;gap:14px;padding:40px 0 48px;border-top:1px solid var(--line)}.fbrand img{width:130px}.fbrand .pay{justify-content:center;margin-top:4px}
 .fg h5{margin:0 0 14px;font:600 12px 'Montserrat';letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 .fg a{display:block;padding:5px 0;font-size:15px}
 .fg a:hover{text-decoration:underline}
@@ -182,7 +183,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding-top:64px}
 .pay span{border:1px solid var(--line);padding:5px 10px;font:600 11px 'Montserrat';letter-spacing:.06em;background:var(--paper)}
 .fmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px 0;margin-top:48px;border-top:1px solid var(--line);font:500 12px 'Montserrat';direction:ltr}
 .note{font-size:13px;color:var(--mute);text-align:center;padding:0 0 28px}
-@media(max-width:800px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
+@media(max-width:800px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* page head */
 .ph1{padding:clamp(48px,7vw,88px) 0 clamp(28px,4vw,44px);text-align:center;display:grid;justify-items:center;gap:16px;border-bottom:1px solid var(--line)}
@@ -335,6 +336,12 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;background:var(--pape
 .mq span:nth-child(even){font-family:'IBM Plex Sans Arabic';letter-spacing:0;font-weight:400}
 @keyframes mq{to{transform:translateX(-50%)}}
 
+/* mirrored second-language line */
+.mir{font:400 var(--fs-md)/1.5 'Montserrat','IBM Plex Sans Arabic';opacity:.62;margin-top:6px}
+.man p small{display:block;font:400 var(--fs-md)/1.6 'Montserrat','IBM Plex Sans Arabic';opacity:.55;margin:2px 0 10px}
+.xfer{border:1px solid var(--line);padding:16px 18px;border-radius:10px;max-width:520px;line-height:1.9}
+.trk{margin:0 calc(50% - 50vw);width:100vw}.trk img{width:100%;max-height:560px;object-fit:cover;object-position:center top;display:block}
+.story-end{display:grid;justify-items:center;gap:10px;margin-top:28px;text-align:center}.story-end b{font-size:var(--fs-h3)}
 /* clarity split */
 .clar{padding:var(--sp) 0;text-align:center}
 .clar .stage{position:relative;width:min(480px,80vw);aspect-ratio:348/300;margin:64px auto 0;touch-action:pan-y;cursor:ew-resize;user-select:none}
@@ -352,7 +359,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;background:var(--pape
 .daily>div{background:var(--paper);padding:clamp(28px,4vw,48px);display:grid;gap:18px;align-content:start}
 .daily .q{font-size:var(--fs-h2);font-weight:500;line-height:1.3}
 .quote2{background:var(--ink)!important;color:#fff}.quote2 .qe{color:#8d8d88!important}
-.daily .qe{font:300 14px 'Montserrat';letter-spacing:.2em;text-transform:uppercase;color:var(--mute);direction:ltr;text-align:start}
+.daily .qe{font:400 var(--fs-md)/1.5 'Montserrat','IBM Plex Sans Arabic';color:var(--mute)}
 .dots7{display:flex;gap:10px}
 .dots7 i{flex:1;height:44px;border:1px solid var(--ink);display:grid;place-items:center;font:500 12px 'Montserrat';font-style:normal}
 .dots7 i.on{background:var(--ink);color:#fff}
@@ -387,6 +394,8 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;background:var(--pape
 /* box */
 .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .pkg{aspect-ratio:1;background:radial-gradient(120% 80% at 50% 0,#ECECE8,#DADAD5);display:grid;place-items:center;perspective:900px}
+.pkg.photo{background:#ECECE9;overflow:hidden;aspect-ratio:4/5}.pkg.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.bag{width:52%;position:relative;transition:transform 1s var(--ease)}.bag svg{width:100%;display:block;overflow:visible}.bag img{position:absolute;left:50%;top:66%;width:40%;transform:translate(-50%,-50%);opacity:.92}.pkg:hover .bag{transform:translateY(-6px)}
 .pkg .bx{width:62%;aspect-ratio:1.25;background:linear-gradient(160deg,#1a1a1a,#050505);box-shadow:0 40px 60px -20px rgba(0,0,0,.55);display:grid;place-items:center;transform:rotateX(14deg) rotateZ(-6deg);transition:transform 1s var(--ease)}
 .pkg:hover .bx{transform:rotateX(4deg) rotateZ(0)}
 .pkg .bx img{width:34%}
@@ -412,18 +421,21 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;background:var(--pape
 .drop.in .man p{opacity:1;transform:none}.man p:nth-child(2){font-weight:700}
 .card .ph,.main{aspect-ratio:3/4!important}
 .hero3{min-height:min(88vh,860px);display:grid;place-items:center;text-align:center}
-.hero3 .in{display:grid;justify-items:center;gap:20px;padding:96px 16px}
-.hero3 .logo{width:clamp(200px,24vw,300px)}
+.hero3 .in{display:grid;justify-items:center;gap:20px;padding:150px 16px 120px}
+.hero3 .logo{width:clamp(200px,24vw,300px);display:block;margin-inline:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hero3 .ar{font-size:var(--fs-lg);opacity:.85;margin-top:-6px}
-.hero3 h1{font-size:var(--fs-h2);font-weight:500;margin-top:18px}
-.hero3 .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.hero3 .hr{width:44px;height:1px;background:rgba(255,255,255,.55);margin:6px 0 2px}
+.hero3 h1.w1{font-size:clamp(34px,4.4vw,52px);font-weight:600;line-height:1.1;margin:0}
+.hero3 .w2{font:300 clamp(15px,1.7vw,20px)/1 'Montserrat';letter-spacing:.6em;margin-right:-.6em;opacity:.9}
+.hero3 .cta .btn{min-width:168px;justify-content:center}
+.hero3 .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:clamp(44px,5vw,64px)}
 .hero3 .foot{position:absolute;bottom:26px;left:0;right:0;font:500 11px 'Montserrat';letter-spacing:.3em;opacity:.7}
 @media(max-width:600px){:root{--fs-h1:28px;--fs-h2:24px;--fs-h3:17px;--fs-lg:16px;--fs-md:15px;--fs-num:52px;--sp:56px}
-.hero3{min-height:auto}.hero3 .in{padding:64px 16px 56px;gap:14px}.hero3 .logo{width:150px}.hero3 h1{margin-top:8px}
+.hero3{min-height:auto}.hero3 .in{padding:104px 16px 80px;gap:14px}.hero3 .logo{width:150px}.hero3 .cta .btn{min-width:140px}
 .btn{min-height:48px;padding:0 22px;font-size:14px}.mtag{font-size:11px;letter-spacing:.38em}
 .speed{height:84px}.mq{font-size:15px;gap:36px}.daily>div{padding:24px}.dots7 i{height:36px}
 .clar .stage{width:72vw;margin-top:36px}.clar .lr{width:72vw}.ed .wrap{gap:0}.ed p.big{font-size:16px}
-.split .t{padding:40px 20px}.pkg .bx{width:58%}.news .wrap{padding-top:56px;padding-bottom:56px}
+.split .t{padding:40px 20px}.bag{width:58%}.news .wrap{padding-top:56px;padding-bottom:56px}
 .bar{font-size:12px;padding:7px 12px}.craft .wrap{gap:28px}footer{padding-top:44px}.fmeta{margin-top:28px;font-size:11px}}
 .ed .big2{font:300 clamp(13px,1.2vw,15px)/1.9 'Montserrat','IBM Plex Sans Arabic';letter-spacing:.04em;color:var(--mute);max-width:60ch;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
 /* hello + loader */
@@ -469,6 +481,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;background:var(--pape
   <div class="wrap">
     <div class="fg" id="fg"></div>
     <div class="fmeta"><span>Headwear</span><span>2026</span><span>Collection 01</span><span>Created BY ISRĀR</span></div>
+    <div class="fbrand" id="fbrand"></div>
   </div>
   <p class="note" id="note"></p>
 </footer>
@@ -497,7 +510,7 @@ const IC={
 
 /* ---------- catalogue (prices are sample prices) ---------- */
 const P=[
- {id:'realm',name:{ar:'إصرار ريلم',en:'Isrār Realm'},line:{ar:'Classic and Luxury · تطريز بارز',en:'Classic and Luxury · raised embroidery'},price:99,soon:false,
+ {id:'realm',name:{ar:'Israr Realm',en:'Israr Realm'},line:{ar:'Classic and Luxury · تطريز بارز',en:'Classic and Luxury · raised embroidery'},price:99,soon:false,
   colors:[{k:'cream',code:'IR-CP001',ar:'كريمي',en:'Cream',thread:{ar:'تطريز أخضر',en:'Green embroidery'},hex:'#ece6d6',img:'img/cap-original.webp'}],extra:null}
 ];
 const byId=id=>P.find(p=>p.id===id);
@@ -507,33 +520,32 @@ const colorOf=(p,k)=>p.colors.find(c=>c.k===k)||p.colors[0];
 const T={
 ar:{
  hello:n=>`أهلًا من جديد. حيّاك في مكانك`,
- dailyLbl:'سطر اليوم',dailyP:'سطر جديد كل يوم. ارجع بكرة.',streakLbl:'أيام الإصرار',streakP:n=>n>=7?'كملت 7 أيام. هذي مكافأتك:':`زرنا ${7-n} أيام زيادة على التوالي وتفتح لك مكافأة.`,copy:'نسخ',copied:'انسخ ✓',rewardNote:'خصم 15% على طلبك الجاي',
- manLbl:'Manifesto',man:['ما نبيع كاب.','نبيع تذكير.','إنك بدأت.','وإنك قدها.','وإنك ما بتوقف.'],cdL:['DAYS','HOURS','MIN','SEC'],
+ dailyLbl:'سطر اليوم',dailyP:'سطر جديد عن الإصرار كل يوم',streakLbl:'أيام الإصرار',streakP:n=>n>=7?'كملت 7 أيام. هذي مكافأتك:':`زرنا ${7-n} أيام زيادة على التوالي وتفتح لك مكافأة.`,copy:'نسخ',copied:'انسخ ✓',rewardNote:'خصم 15% على طلبك الجاي',
+ manLbl:'Manifesto',man:['ليس مجرد كاب','إصرار ترتديه كل يوم','تذكير بأنك بدأت','وبأنك قادر','وبأنك لن تتوقف'],cdL:['DAYS','HOURS','MIN','SEC'],
  clarLbl:'Clarity',clarH:'اسحب. شوف الفرق.',clarL:['DOUBT','شك'],clarR:['CLARITY','وضوح'],
  jLbl:'Journal',jH:'المجلة',jP:'قصص قصيرة عن الإصرار.',read:'اقرأ',
- boxLbl:'The box',boxH:'تفتحه كأنك تفتح هدية لنفسك',boxP:'كل كاب يوصل في علبة سوداء بشعار أبيض، مع بطاقة إصرار. تفتحها وتعرف إن التفاصيل كانت مقصودة.',
- seenH:'شفتها مؤخرًا',heroTags:[['KEEP MOVING','كل خطوة تقرّبك'],['KEEP RISING','كل يوم أعلى'],['FASTER THAN DOUBT','أسرع من الشك']],
+ boxLbl:'The pouch',boxH:'يصلك في كيس إصرار',boxP:'كل كاب يصلك في كيس رمادي مرن يحمل شعار إصرار باللون الأسود في منتصفه، ويُغلق من الأعلى بخيط أسود.',
+ seenH:'شفتها مؤخرًا',heroTags:[],
  bar:'شحن مجاني داخل السعودية لما تطلب <b>كابين أو أكثر</b> · استرجاع خلال 14 يوم',
  nav:[['shop','المتجر'],['story','قصتنا'],['faq','المساعدة']],
- heroH:'للي ما يوقفون.',heroSub:'كاب صُنع لمن يكمل الطريق حين يتوقف الجميع.',heroCta:'اطلبه الآن',shopNow:'تسوّق الآن',ourStory:'قصتنا',
+ heroH:'إصرار',heroSub:'',heroCta:'اطلبه الآن',shopNow:'تسوّق الآن',ourStory:'قصتنا',
  edLbl:'Collection 01',edP:'فيه ناس توقف عند أول عثرة، وفيه ناس تطيح وتقوم وتكمل. إصرار مو كاب تلبسه وتنساه، هو تذكير فوق راسك كل يوم: إنك بدأت، وإنك قدها، وإنك ما بتوقف.',
- colLbl:'Collection 01',colH:'الإصدار الأول',featP:'قطعة واحدة، أخذت كل وقتنا. قطن تويل فاخر، تطريز بارز تحسه بأصابعك، وتفاصيل ما تلاحظها إلا إذا قربت.',featB:['تطريز «Israr Realm» ثلاثي الأبعاد','مقاس واحد يناسب 54–62 سم','يوصلك في علبة إصرار السوداء'],launch:'سعر الإطلاق',viewAll:'عرض الكل',
- craftLbl:'The craft',craftH:'غرزة، لكاب واحد.',craftP:'كل كاب يمر على مكينة تطريز عالية الكثافة، غرزة ورا غرزة، لين يطلع الاسم بارز تحس فيه بأصابعك. ما فيه شي عظيم ينصنع بحركة وحدة.',
- specs:[['القماش','قطن بولي تويل 280 GSM'],['التطريز','ثلاثي الأبعاد + مسطح'],['المقاس','مقاس واحد 54–62 سم'],['الإغلاق','حزام بإبزيم نحاسي']],
- storyLbl:'Our story',storyH:'اسمنا وعد نلبسه',storyP:'إصرار ما هي كلمة نطبعها، هي طريقة نمشي فيها. بدأنا من فكرة بسيطة: الكاب اللي تلبسه في يومك الطويل لازم يكون بنفس عزيمتك. تفاصيل هادية، خامات تعيش، وتطريز ما يبهت.',readStory:'اقرأ القصة',
- svc:[['truck','شحن سريع','٢–٤ أيام عمل داخل المملكة'],['lock','دفع آمن','مدى، Apple Pay، فيزا، STC Pay'],['back','استرجاع سهل','خلال 14 يوم من الاستلام'],['needle','تطريز بارز','عالي الكثافة، ما يبهت مع الغسيل']],
+ colLbl:'Collection 01',colH:'الإصدار الأول',featP:'قطعة واحدة تحمل اسم إصرار.',featB:['تطريز «Israr Realm»','مقاس واحد يناسب 54–62 سم','يصلك في كيس إصرار'],launch:'سعر الإطلاق',viewAll:'عرض الكل',
+ craftLbl:'The craft',craftH:'الإصرار غرزة بعد غرزة',craftP:'لا شيء عظيم يُصنع بحركة واحدة. التطريز مثل الإصرار، غرزة بعد غرزة حتى يكتمل الاسم.',
+ 
+ storyLbl:'Our story',storyH:'الإصرار هويتنا',storyP:'إصرار ليست كلمة نطبعها، بل طريقة نمشي بها. بدأنا من فكرة واحدة: أن يرافقك في يومك الطويل شيء يذكّرك بأنك لم تتوقف، وبأن كل خطوة تقرّبك.',readStory:'اقرأ القصة',
+ svc:[['truck','شحن سريع','٢–٤ أيام عمل داخل المملكة'],['lock','دفع آمن','مدى، Apple Pay، فيزا، STC Bank، برق'],['back','استرجاع سهل','خلال 14 يوم من الاستلام'],['needle','تطريز بارز','عالي الكثافة، ما يبهت مع الغسيل']],
  filmLbl:'Film',filmH:'Every Stitch',filmP:'فيلم قصير عن اللي يصير قبل ما يوصلك الكاب. شغّل الصوت.',
- newsH:'خلك أول من يعرف',newsP:'الإصدارات الجديدة والكميات المحدودة توصلك قبل الكل.',newsPh:'بريدك الإلكتروني',join:'اشترك',newsOk:'تمام، سجلناك. بتوصلك أخبارنا أول بأول.',
- f:[['المتجر',[['shop','كل المنتجات'],['realm','إصرار ريلم'],['wishlist','المفضلة']]],['المساعدة',[['faq','الأسئلة الشائعة'],['shipping','الشحن والاسترجاع'],['size','دليل المقاس'],['track','تتبع طلبك']]],['إصرار',[['story','قصتنا'],['care','العناية بالكاب'],['contact','تواصل معنا'],['terms','الشروط والخصوصية']]]],
- fAbout:'كابات سعودية بهوية أحادية اللون، مصنوعة للي يكملون.',
+ newsH:'انضم لمجتمع إصرار',newsP:'كن أول من يعرف بالإصدارات الجديدة',newsPh:'بريدك الإلكتروني',join:'اشترك',newsOk:'تمام، سجلناك. بتوصلك أخبارنا أول بأول.',
+ f:[['المتجر',[['shop','كل المنتجات'],['realm','Israr Realm'],['wishlist','المفضلة']]],['المساعدة',[['faq','الأسئلة الشائعة'],['shipping','الشحن والاسترجاع'],['size','دليل المقاس'],['track','تتبع طلبك']]],['إصرار',[['story','قصتنا'],['care','العناية بالكاب'],['contact','تواصل معنا'],['terms','الشروط والخصوصية']]]],
+ fAbout:'كابات سعودية تحمل معنى الإصرار',
  note:'وضع تجريبي: الدفع الحقيقي يتفعّل بعد إضافة مفاتيح ميسّر.',
  sar:'ر.س',add:'أضف للسلة',buyNow:'اشترِ الآن',notify:'نبّهني عند التوفر',soon:'قريبًا',new:'جديد',
  color:'اللون',size:'المقاس',oneSize:'مقاس واحد · قابل للتعديل',sizeGuide:'دليل المقاس',qty:'الكمية',
  vat:'السعر شامل ضريبة القيمة المضافة',
  perks:[['truck','يوصلك خلال ٢–٤ أيام عمل'],['back','استرجاع مجاني خلال 14 يوم'],['lock','دفع آمن ومشفّر']],
  acc:{details:'التفاصيل',spec:'المواصفات',care:'العناية',ship:'الشحن والاسترجاع'},
- details:['تطريز "Israr Realm" بخط كلاسيكي بارز ثلاثي الأبعاد','عبارة "Classic and Luxury" بتطريز مسطح دقيق','تاج منظم يحافظ على شكله، ومقدمة منحنية','فتحات تهوية مطرزة وزر علوي من نفس القماش','شريط عرق قطني ناعم من الداخل'],
- specT:[['رمز المنتج','code'],['النوع','كاب بيسبول (Dad Cap)'],['القماش','بولي-قطن تويل فاخر'],['التركيب','65% بوليستر / 35% قطن · 280 GSM'],['التطريز','3D + مسطح، عالي الكثافة'],['الإغلاق','حزام قابل للتعديل بإبزيم نحاسي'],['المقاس','بالغين، مقاس واحد 54–62 سم']],
+ details:['تطريز "Israr Realm" بخط كلاسيكي','عبارة "Classic and Luxury"'],
  careT:['امسحه بقطعة قماش رطبة أو اغسله يدويًا بماء بارد','لا تستخدم المبيض ولا المجفف','جففه على شكله بعيد عن الشمس المباشرة','لا تكوي التطريز مباشرة'],
  shipT:['شحن عادي داخل السعودية: ٢–٤ أيام عمل، 25 ر.س، مجاني لكابين أو أكثر','شحن سريع للرياض وجدة والدمام: يوم إلى يومين، 39 ر.س','دول الخليج: ٥–٧ أيام عمل','استرجاع أو استبدال خلال 14 يوم بحالته الأصلية'],
  reviews:'التقييمات',noReviews:'ما فيه تقييمات للحين. كن أول من يقيّم بعد ما يوصلك طلبك.',
@@ -551,45 +563,44 @@ ar:{
  req:'هذا الحقل مطلوب',badPhone:'اكتب رقم جوال سعودي صحيح يبدأ بـ 5',badEmail:'اكتب بريد صحيح',
  cities:['الرياض','جدة','الدمام','الخبر','مكة المكرمة','المدينة المنورة','الطائف','أبها','القصيم','تبوك','حائل','جازان','نجران','الأحساء','مدينة أخرى'],
  ships:[['std','شحن عادي','٢–٤ أيام عمل',25],['exp','شحن سريع','يوم إلى يومين · الرياض، جدة، الدمام',39]],
- pays:[['mada','مدى',''],['apple','Apple Pay',''],['card','بطاقة ائتمانية','Visa · Mastercard'],['stcpay','STC Pay',''],['cod','الدفع عند الاستلام','رسوم إضافية 15 ر.س']],
+ pays:[['mada','مدى',''],['apple','Apple Pay',''],['card','بطاقة ائتمانية','Visa · Mastercard'],['stcpay','STC Bank',''],['barq','برق','تحويل لرقم المتجر بعد الطلب'],['stcbank','STC Bank','تحويل لرقم المتجر بعد الطلب'],['cod','الدفع عند الاستلام','رسوم إضافية 15 ر.س']],
  payNote:'بعد التأكيد تنتقل لصفحة الدفع الآمنة (ميسّر) لإتمام الدفع. بيانات بطاقتك ما تمر على سيرفرنا ولا تنحفظ عندنا.',
  next:'التالي',back:'رجوع',place:'تأكيد الطلب',summary:'ملخص الطلب',shipping:'الشحن',free:'مجاني',codFee:'رسوم الدفع عند الاستلام',disc:'الخصم',total:'الإجمالي',vatInc:v=>`شامل ضريبة 15%: ${v} ر.س`,
  promo:'كود الخصم',apply:'تطبيق',promoOk:'تم تطبيق الخصم 10%',promoBad:'الكود غير صحيح',promoHint:'',
- doneH:'شكرًا، طلبك وصلنا',doneP:'رقم طلبك',doneP2:'بنرسل لك تحديثات الشحن على جوالك.',track:'تتبع الطلب',
- trackH:'تتبع طلبك',trackP:'اكتب رقم الطلب وآخر ٤ أرقام من جوالك.',trackPh:'آخر ٤ أرقام من الجوال',stLabels:{pending_payment:'بانتظار الدفع',payment_failed:'لم يكتمل الدفع',cancelled:'ملغي',refunded:'مسترجع'},payFailed:'ما اكتمل الدفع. جرّب مرة ثانية أو اختر طريقة ثانية.',orderErr:'ما قدرنا ننشئ الطلب، جرّب مرة ثانية.',sending:'جاري التحويل للدفع…',trackBtn:'تتبع',trackNo:'ما لقينا طلب بهذي البيانات.',
+ doneH:'شكرًا، طلبك وصلنا',xferH:(w,a,n,no)=>`حوّل <b>${a}</b> عبر ${w} إلى الرقم <b class="lat" dir="ltr">${n}</b> واكتب رقم الطلب <b class="lat">${no}</b> في ملاحظة التحويل. نؤكد طلبك أول ما يوصلنا التحويل`,doneP:'رقم طلبك',doneP2:'بنرسل لك تحديثات الشحن على جوالك.',track:'تتبع الطلب',
+ trackH:'تتبع طلبك',trackP:'اكتب رقم الطلب وآخر ٤ أرقام من جوالك.',trackPh:'آخر ٤ أرقام من الجوال',stLabels:{awaiting_transfer:'بانتظار التحويل',pending_payment:'بانتظار الدفع',payment_failed:'لم يكتمل الدفع',cancelled:'ملغي',refunded:'مسترجع'},payFailed:'ما اكتمل الدفع. جرّب مرة ثانية أو اختر طريقة ثانية.',orderErr:'ما قدرنا ننشئ الطلب، جرّب مرة ثانية.',sending:'جاري التحويل للدفع…',trackBtn:'تتبع',trackNo:'ما لقينا طلب بهذي البيانات.',
  tSteps:['تم استلام الطلب','جاري التجهيز والتطريز','تم الشحن','تم التوصيل'],
  contactH:'تواصل معنا',contactP:'فريقنا يرد خلال يوم عمل، من الأحد للخميس، ٩ص–٥م.',cName:'الاسم',cMsg:'رسالتك',cTopic:'الموضوع',topics:['استفسار عن طلب','المقاسات','الاسترجاع والاستبدال','طلبات الجملة والشركات','أخرى'],send:'إرسال',cOk:'وصلتنا رسالتك، بنرد عليك خلال يوم عمل.',cErr:'صار خطأ، جرّب مرة ثانية.',
  ways:[['واتساب','+966 5X XXX XXXX'],['البريد','hello@israr.sa'],['إنستقرام','@israr']],
 },
 en:{
  hello:n=>`Welcome back. Good to see you again`,
- dailyLbl:'Line of the day',dailyP:'A new line every day. Come back tomorrow.',streakLbl:'Persistence days',streakP:n=>n>=7?'Seven days in a row. Here is your reward:':`Visit ${7-n} more days in a row to unlock a reward.`,copy:'Copy',copied:'Copied ✓',rewardNote:'15% off your next order',
- manLbl:'Manifesto',man:['We don’t sell caps.','We sell a reminder.','That you started.','That you can.','That you won’t stop.'],cdL:['DAYS','HOURS','MIN','SEC'],
+ dailyLbl:'Line of the day',dailyP:'A new line on persistence, every day',streakLbl:'Persistence days',streakP:n=>n>=7?'Seven days in a row. Here is your reward:':`Visit ${7-n} more days in a row to unlock a reward.`,copy:'Copy',copied:'Copied ✓',rewardNote:'15% off your next order',
+ manLbl:'Manifesto',man:['Not just a cap','Persistence you wear every day','A reminder that you started','That you can','And that you will not stop'],cdL:['DAYS','HOURS','MIN','SEC'],
  clarLbl:'Clarity',clarH:'Drag. See the difference.',clarL:['DOUBT','شك'],clarR:['CLARITY','وضوح'],
  jLbl:'Journal',jH:'Journal',jP:'Short stories about persistence.',read:'Read',
- boxLbl:'The box',boxH:'Open it like a gift to yourself',boxP:'Every cap comes in a black box with a white logo and an Isrār card. You open it and know every detail was intended.',
- seenH:'Recently viewed',heroTags:[['KEEP MOVING','Every step brings you closer'],['KEEP RISING','Higher every day'],['FASTER THAN DOUBT','Faster than doubt']],
+ boxLbl:'The pouch',boxH:'Delivered in the Isrār pouch',boxP:'Every cap arrives in a flexible grey pouch with the Isrār logo in black at its centre, closed at the top with a black drawstring.',
+ seenH:'Recently viewed',heroTags:[],
  bar:'Free shipping in Saudi Arabia on <b>2 caps or more</b> · 14-day returns',
  nav:[['shop','Shop'],['story','Story'],['faq','Help']],
- heroH:'For the ones who don’t stop.',heroSub:'A cap made for whoever keeps going when everyone else stops.',heroCta:'Order now',shopNow:'Shop now',ourStory:'Our story',
+ heroH:'Isrār',heroSub:'',heroCta:'Order now',shopNow:'Shop now',ourStory:'Our story',
  edLbl:'Collection 01',edP:'Some stop at the first stumble. Others fall, rise, and keep going. Isrār is not a cap you wear and forget. It is a reminder above your head, every day: you started, you can, and you won’t stop.',
- colLbl:'Collection 01',colH:'The first edition',featP:'One piece that took all our time. Premium cotton twill, raised embroidery you can feel, and details you only notice up close.',featB:['3D “Israr Realm” embroidery','One size fits 54–62 cm','Arrives in the black Isrār box'],launch:'Launch price',viewAll:'View all',
- craftLbl:'The craft',craftH:'stitches. One cap.',craftP:'Every cap runs through a high-density embroidery machine, stitch after stitch, until the name stands raised enough to feel with your fingers. Nothing great is made in one move.',
- specs:[['Fabric','Poly-cotton twill, 280 GSM'],['Embroidery','3D + flat'],['Fit','One size, 54–62 cm'],['Closure','Brass-buckle strap']],
- storyLbl:'Our story',storyH:'A promise you wear',storyP:'Isrār is not a word we print. It is the way we move. We started from one simple idea: the cap you wear through a long day should carry the same resolve you do. Quiet details, materials that last, embroidery that never fades.',readStory:'Read the story',
- svc:[['truck','Fast shipping','2–4 business days in KSA'],['lock','Secure payment','mada, Apple Pay, Visa, STC Pay'],['back','Easy returns','Within 14 days of delivery'],['needle','Raised embroidery','High density, built to last']],
+ colLbl:'Collection 01',colH:'The first edition',featP:'One piece that carries the name Isrār.',featB:['“Israr Realm” embroidery','One size fits 54–62 cm','Arrives in the Isrār pouch'],launch:'Launch price',viewAll:'View all',
+ craftLbl:'The craft',craftH:'Persistence, stitch by stitch',craftP:'Nothing great is made in one move. Embroidery is like persistence, stitch after stitch until the name is complete.',
+ 
+ storyLbl:'Our story',storyH:'Persistence is our identity',storyP:'Isrār is not a word we print, it is the way we move. We started from one idea: that through your long day, something stays with you to remind you that you have not stopped, and that every step brings you closer.',readStory:'Read the story',
+ svc:[['truck','Fast shipping','2–4 business days in KSA'],['lock','Secure payment','mada, Apple Pay, Visa, STC Bank, barq'],['back','Easy returns','Within 14 days of delivery'],['needle','Raised embroidery','High density, built to last']],
  filmLbl:'Film',filmH:'Every Stitch',filmP:'A short film about what happens before the cap reaches you. Sound on.',
- newsH:'Be the first to know',newsP:'New drops and limited runs, before anyone else.',newsPh:'Your email',join:'Join',newsOk:'You’re in. We’ll keep you posted.',
- f:[['Shop',[['shop','All products'],['realm','Isrār Realm'],['wishlist','Wishlist']]],['Help',[['faq','FAQ'],['shipping','Shipping & returns'],['size','Size guide'],['track','Track your order']]],['Isrār',[['story','Our story'],['care','Cap care'],['contact','Contact'],['terms','Terms & privacy']]]],
- fAbout:'Saudi caps with a monochrome identity, made for the ones who keep going.',
+ newsH:'Join the Isrār community',newsP:'Be the first to know about new releases',newsPh:'Your email',join:'Join',newsOk:'You’re in. We’ll keep you posted.',
+ f:[['Shop',[['shop','All products'],['realm','Israr Realm'],['wishlist','Wishlist']]],['Help',[['faq','FAQ'],['shipping','Shipping & returns'],['size','Size guide'],['track','Track your order']]],['Isrār',[['story','Our story'],['care','Cap care'],['contact','Contact'],['terms','Terms & privacy']]]],
+ fAbout:'Saudi caps that carry the meaning of persistence',
  note:'Demo mode: live payments switch on once the Moyasar keys are added.',
  sar:'SAR',add:'Add to cart',buyNow:'Buy now',notify:'Notify me',soon:'Soon',new:'New',
  color:'Colour',size:'Size',oneSize:'One size · adjustable',sizeGuide:'Size guide',qty:'Qty',
  vat:'Price includes VAT',
  perks:[['truck','Delivered in 2–4 business days'],['back','Free returns within 14 days'],['lock','Secure, encrypted checkout']],
  acc:{details:'Details',spec:'Specifications',care:'Care',ship:'Shipping & returns'},
- details:['"Israr Realm" in raised 3D classic script embroidery','"Classic and Luxury" in fine flat embroidery','Structured crown that holds its shape, curved brim','Embroidered eyelets and matched top button','Soft cotton sweatband inside'],
- specT:[['Style code','code'],['Product','Baseball cap (dad cap)'],['Fabric','Premium poly-cotton twill'],['Composition','65% polyester / 35% cotton · 280 GSM'],['Embroidery','3D + flat, high density'],['Closure','Adjustable strap, brass buckle'],['Fit','Adult, one size 54–62 cm']],
+ details:['"Israr Realm" embroidery in classic script','"Classic and Luxury" lettering'],
  careT:['Spot clean with a damp cloth or hand wash cold','No bleach, no tumble dryer','Dry in shape, away from direct sun','Do not iron the embroidery'],
  shipT:['Standard in Saudi Arabia: 2–4 business days, 25 SAR, free on 2+ caps','Express to Riyadh, Jeddah, Dammam: 1–2 days, 39 SAR','GCC: 5–7 business days','Return or exchange within 14 days in original condition'],
  reviews:'Reviews',noReviews:'No reviews yet. Be the first once your order arrives.',
@@ -606,12 +617,12 @@ en:{
  req:'This field is required',badPhone:'Enter a valid Saudi mobile starting with 5',badEmail:'Enter a valid email',
  cities:['Riyadh','Jeddah','Dammam','Khobar','Makkah','Madinah','Taif','Abha','Qassim','Tabuk','Hail','Jazan','Najran','Al-Ahsa','Other city'],
  ships:[['std','Standard','2–4 business days',25],['exp','Express','1–2 days · Riyadh, Jeddah, Dammam',39]],
- pays:[['mada','mada',''],['apple','Apple Pay',''],['card','Credit card','Visa · Mastercard'],['stcpay','STC Pay',''],['cod','Cash on delivery','Extra 15 SAR fee']],
+ pays:[['mada','mada',''],['apple','Apple Pay',''],['card','Credit card','Visa · Mastercard'],['stcpay','STC Bank',''],['barq','barq','Transfer to the store number after ordering'],['stcbank','STC Bank','Transfer to the store number after ordering'],['cod','Cash on delivery','Extra 15 SAR fee']],
  payNote:'After you confirm, you continue to the secure Moyasar payment page. Your card details never touch or stay on our servers.',
  next:'Continue',back:'Back',place:'Place order',summary:'Order summary',shipping:'Shipping',free:'Free',codFee:'Cash on delivery fee',disc:'Discount',total:'Total',vatInc:v=>`Includes 15% VAT: ${v} SAR`,
  promo:'Discount code',apply:'Apply',promoOk:'10% discount applied',promoBad:'Invalid code',promoHint:'',
- doneH:'Thank you, your order is in',doneP:'Your order number',doneP2:'Shipping updates will be sent to your mobile.',track:'Track order',
- trackH:'Track your order',trackP:'Enter your order number and the last 4 digits of your mobile.',trackPh:'Last 4 digits of mobile',stLabels:{pending_payment:'Awaiting payment',payment_failed:'Payment not completed',cancelled:'Cancelled',refunded:'Refunded'},payFailed:'Payment was not completed. Try again or choose another method.',orderErr:'We could not create the order, please try again.',sending:'Redirecting to payment…',trackBtn:'Track',trackNo:'No order matches these details.',
+ doneH:'Thank you, your order is in',xferH:(w,a,n,no)=>`Transfer <b>${a}</b> via ${w} to <b class="lat" dir="ltr">${n}</b> and write order number <b class="lat">${no}</b> in the transfer note. We confirm your order as soon as the transfer arrives`,doneP:'Your order number',doneP2:'Shipping updates will be sent to your mobile.',track:'Track order',
+ trackH:'Track your order',trackP:'Enter your order number and the last 4 digits of your mobile.',trackPh:'Last 4 digits of mobile',stLabels:{awaiting_transfer:'Awaiting transfer',pending_payment:'Awaiting payment',payment_failed:'Payment not completed',cancelled:'Cancelled',refunded:'Refunded'},payFailed:'Payment was not completed. Try again or choose another method.',orderErr:'We could not create the order, please try again.',sending:'Redirecting to payment…',trackBtn:'Track',trackNo:'No order matches these details.',
  tSteps:['Order received','Preparing and embroidering','Shipped','Delivered'],
  contactH:'Contact us',contactP:'Our team replies within one business day, Sunday to Thursday, 9am–5pm.',cName:'Name',cMsg:'Your message',cTopic:'Topic',topics:['Order question','Sizing','Returns & exchanges','Wholesale & corporate','Other'],send:'Send',cOk:'Message received. We’ll reply within one business day.',cErr:'Something went wrong, please try again.',
  ways:[['WhatsApp','+966 5X XXX XXXX'],['Email','hello@israr.sa'],['Instagram','@israr']],
@@ -619,20 +630,20 @@ en:{
 
 /* long-form pages */
 const PAGES={
- story:{ar:{h:'قصتنا',lbl:'Our story',p:'اسمنا هو وعدنا.',body:`<p>إصرار بدأت من سؤال بسيط: وش الفرق بين اللي يوصل واللي يوقف؟ الجواب ما كان الموهبة ولا الحظ. كان الإصرار.</p><h2>طريق، مو منصة</h2><p>نشوف الحياة طريق طويل. ما فيه جمهور في الكيلو العاشر، وما فيه تصفيق الساعة خمس الفجر. فيه أنت ومسارك. صممنا كاباتنا لهذي اللحظات بالضبط.</p><h2>أحادي اللون، عن قصد</h2><p>أسود وأبيض. بدون ضجيج. لأن اللي يعرف وين رايح ما يحتاج يرفع صوته. هويتنا هادية، والتفاصيل هي اللي تتكلم: تطريز بارز، خامات تتحمل، وقصّة تحافظ على شكلها سنين.</p><h2>مصنوع ليكمل</h2><p>كل كاب يمر بأكثر من 12 ألف غرزة قبل ما يوصلك. نختار الخامة، نراجع التطريز، ونغلّفه بعلبة سوداء بشعار أبيض. لأن الإصرار يبان في التفاصيل الصغيرة.</p><p class="lat" style="letter-spacing:.5em;text-align:center;margin-top:24px">KEEP MOVING</p>`},
-     en:{h:'Our story',lbl:'Our story',p:'Our name is our promise.',body:`<p>Isrār began with a simple question: what separates the ones who arrive from the ones who stop? It was never talent or luck. It was persistence.</p><h2>A road, not a podium</h2><p>We see life as a long road. There is no crowd at mile ten and no applause at five in the morning. There is you and your lane. We design our caps for exactly those moments.</p><h2>Monochrome, on purpose</h2><p>Black and white. No noise. Whoever knows where they are going does not need to shout. Our identity is quiet and the details do the talking: raised embroidery, materials that last, a shape that holds for years.</p><h2>Made to keep going</h2><p>Every cap goes through more than 12,000 stitches before it reaches you. We choose the fabric, check the embroidery and pack it in a black box with a white logo, because persistence shows in the small details.</p><p class="lat" style="letter-spacing:.5em;text-align:center;margin-top:24px">KEEP MOVING</p>`}},
- size:{ar:{h:'دليل المقاس',lbl:'Size & fit',p:'مقاس واحد يناسب أغلب الرؤوس، بحزام قابل للتعديل.',body:`<div class="steps"><div><b>01</b><strong>جيب شريط قياس</strong><span class="muted">أو خيط ومسطرة.</span></div><div><b>02</b><strong>قِس محيط الرأس</strong><span class="muted">فوق الأذن بـ ١ سم، ومن منتصف الجبهة.</span></div><div><b>03</b><strong>قارن بالجدول</strong><span class="muted">لو كنت بين مقاسين، الحزام يضبطها.</span></div></div><table class="t stack"><thead><tr><th>المقاس</th><th>محيط الرأس</th><th>الملاءمة</th></tr></thead><tbody><tr><td>ضيق</td><td class="lat">54–56 cm</td><td>شد الحزام لآخر فتحاته</td></tr><tr><td>متوسط</td><td class="lat">56–59 cm</td><td>الحزام في المنتصف</td></tr><tr><td>واسع</td><td class="lat">59–62 cm</td><td>الحزام مفتوح للآخر</td></tr></tbody></table><h2>أبعاد الكاب</h2><table class="t stack"><thead><tr><th>القياس</th><th>القيمة</th></tr></thead><tbody><tr><td>ارتفاع التاج</td><td class="lat">12.0 cm</td></tr><tr><td>عرض الواجهة</td><td class="lat">18.0 cm</td></tr><tr><td>طول المقدمة (الفيزور)</td><td class="lat">7.0 cm</td></tr><tr><td>العمق الجانبي</td><td class="lat">27.0 cm</td></tr></tbody></table><p class="muted">القصّة منخفضة (Low profile) بمقدمة منحنية، تناسب الرجال والنساء.</p>`},
-     en:{h:'Size guide',lbl:'Size & fit',p:'One size fits most, with an adjustable strap.',body:`<div class="steps"><div><b>01</b><strong>Grab a tape</strong><span class="muted">Or a string and a ruler.</span></div><div><b>02</b><strong>Measure your head</strong><span class="muted">1 cm above the ears, across mid-forehead.</span></div><div><b>03</b><strong>Check the table</strong><span class="muted">Between sizes? The strap takes care of it.</span></div></div><table class="t stack"><thead><tr><th>Fit</th><th>Head circumference</th><th>Strap</th></tr></thead><tbody><tr><td>Snug</td><td>54–56 cm</td><td>Tightest holes</td></tr><tr><td>Regular</td><td>56–59 cm</td><td>Middle</td></tr><tr><td>Relaxed</td><td>59–62 cm</td><td>Fully open</td></tr></tbody></table><h2>Cap dimensions</h2><table class="t stack"><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody><tr><td>Crown height</td><td>12.0 cm</td></tr><tr><td>Front width</td><td>18.0 cm</td></tr><tr><td>Brim length</td><td>7.0 cm</td></tr><tr><td>Side depth</td><td>27.0 cm</td></tr></tbody></table><p class="muted">Low profile with a curved brim. Unisex.</p>`}},
- shipping:{ar:{h:'الشحن والاسترجاع',lbl:'Shipping & returns',p:'نوصل لكل مدن المملكة ودول الخليج.',body:`<table class="t stack"><thead><tr><th>الطريقة</th><th>المدة</th><th>الرسوم</th></tr></thead><tbody><tr><td>شحن عادي (السعودية)</td><td>٢–٤ أيام عمل</td><td>25 ر.س · مجاني لكابين أو أكثر</td></tr><tr><td>شحن سريع</td><td>يوم إلى يومين · الرياض، جدة، الدمام</td><td>39 ر.س</td></tr><tr><td>دول الخليج</td><td>٥–٧ أيام عمل</td><td>يحدد عند الدفع</td></tr></tbody></table><h2>الاسترجاع والاستبدال</h2><ul><li>تقدر ترجع أو تستبدل خلال 14 يوم من الاستلام.</li><li>الكاب لازم يكون بحالته الأصلية، غير ملبوس، ومعه العلبة والبطاقات.</li><li>الاسترجاع مجاني داخل السعودية، نرسل لك المندوب.</li><li>نرجع المبلغ لنفس طريقة الدفع خلال ٥–١٠ أيام عمل بعد فحص المنتج.</li></ul><h2>كيف أبدأ الاسترجاع؟</h2><p>تواصل معنا من صفحة <a class="link" href="#contact">تواصل معنا</a> برقم الطلب، ونرتب لك كل شي.</p>`},
-     en:{h:'Shipping & returns',lbl:'Shipping & returns',p:'We deliver across Saudi Arabia and the GCC.',body:`<table class="t stack"><thead><tr><th>Method</th><th>Time</th><th>Fee</th></tr></thead><tbody><tr><td>Standard (KSA)</td><td>2–4 business days</td><td>25 SAR · free on 2+ caps</td></tr><tr><td>Express</td><td>1–2 days · Riyadh, Jeddah, Dammam</td><td>39 SAR</td></tr><tr><td>GCC</td><td>5–7 business days</td><td>At checkout</td></tr></tbody></table><h2>Returns & exchanges</h2><ul><li>Return or exchange within 14 days of delivery.</li><li>Caps must be unworn, in original condition, with box and tags.</li><li>Returns are free within Saudi Arabia; we send a courier.</li><li>Refunds go back to the original payment method within 5–10 business days after inspection.</li></ul><h2>How do I start a return?</h2><p>Reach us on the <a class="link" href="#contact">contact page</a> with your order number and we will handle the rest.</p>`}},
+ story:{ar:{h:'قصتنا',lbl:'Our story',p:'الإصرار هويتنا',body:`<p>كل واحد منا مرّ بعثرة لم يخترها. مرض أتعب الجسد، خسارة كسرت القلب، باب أُغلق في وجهه، أو حلم تأخر سنين. لحظة يصبح فيها التوقف أسهل من أي شيء آخر، ويهمس صوت من الداخل: يكفي.</p><p>عند هذه اللحظة ينقسم الناس. فيه من يتوقف عند أول عثرة، وفيه من يسقط ثم ينهض ويكمل. لا تفرّق بينهما القوة ولا الحظ، يفرّق بينهما شيء واحد: الإصرار.</p><h2>من هنا بدأنا</h2><p>وُلدت إصرار من هذه اللحظة بالذات. من سرير مستشفى قام صاحبه أقوى مما كان، ومن محاولة جاءت بعد عشر محاولات لم تنجح، ومن كل شخص قرر أن عثرته ليست نهايته. أردنا أن نصنع شيئًا يرافقك في هذه الأيام تحديدًا، حين لا يرى تعبك أحد.</p><h2>تذكير فوق رأسك</h2><p>الكاب عندنا ليس مجرد قطعة ترتديها. هو وعد تحمله كل يوم: بأنك بدأت، وبأنك قادر، وبأنك لن تتوقف مهما تعثرت. وكلما رأيته تذكّرت لماذا بدأت.</p><h2>بالأسود والأبيض</h2><p>اخترنا هوية أحادية اللون لأن الإصرار لا يحتاج إلى ضجيج. من يعرف طريقه لا يرفع صوته، خطواته تكفي.</p><div class="story-end"><b>استمر</b><span class="mtag">KEEP MOVING</span></div>`},
+     en:{h:'Our story',lbl:'Our story',p:'Persistence is our identity',body:`<p>Every one of us has faced a stumble we did not choose. An illness that wore down the body, a loss that broke the heart, a door closed in our face, or a dream delayed for years. A moment when stopping feels easier than anything else, and a voice inside whispers: enough.</p><p>At that moment people split in two. Some stop at the first stumble. Others fall, rise and keep going. It is not strength or luck that separates them. It is one thing: persistence.</p><h2>Where we began</h2><p>Isrār was born from that exact moment. From a hospital bed someone left stronger than before, from an attempt that came after ten that failed, from everyone who decided their stumble was not their end. We wanted to make something that stays with you on those exact days, when no one sees how tired you are.</p><h2>A reminder above your head</h2><p>To us a cap is not just something you wear. It is a promise you carry every day: that you started, that you can, and that you will not stop however you stumble. Every time you see it, you remember why you began.</p><h2>In black and white</h2><p>We chose a monochrome identity because persistence needs no noise. Whoever knows their road does not raise their voice. Their steps are enough.</p><div class="story-end"><b>KEEP MOVING</b><span>استمر</span></div>`}},
+ size:{ar:{h:'دليل المقاس',lbl:'Size & fit',p:'مقاس واحد يناسب أغلب الرؤوس، بحزام قابل للتعديل.',body:`<div class="steps"><div><b>01</b><strong>جيب شريط قياس</strong><span class="muted">أو خيط ومسطرة.</span></div><div><b>02</b><strong>قِس محيط الرأس</strong><span class="muted">فوق الأذن بـ ١ سم، ومن منتصف الجبهة.</span></div><div><b>03</b><strong>قارن بالجدول</strong><span class="muted">لو كنت بين مقاسين، الحزام يضبطها.</span></div></div><table class="t stack"><thead><tr><th>المقاس</th><th>محيط الرأس</th><th>الملاءمة</th></tr></thead><tbody><tr><td>ضيق</td><td class="lat">54–56 cm</td><td>شد الحزام لآخر فتحاته</td></tr><tr><td>متوسط</td><td class="lat">56–59 cm</td><td>الحزام في المنتصف</td></tr><tr><td>واسع</td><td class="lat">59–62 cm</td><td>الحزام مفتوح للآخر</td></tr></tbody></table>`},
+     en:{h:'Size guide',lbl:'Size & fit',p:'One size fits most, with an adjustable strap.',body:`<div class="steps"><div><b>01</b><strong>Grab a tape</strong><span class="muted">Or a string and a ruler.</span></div><div><b>02</b><strong>Measure your head</strong><span class="muted">1 cm above the ears, across mid-forehead.</span></div><div><b>03</b><strong>Check the table</strong><span class="muted">Between sizes? The strap takes care of it.</span></div></div><table class="t stack"><thead><tr><th>Fit</th><th>Head circumference</th><th>Strap</th></tr></thead><tbody><tr><td>Snug</td><td>54–56 cm</td><td>Tightest holes</td></tr><tr><td>Regular</td><td>56–59 cm</td><td>Middle</td></tr><tr><td>Relaxed</td><td>59–62 cm</td><td>Fully open</td></tr></tbody></table>`}},
+ shipping:{ar:{h:'الشحن والاسترجاع',lbl:'Shipping & returns',p:'نوصل لكل مدن المملكة ودول الخليج.',body:`<table class="t stack"><thead><tr><th>الطريقة</th><th>المدة</th><th>الرسوم</th></tr></thead><tbody><tr><td>شحن عادي (السعودية)</td><td>٢–٤ أيام عمل</td><td>25 ر.س · مجاني لكابين أو أكثر</td></tr><tr><td>شحن سريع</td><td>يوم إلى يومين · الرياض، جدة، الدمام</td><td>39 ر.س</td></tr><tr><td>دول الخليج</td><td>٥–٧ أيام عمل</td><td>يحدد عند الدفع</td></tr></tbody></table><h2>الاسترجاع والاستبدال</h2><ul><li>تقدر ترجع أو تستبدل خلال 14 يوم من الاستلام.</li><li>الكاب لازم يكون بحالته الأصلية، غير ملبوس، ومعه كيس إصرار.</li><li>الاسترجاع مجاني داخل السعودية، نرسل لك المندوب.</li><li>نرجع المبلغ لنفس طريقة الدفع خلال ٥–١٠ أيام عمل بعد فحص المنتج.</li></ul><h2>كيف أبدأ الاسترجاع؟</h2><p>تواصل معنا من صفحة <a class="link" href="#contact">تواصل معنا</a> برقم الطلب، ونرتب لك كل شي.</p>`},
+     en:{h:'Shipping & returns',lbl:'Shipping & returns',p:'We deliver across Saudi Arabia and the GCC.',body:`<table class="t stack"><thead><tr><th>Method</th><th>Time</th><th>Fee</th></tr></thead><tbody><tr><td>Standard (KSA)</td><td>2–4 business days</td><td>25 SAR · free on 2+ caps</td></tr><tr><td>Express</td><td>1–2 days · Riyadh, Jeddah, Dammam</td><td>39 SAR</td></tr><tr><td>GCC</td><td>5–7 business days</td><td>At checkout</td></tr></tbody></table><h2>Returns & exchanges</h2><ul><li>Return or exchange within 14 days of delivery.</li><li>Caps must be unworn, in original condition, with the Isrār pouch.</li><li>Returns are free within Saudi Arabia; we send a courier.</li><li>Refunds go back to the original payment method within 5–10 business days after inspection.</li></ul><h2>How do I start a return?</h2><p>Reach us on the <a class="link" href="#contact">contact page</a> with your order number and we will handle the rest.</p>`}},
  care:{ar:{h:'العناية بالكاب',lbl:'Care',p:'عشان يعيش معك سنين.',body:`<ul><li>امسح البقع بقطعة قماش رطبة وصابون خفيف.</li><li>لو احتجت غسيل كامل: يدويًا بماء بارد، بدون فرك على التطريز.</li><li>لا تحطه في الغسالة ولا المجفف، ولا تستخدم مبيض.</li><li>جففه على شكله، ويفضل على شي دائري، بعيد عن الشمس المباشرة.</li><li>خزّنه في علبته عشان يحافظ على شكل التاج.</li></ul>`},
      en:{h:'Cap care',lbl:'Care',p:'So it stays with you for years.',body:`<ul><li>Spot clean with a damp cloth and mild soap.</li><li>Full wash: by hand in cold water, without scrubbing the embroidery.</li><li>No washing machine, no dryer, no bleach.</li><li>Dry in shape, ideally on something round, away from direct sun.</li><li>Store it in its box to keep the crown shape.</li></ul>`}},
  terms:{ar:{h:'الشروط والخصوصية',lbl:'Terms & privacy',p:'باختصار وبوضوح.',body:`<h2>الطلبات والأسعار</h2><p>كل الأسعار بالريال السعودي وشاملة ضريبة القيمة المضافة 15%. نأكد الطلب بعد نجاح الدفع، ونحتفظ بحق إلغاء الطلبات المشبوهة مع إعادة المبلغ كامل.</p><h2>خصوصيتك</h2><p>نستخدم بياناتك (الاسم، الجوال، العنوان، البريد) لتوصيل طلبك والتواصل معك بخصوصه فقط. ما نبيع بياناتك لأي طرف. بيانات البطاقة تتم عبر بوابة دفع مرخصة ولا تُحفظ عندنا.</p><h2>التواصل التسويقي</h2><p>ما نرسل لك عروض إلا إذا اشتركت، وتقدر تلغي اشتراكك بأي وقت.</p><p class="muted">هذا نص مبدئي، ويُراجع قانونيًا قبل الإطلاق.</p>`},
      en:{h:'Terms & privacy',lbl:'Terms & privacy',p:'Short and clear.',body:`<h2>Orders and prices</h2><p>All prices are in Saudi riyals and include 15% VAT. Orders are confirmed once payment succeeds; we may cancel suspicious orders with a full refund.</p><h2>Your privacy</h2><p>We use your name, mobile, address and email only to deliver your order and contact you about it. We never sell your data. Card details go through a licensed payment gateway and are never stored by us.</p><h2>Marketing</h2><p>We only send offers if you subscribe, and you can unsubscribe any time.</p><p class="muted">Draft text, to be reviewed legally before launch.</p>`}}
 };
 const FAQ={
- ar:[['الطلب',[['كيف أطلب؟','اختر الكاب، أضفه للسلة، وكمّل الدفع. توصلك رسالة تأكيد برقم الطلب.'],['أقدر أعدّل طلبي بعد ما أأكده؟','تواصل معنا خلال ساعتين من الطلب وقبل ما يبدأ التجهيز، ونعدّله لك.'],['هل فيه تغليف هدايا؟','كل كاب يوصل في علبة إصرار السوداء، جاهز كهدية.']]],['الدفع',[['وش طرق الدفع المتوفرة؟','مدى، Apple Pay، فيزا وماستركارد، STC Pay، والدفع عند الاستلام.'],['هل الأسعار شاملة الضريبة؟','نعم، كل الأسعار شاملة ضريبة القيمة المضافة 15%.']]],['الشحن',[['متى يوصلني الطلب؟','داخل السعودية ٢–٤ أيام عمل، والشحن السريع يوم إلى يومين للرياض وجدة والدمام.'],['كيف أتتبع طلبي؟','من صفحة تتبع الطلب برقم طلبك، أو من رابط التتبع اللي يوصلك على الجوال.']]],['المنتج',[['المقاس يناسبني؟','الكاب مقاس واحد بحزام قابل للتعديل من 54 إلى 62 سم، يناسب أغلب الرؤوس.'],['التطريز يبهت مع الغسيل؟','التطريز عالي الكثافة ويتحمل، بس ننصح بالغسيل اليدوي بماء بارد.'],['ليش السعر ٩٩ ريال بس؟','لأننا نبي الإصرار يكون بمتناول كل واحد. نبيع مباشرة بدون وسطاء، فالجودة نفسها بسعر أقل.']]]],
- en:[['Orders',[['How do I order?','Choose your cap, add it to the cart and check out. You will get a confirmation with your order number.'],['Can I change my order after confirming?','Contact us within two hours and before it is prepared, and we will update it.'],['Is gift wrapping available?','Every cap arrives in the black Isrār box, ready to gift.']]],['Payment',[['Which payment methods do you accept?','mada, Apple Pay, Visa and Mastercard, STC Pay and cash on delivery.'],['Do prices include VAT?','Yes, all prices include 15% VAT.']]],['Shipping',[['When will my order arrive?','2–4 business days in Saudi Arabia; express is 1–2 days for Riyadh, Jeddah and Dammam.'],['How do I track my order?','Use the Track order page with your order number, or the link sent to your mobile.']]],['Product',[['Will it fit me?','One size with an adjustable strap from 54 to 62 cm. It fits most heads.'],['Does the embroidery fade?','It is high density and built to last; we recommend hand washing in cold water.'],['Why only 99 SAR?','Because persistence should be within everyone’s reach. We sell direct with no middlemen, so you get the same quality for less.']]]]
+ ar:[['الطلب',[['كيف أطلب؟','اختر الكاب، أضفه للسلة، وكمّل الدفع. توصلك رسالة تأكيد برقم الطلب.'],['أقدر أعدّل طلبي بعد ما أأكده؟','تواصل معنا خلال ساعتين من الطلب وقبل ما يبدأ التجهيز، ونعدّله لك.'],['كيف يتغلف الكاب؟','كل كاب يصلك في كيس إصرار الرمادي بخيط أسود.']]],['الدفع',[['وش طرق الدفع المتوفرة؟','مدى، Apple Pay، فيزا وماستركارد، STC Bank، برق، والدفع عند الاستلام. تتوفر الطرق حسب ما يظهر لك في صفحة الدفع.'],['هل الأسعار شاملة الضريبة؟','نعم، كل الأسعار شاملة ضريبة القيمة المضافة 15%.']]],['الشحن',[['متى يوصلني الطلب؟','داخل السعودية ٢–٤ أيام عمل، والشحن السريع يوم إلى يومين للرياض وجدة والدمام.'],['كيف أتتبع طلبي؟','من صفحة تتبع الطلب برقم طلبك، أو من رابط التتبع اللي يوصلك على الجوال.']]],['المنتج',[['المقاس يناسبني؟','الكاب مقاس واحد بحزام قابل للتعديل من 54 إلى 62 سم، يناسب أغلب الرؤوس.'],['ليش السعر ٩٩ ريال بس؟','لأننا نبي الإصرار يكون بمتناول كل واحد. نبيع مباشرة بدون وسطاء، فالجودة نفسها بسعر أقل.']]]],
+ en:[['Orders',[['How do I order?','Choose your cap, add it to the cart and check out. You will get a confirmation with your order number.'],['Can I change my order after confirming?','Contact us within two hours and before it is prepared, and we will update it.'],['Is gift wrapping available?','Every cap arrives in the grey Isrār pouch with a black drawstring.']]],['Payment',[['Which payment methods do you accept?','mada, Apple Pay, Visa and Mastercard, STC Bank, barq and cash on delivery. Available methods are shown at checkout.'],['Do prices include VAT?','Yes, all prices include 15% VAT.']]],['Shipping',[['When will my order arrive?','2–4 business days in Saudi Arabia; express is 1–2 days for Riyadh, Jeddah and Dammam.'],['How do I track my order?','Use the Track order page with your order number, or the link sent to your mobile.']]],['Product',[['Will it fit me?','One size with an adjustable strap from 54 to 62 cm. It fits most heads.'],['Why only 99 SAR?','Because persistence should be within everyone’s reach. We sell direct with no middlemen, so you get the same quality for less.']]]]
 };
 
 /* ---------- state ---------- */
@@ -648,13 +659,13 @@ const save=()=>{ls.set('cart',cart);ls.set('wish',wish);ls.set('orders',orders);
 
 /* ---------- moods, daily, streak, drop ---------- */
 const MOODS={
- rise:{en:'KEEP RISING',ar:'كل يوم أعلى',corner:'RISE',blobs:[[-10,-15,60],[55,40,55],[10,70,40]]},
- focus:{en:'CLOSER EVERY DAY',ar:'كل يوم أقرب',corner:'FOCUS',blobs:[[25,20,55],[60,-10,40],[-15,65,45]]},
+ rise:{en:'',ar:'',corner:'RISE',blobs:[[-10,-15,60],[55,40,55],[10,70,40]]},
+ focus:{en:'NEVER GIVE UP',ar:'لا تستسلم',corner:'FOCUS',blobs:[[25,20,55],[60,-10,40],[-15,65,45]]},
  speed:{en:'FASTER THAN DOUBT',ar:'أسرع من الشك',corner:'SPEED',streaks:true},
  clarity:{en:'THE DIFFERENCE IS ISRĀR',ar:'الفرق بينهم إصرار',corner:'CLARITY',blobs:[[-20,-10,55],[55,50,50]]}
 };
 const moodBg=k=>{const m=MOODS[k];return (m.blobs||[]).map(([x,y,s])=>`<span class="bl" style="left:${x}%;top:${y}%;width:${s}%;aspect-ratio:1"></span>`).join('')+(m.streaks?`<span class="sk">${Array.from({length:14},(_,i)=>`<i style="top:${6+i*6.6}%;animation-duration:${(1.6+(i*37%10)/5).toFixed(2)}s;animation-delay:-${(i*0.73%2).toFixed(2)}s;opacity:${(.25+(i*53%7)/10).toFixed(2)}"></i>`).join('')}</span>`:'')+'<span class="grain"></span>'};
-const LINES=[['الإصرار عادة، مو لحظة.','Persistence is a habit, not a moment.'],['اللي يكمل، يوصل.','Whoever keeps going, arrives.'],['ابدأ قبل ما تكون جاهز.','Start before you feel ready.'],['خطوة اليوم أهم من خطة بكرة.','Today’s step beats tomorrow’s plan.'],['ما أحد يصفّق في اللفة العاشرة. كمّل.','Nobody claps on lap ten. Keep going.'],['التعب يروح، والإنجاز يبقى.','Tiredness fades. The work stays.'],['قارن نفسك بأمس، بس.','Compare yourself to yesterday only.'],['الشك صوت عالي. خطواتك أعلى.','Doubt is loud. Your steps are louder.'],['البداية صعبة، والوقفة أصعب.','Starting is hard. Stopping is harder.'],['كل غرزة لها سبب.','Every stitch has a reason.'],['خلك في مسارك.','Stay in your lane.'],['الهدوء قوة.','Quiet is strength.'],['اللي يتعب اليوم، يرتاح بكرة.','Earn your rest.'],['مرة ثانية. وثالثة.','Again. And again.']];
+const LINES=[['الإصرار عادة لا لحظة','Persistence is a habit, not a moment'],['من يستمر يصل','Those who keep going arrive'],['ابدأ قبل أن تكون جاهزًا','Start before you are ready'],['خطوة اليوم أصدق من خطة الغد','Today’s step beats tomorrow’s plan'],['لا أحد يصفّق في اللفة العاشرة فاستمر','No one claps on lap ten, so keep going'],['التعب يزول والإنجاز يبقى','The fatigue fades, the achievement stays'],['قارن نفسك بالأمس فقط','Compare yourself only to yesterday'],['السقوط ليس نهاية الطريق','A fall is not the end of the road'],['البداية صعبة والتوقف أصعب','Starting is hard, stopping is harder'],['كل غرزة صبر','Every stitch is patience'],['ابقَ في مسارك واستمر','Stay in your lane and keep going'],['الصبر نصف الإصرار','Patience is half of persistence'],['تعب اليوم راحة الغد','Today’s effort is tomorrow’s rest'],['مرة أخرى ثم مرة أخرى','Again, and again']];
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const dayNo=()=>{const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)};
 let visit=ls.get('visit',{last:'',n:0,total:0});
@@ -684,28 +695,22 @@ home(){const tags=t('heroTags');const line=LINES[dayNo()%LINES.length];const n=M
  const seenList=seen.map(x=>x.split('-')).filter(([i,c])=>byId(i)).slice(0,4);
  return `
 <section class="mood hero3">${moodBg('rise')}
- <div class="in"><img class="logo" src="img/logo-w.svg" alt="إصرار ISRĀR"><span class="mtag">KEEP RISING</span><span class="ar">كل يوم أعلى</span>
- <h1>${t('heroH')}</h1>
+ <div class="in"><img class="logo" src="img/logo-w.svg" alt="إصرار ISRĀR"><h1 class="sr">إصرار ISRĀR</h1>
  <div class="cta"><a class="btn light" href="#realm">${t('heroCta')}</a><a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#story">${t('ourStory')}</a></div></div>
 </section>
 <section class="ed"><div class="wrap reveal"><p class="big">${t('edP')}</p><p class="big2" dir="${L==='ar'?'ltr':'rtl'}">${T[L==='ar'?'en':'ar'].edP}</p></div></section>
 
-<section class="mood speed" aria-hidden="true">${moodBg('speed')}<div class="mq">${Array(2).fill(['FASTER THAN DOUBT','أسرع من الشك','KEEP MOVING','كمّل','NEVER GIVE UP','لا توقف'].map(x=>`<span>${x}</span>`).join('')).join('')}</div></section>
+<section class="mood speed" aria-hidden="true">${moodBg('speed')}<div class="mq">${Array(2).fill(['KEEP GOING','استمر','NEVER GIVE UP','لا تستسلم','ONE MORE TIME','مرة أخرى'].map(x=>`<span>${x}</span>`).join('')).join('')}</div></section>
 <section class="s"><div class="wrap daily">
  <div class="reveal"><span class="lbl muted">${t('dailyLbl')} · <span class="lat">${today().split('-').reverse().join('.')}</span></span><p class="q">${L==='ar'?line[0]:line[1]}</p><p class="qe">${L==='ar'?line[1]:line[0]}</p><small class="muted">${t('dailyP')}</small></div>
- <div class="reveal quote2"><p class="q">${L==='ar'?'ما يهم كم مرة طحت.<br>المهم إنك كل مرة تقوم.':'It doesn’t matter how many times you fall.<br>What matters is you rise every time.'}</p><p class="qe">${L==='ar'?'Fall seven times. Stand up eight.':'طِح سبع مرات، وقُم ثمان.'}</p></div></div>
+ <div class="reveal quote2"><p class="q">${L==='ar'?'لا يهم كم مرة سقطت<br>المهم أن تنهض في كل مرة':'It does not matter how many times you fall<br>What matters is that you rise every time'}</p><p class="qe">${L==='ar'?'It does not matter how many times you fall<br>What matters is that you rise every time':'لا يهم كم مرة سقطت<br>المهم أن تنهض في كل مرة'}</p></div></div>
 </div></section>
 <section class="craft"><div class="wrap"><video src="img/craft-loop.mp4" poster="img/craft-poster.jpg" autoplay muted loop playsinline></video>
- <div class="t reveal"><div class="num">12,400</div><h2>${t('craftH')}</h2><p>${t('craftP')}</p><div class="specs">${t('specs').map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div></div></div></section>
-<section class="mood clar">${moodBg('clarity')}<div class="wrap"><h2>${t('clarH')}</h2>
- <div class="stage" id="stage" style="--x:50%"><img class="bz" src="img/logo-w.svg" alt=""><img class="sh" src="img/logo-w.svg" alt="إصرار"><span class="bar2"></span><input type="range" id="clarR" min="0" max="100" value="50" aria-label="${t('clarH')}"></div>
- <div class="lr"><span>${t('clarL')[0]}<small>${t('clarL')[1]}</small></span><span>${t('clarR')[0]}<small>${t('clarR')[1]}</small></span></div>
- <p class="mtag" style="margin-top:36px">THE DIFFERENCE IS ISRĀR</p><p style="opacity:.8;margin-top:10px">الفرق بينهم إصرار</p></div></section>
+ <div class="t reveal"><h2>${t('craftH')}</h2><p class="mir">${T[L==='ar'?'en':'ar'].craftH}</p><p>${t('craftP')}</p></div></div></section>
 
-<section class="mood drop" id="drop" style="background:#0A0A0A"><div class="wrap"><div class="man">${t('man').map((x,i)=>`<p style="transition-delay:${i*0.25}s">${x}</p>`).join('')}</div><span class="mtag">KEEP MOVING</span></div></section>
+<section class="mood drop" id="drop" style="background:#0A0A0A"><div class="wrap"><div class="man">${t('man').map((x,i)=>`<p style="transition-delay:${i*0.25}s">${x}<small>${T[L==='ar'?'en':'ar'].man[i]}</small></p>`).join('')}</div></div></section>
 
-<section class="split"><div class="mood" style="aspect-ratio:4/5;display:grid;place-items:center">${moodBg('focus')}<div style="display:grid;justify-items:center;gap:18px"><img src="img/logo-w.svg" alt="إصرار" style="width:clamp(160px,22vw,260px)"><span class="mtag">CLOSER EVERY DAY</span><span style="opacity:.85">كل يوم أقرب</span></div></div><div class="t reveal"><h2>${t('storyH')}</h2><p>${t('storyP')}</p><div><a class="btn ghost" href="#story">${t('readStory')}</a></div></div></section>
-<section class="s"><div class="wrap box"><div class="pkg"><div class="bx"><img src="img/logo-w.svg" alt="إصرار"></div></div><div class="reveal" style="display:grid;gap:20px"><h2>${t('boxH')}</h2><p style="font-size:var(--fs-md);max-width:44ch">${t('boxP')}</p><div><a class="btn" href="#shop">${t('shopNow')}</a></div></div></div></section>
+<section class="split"><div class="mood" style="aspect-ratio:4/5;display:grid;place-items:center">${moodBg('focus')}<div style="display:grid;justify-items:center;gap:18px"><img src="img/logo-w.svg" alt="إصرار" style="width:clamp(160px,22vw,260px)"><span style="font-size:var(--fs-lg);font-weight:600">لا تستسلم</span><span class="mtag">NEVER GIVE UP</span></div></div><div class="t reveal"><h2>${t('storyH')}</h2><p class="mir">${T[L==='ar'?'en':'ar'].storyH}</p><p>${t('storyP')}</p><div><a class="btn ghost" href="#story">${t('readStory')}</a></div></div></section>
 
 
 <section class="news"><div class="wrap"><span class="sig">${SIG}</span><h2>${t('newsH')}</h2><p style="color:#BDBDB8">${t('newsP')}</p><form id="newsF"><input id="newsE" type="email" required placeholder="${t('newsPh')}" aria-label="${t('newsPh')}"><button>${t('join').toUpperCase()}</button></form><p id="newsMsg" style="color:#BDBDB8;font-size:14px"></p></div></section>`},
@@ -735,8 +740,6 @@ product(id,ck){const p=byId(id);const c=colorOf(p,ck||ui.color[id]);ui.color[id]
   ${p.soon?`<button class="btn full" id="notifyBtn">${t('notify')}</button>`:`<div style="display:flex;gap:10px"><div class="qty" style="margin:0"><button data-pq="-1" aria-label="-">−</button><span id="pq">1</span><button data-pq="1" aria-label="+">+</button></div><button class="btn" style="flex:1" id="addBtn">${t('add')}</button><button class="ib heart${w?' on':''}" data-wish="${p.id}-${c.k}" aria-label="Wishlist" style="border:1px solid var(--line);width:52px;height:52px">${IC.heart}</button></div><button class="btn ghost full" id="buyBtn">${t('buyNow')}</button>`}
   <div class="perks">${t('perks').map(([i,s])=>`<div>${IC[i]}${s}</div>`).join('')}</div>
   <div class="acc"><details open><summary>${t('acc').details}</summary><div class="c"><ul>${t('details').map(d=>`<li>${d}</li>`).join('')}</ul></div></details>
-  <details><summary>${t('acc').spec}</summary><div class="c"><dl class="kv">${t('specT').map(([a,b])=>`<dt>${a}</dt><dd>${b==='code'?`<span class="lat">${c.code}</span>`:b}</dd>`).join('')}</dl></div></details>
-  <details><summary>${t('acc').care}</summary><div class="c"><ul>${t('careT').map(d=>`<li>${d}</li>`).join('')}</ul></div></details>
   <details><summary>${t('acc').ship}</summary><div class="c"><ul>${t('shipT').map(d=>`<li>${d}</li>`).join('')}</ul></div></details>
   <details><summary>${t('reviews')}</summary><div class="c">${t('noReviews')}</div></details></div>
  </div></div>
@@ -745,7 +748,7 @@ product(id,ck){const p=byId(id);const c=colorOf(p,ck||ui.color[id]);ui.color[id]
 wishlist(){const list=allCards().filter(({p,c})=>wish.includes(p.id+'-'+c.k));
  return head('',t('wishH'))+`<div class="wrap" style="padding:40px clamp(16px,4vw,40px) 88px">${list.length?`<div class="grid">${list.map(({p,c})=>card(p,c)).join('')}</div>`:`<div class="empty"><p>${t('wishE')}</p><a class="btn" href="#shop">${t('shopNow')}</a></div>`}</div>`},
 
-page(k){const d=PAGES[k][L];return head(d.lbl,d.h,d.p)+`<div class="wrap"><article class="prose">${d.body}</article></div>`},
+page(k){const d=PAGES[k][L];return head(d.lbl,d.h,d.p)+`<div class="wrap">${k==='story'?'<figure class="trk"><img src="img/story-track.webp" alt=""></figure>':''}<article class="prose">${d.body}</article></div>`},
 
 faq(){return head('',L==='ar'?'الأسئلة الشائعة':'FAQ',L==='ar'?'إذا ما لقيت جوابك، كلمنا.':'Can’t find your answer? Talk to us.')+`<div class="wrap"><div class="faq acc">${FAQ[L].map(([g,qs])=>`<h3>${g}</h3>${qs.map(([q,a])=>`<details><summary>${q}</summary><div class="c">${a}</div></details>`).join('')}`).join('')}<div style="margin-top:40px;text-align:center"><a class="btn ghost" href="#contact">${t('contactH')}</a></div></div></div>`},
 
@@ -771,7 +774,7 @@ checkout(){if(!cart.length)return head('',t('coH'))+`<div class="empty"><p>${t('
   <form id="coF" novalidate>${body}<div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap">${s?`<button type="button" class="btn ghost" id="coBack">${t('back')}</button>`:''}<button class="btn" style="flex:1">${s<2?t('next'):t('place')}</button></div></form></div>
   <aside class="sum" id="sum">${summary()}</aside></div></div>`},
 
-done(){const o=ui.done;if(!o)return `<div class="wrap done"><p class="muted">…</p></div>`;return `<div class="wrap done"><div class="ok">${IC.check}</div><h1 style="font-size:var(--fs-h1)">${t('doneH')}</h1><p class="muted">${t('doneP')}</p><div class="lat" style="font-size:28px;letter-spacing:.12em">${o.no}</div><p class="muted">${t('doneP2')}</p><div class="track">${t('tSteps').map((x,i)=>`<div class="${i===0?'on':''}"><span>${x}</span></div>`).join('')}</div><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn" href="#shop">${t('cont')}</a><a class="btn ghost" href="#track">${t('track')}</a></div></div>`}
+done(){const o=ui.done;if(!o)return `<div class="wrap done"><p class="muted">…</p></div>`;return `<div class="wrap done"><div class="ok">${IC.check}</div><h1 style="font-size:var(--fs-h1)">${t('doneH')}</h1><p class="muted">${t('doneP')}</p><div class="lat" style="font-size:28px;letter-spacing:.12em">${o.no}</div>${o.transfer?`<p class="xfer">${t('xferH')(o.pay==='barq'?(L==='ar'?'برق':'barq'):'STC Bank',o.total+' '+t('sar'),o.transfer,o.no)}</p>`:''}<p class="muted">${t('doneP2')}</p><div class="track">${t('tSteps').map((x,i)=>`<div class="${i===0?'on':''}"><span>${x}</span></div>`).join('')}</div><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn" href="#shop">${t('cont')}</a><a class="btn ghost" href="#track">${t('track')}</a></div></div>`}
 };
 
 /* ---------- cart maths ---------- */
@@ -795,7 +798,7 @@ function chrome(){document.documentElement.lang=L;document.documentElement.dir=L
  $('#lang').textContent=L==='ar'?'EN':'عربي';$('#bar').innerHTML=t('bar');$('#sigHead').innerHTML=SIG;
  $('#nav').innerHTML=t('nav').map(([h,v])=>`<a href="#${h}" data-nav="${h}">${v}</a>`).join('');
  $('#menu').innerHTML=`<div class="dh"><span class="sig">${SIG}</span><button class="ib" data-close aria-label="Close">${IC.x}</button></div><div class="db mnav">${[['home',t('home')],...t('nav'),['size',t('sizeGuide')],['shipping',PAGES.shipping[L].h],['track',t('trackH')],['contact',t('contactH')]].map(([h,v])=>`<a href="#${h}" data-close>${v}</a>`).join('')}</div><div class="df"><button class="btn ghost" id="lang2">${L==='ar'?'English':'العربية'}</button></div>`;
- $('#fg').innerHTML=`<div style="display:grid;gap:18px;align-content:start"><img src="img/logo-k.svg" alt="إصرار ISRĀR" style="width:150px"><p class="muted" style="max-width:34ch">${t('fAbout')}</p><div class="pay">${['mada','Apple Pay','VISA','Mastercard','STC Pay'].map(x=>`<span>${x}</span>`).join('')}</div></div>`+t('f').map(([h,ls])=>`<div><h5>${h}</h5>${ls.map(([a,b])=>`<a href="#${a}">${b}</a>`).join('')}</div>`).join('');
+ $('#fbrand').innerHTML=`<img src="img/logo-k.svg" alt="إصرار ISRĀR"><p class="muted">${t('fAbout')}</p><div class="pay">${['mada','Apple Pay','VISA','Mastercard','STC Bank','barq'].map(x=>`<span>${x}</span>`).join('')}</div>`;$('#fg').innerHTML=t('f').map(([h,ls])=>`<div><h5>${h}</h5>${ls.map(([a,b])=>`<a href="#${a}">${b}</a>`).join('')}</div>`).join('');
  $('#note').textContent=t('note');$('#q').placeholder=t('search');renderCart();counts()}
 
 /* ---------- router ---------- */

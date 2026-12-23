@@ -1,7 +1,10 @@
 // Postgres store (Neon, Supabase, Render Postgres...). Data survives restarts and redeploys.
 const { Pool } = require('pg');
-const url = process.env.DATABASE_URL;
-const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url) || /sslmode=disable/.test(url);
+// Remove sslmode/channel_binding from the link (Neon adds them): TLS is set below with full certificate checks,
+// which avoids the pg warning about sslmode changing meaning in a future version.
+const url = (() => { try { const u = new URL(process.env.DATABASE_URL); ['sslmode', 'channel_binding', 'uselibpqcompat'].forEach(k => u.searchParams.delete(k)); return u.toString(); } catch { return process.env.DATABASE_URL; } })();
+const wantsNoSsl = /sslmode=disable/.test(process.env.DATABASE_URL);
+const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url) || wantsNoSsl;
 const pool = new Pool({ connectionString: url, max: 5, idleTimeoutMillis: 30_000, ssl: local ? false : { rejectUnauthorized: true } });
 pool.on('error', e => console.error('db pool', e.message));
 const NOW = "to_char(now() at time zone 'utc','YYYY-MM-DD HH24:MI:SS')";

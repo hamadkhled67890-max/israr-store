@@ -1,10 +1,10 @@
 // Single source of truth for prices. The browser never decides the amount.
 const CATALOG = [
-  { id: 'realm', name: 'Israr Realm', name_ar: 'Israr Realm', price: 99, active: true,
+  { id: 'realm', name: 'Israr Realm', name_ar: 'Israr Realm', price: 109, active: true,
     colors: [{ k: 'cream', code: 'IR-CP001', en: 'Cream', ar: 'كريمي' }] }
 ];
 const SHIPPING = {
-  std: { fee: 25, freeOver: 198, en: 'Standard', ar: 'شحن عادي' },
+  std: { fee: 25, freeOver: 218, en: 'Standard', ar: 'شحن عادي' },
   exp: { fee: 39, freeOver: null, en: 'Express', ar: 'شحن سريع' }
 };
 const PROMOS = { ISRAR10: 0.10 };          // code -> discount rate

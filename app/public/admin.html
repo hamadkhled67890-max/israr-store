@@ -32,7 +32,7 @@ button.ghost{background:transparent;color:inherit;border:1px solid currentColor;
 .muted{color:var(--mute)}
 .login{min-height:100vh;display:grid;place-items:center}.login form{background:var(--paper);padding:36px;display:grid;gap:14px;width:min(360px,92vw);text-align:center}
 .login input{min-height:48px;border:1px solid var(--line);padding:0 12px;font-size:16px}
-@media(max-width:700px){.o>summary{grid-template-columns:1fr auto;}.o>summary .h{display:none}}
+@media(max-width:700px){.o>summary{grid-template-columns:1fr auto;}.o>summary .h{display:none}.list>.o[style*=grid-template-columns]{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -45,9 +45,9 @@ const ST={awaiting_transfer:'بانتظار التحويل',pending_payment:'ب�
 const PAY={mada:'مدى',apple:'Apple Pay',card:'بطاقة',stcpay:'STC Bank',barq:'تحويل برق',stcbank:'تحويل STC Bank',cod:'عند الاستلام'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
-let tab='orders',filter='active',q='',data={orders:[],messages:[],subscribers:[],stats:{}};
+let tab='stats',filter='active',q='',days=30,data={orders:[],messages:[],audience:[],customers:[],stats:{},an:null};
 const get=u=>fetch(u).then(r=>{if(r.status===401)throw 401;return r.json()});
-async function load(){try{const [o,s,m,sub]=await Promise.all(['/api/admin/orders','/api/admin/stats','/api/admin/messages','/api/admin/subscribers'].map(get));data={orders:o,stats:s,messages:m,subscribers:sub};render()}catch(e){if(e===401)login();else $('#root').textContent='Error'}}
+async function load(){try{const [o,s,m,au,cu,an]=await Promise.all(['/api/admin/orders','/api/admin/stats','/api/admin/messages','/api/admin/audience','/api/admin/customers','/api/admin/analytics?days='+days].map(get));data={orders:o,stats:s,messages:m,audience:au,customers:cu,an};render()}catch(e){if(e===401)login();else $('#root').textContent='Error'}}
 function login(msg=''){ $('#root').innerHTML=`<div class="login"><form id="lf">${SIG}<b>لوحة التحكم</b><input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password"><button class="btn" style="justify-content:center">دخول</button><small class="muted" id="lm">${esc(msg)}</small></form></div>`;
  $('#lf').onsubmit=e=>{e.preventDefault();fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#pw').value})}).then(r=>r.ok?load():r.json().then(j=>{$('#lm').textContent=j.error==='admin_password_not_set'?'اضبط ADMIN_PASSWORD في إعدادات السيرفر':'كلمة المرور غلط'}))}}
 const money=n=>`<span class="lat">${Number(n).toFixed(2)} ر.س</span>`;
@@ -61,17 +61,39 @@ function orders(){let l=data.orders;if(filter==='active')l=l.filter(o=>['awaitin
  <div><h4>العنوان</h4>${esc(o.customer.city)} · ${esc(o.customer.dist)}<br>${esc(o.customer.street)}${o.customer.short?`<br><span class="lat">${esc(o.customer.short)}</span>`:''}${o.customer.notes?`<br><span class="muted">${esc(o.customer.notes)}</span>`:''}</div>
  <div><h4>الطلب</h4>${o.items.map(i=>`${esc(i.name_ar)} · ${esc(i.color)} × ${i.q}`).join('<br>')}<br><span class="muted">الشحن: ${o.ship==='exp'?'سريع':'عادي'} · الدفع: ${PAY[o.pay]||o.pay}${o.promo?` · كود ${esc(o.promo)}`:''}</span><br>المجموع ${money(o.total)}</div>
  <div><h4>تحديث الحالة</h4><div class="act"><select data-s="${esc(o.no)}">${['awaiting_transfer','received','preparing','shipped','delivered','cancelled','refunded'].map(k=>`<option value="${k}"${o.status===k?' selected':''}>${ST[k]}</option>`).join('')}</select><input data-t="${esc(o.no)}" placeholder="رقم الشحنة" value="${esc(o.tracking||'')}"><button class="btn" data-save="${esc(o.no)}">حفظ</button></div></div></div></details>`).join(''):'<p class="muted">ما فيه طلبات هنا.</p>'}</div>`}
+const num=n=>Number(n||0).toLocaleString('en');
+const DEV={mobile:'جوال',desktop:'كمبيوتر',tablet:'تابلت'};
+const PG={'#home':'الرئيسية','#shop':'المتجر','#realm':'صفحة الكاب','#checkout':'إتمام الطلب','#done':'تم الطلب','#story':'قصتنا','#account':'حسابي','#wishlist':'المفضلة','#faq':'الأسئلة','#track':'تتبع الطلب','#contact':'تواصل','#size':'المقاس','#shipping':'الشحن','#terms':'الشروط','#care':'العناية'};
+function chart(rows){ // rows: [{day,visitors,views}]
+ const map=Object.fromEntries(rows.map(r=>[r.day,r]));const out=[];for(let i=days-1;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);out.push({day:d,v:map[d]?.visitors||0,p:map[d]?.views||0})}
+ const W=900,H=180,max=Math.max(4,...out.map(x=>x.p)),bw=W/out.length;
+ return `<svg viewBox="0 0 ${W} ${H+24}" style="width:100%;height:auto;direction:ltr" role="img" aria-label="الزوار يوميًا">${[0,.5,1].map(f=>`<line x1="0" x2="${W}" y1="${H-f*H}" y2="${H-f*H}" stroke="#DCDCD8"/><text x="${W}" y="${H-f*H-4}" font-size="11" fill="#6B6B68" text-anchor="end" font-family="Montserrat">${Math.round(max*f)}</text>`).join('')}
+ ${out.map((x,i)=>`<g><title>${x.day}: ${x.v} زائر · ${x.p} مشاهدة</title><rect x="${i*bw+bw*.15}" y="${H-x.p/max*H}" width="${bw*.7}" height="${x.p/max*H}" fill="#DCDCD8"/><rect x="${i*bw+bw*.15}" y="${H-x.v/max*H}" width="${bw*.7}" height="${x.v/max*H}" fill="#0A0A0A"/></g>`).join('')}
+ ${out.filter((x,i)=>i%Math.ceil(out.length/6)===0).map(x=>`<text x="${out.indexOf(x)*bw+bw/2}" y="${H+18}" font-size="11" fill="#6B6B68" text-anchor="middle" font-family="Montserrat">${x.day.slice(5).replace('-','/')}</text>`).join('')}</svg>
+ <div class="bar" style="font-size:13px;gap:18px"><span><i style="display:inline-block;width:10px;height:10px;background:#0A0A0A"></i> زوار</span><span><i style="display:inline-block;width:10px;height:10px;background:#DCDCD8"></i> مشاهدات صفحات</span></div>`}
+const tbl=(h,rows)=>`<div class="o" style="padding:16px"><h4 style="margin:0 0 10px;font-size:13px;color:var(--mute);font-weight:500">${h}</h4>${rows.length?`<table style="width:100%;border-collapse:collapse;font-size:14px">${rows.map(([a,b])=>`<tr><td style="padding:6px 0;border-top:1px solid var(--line)">${a}</td><td class="lat" style="padding:6px 0;border-top:1px solid var(--line);text-align:end">${b}</td></tr>`).join('')}</table>`:'<p class="muted" style="margin:0">ما فيه بيانات للحين.</p>'}</div>`;
+function stats(){const a=data.an;if(!a)return '';const conv=a.totals.visitors?(a.orders.n/a.totals.visitors*100).toFixed(1):'0';
+ return `<div class="bar">${[[7,'٧ أيام'],[30,'٣٠ يوم'],[90,'٩٠ يوم'],[365,'سنة']].map(([k,v])=>`<button class="chip${days===k?' on':''}" data-days="${k}">${v}</button>`).join('')}</div>
+ <div class="tiles"><div class="tile"><span>زوار اليوم</span><b>${num(a.today.visitors)}</b><span>${num(a.today.views)} مشاهدة</span></div><div class="tile"><span>الزوار</span><b>${num(a.totals.visitors)}</b><span>${num(a.totals.views)} مشاهدة صفحة</span></div><div class="tile"><span>الطلبات</span><b>${num(a.orders.n)}</b><span>${num(a.orders.revenue)} ر.س</span></div><div class="tile"><span>نسبة الشراء</span><b>${conv}%</b><span>من الزوار طلبوا</span></div><div class="tile"><span>حسابات جديدة</span><b>${num(a.accounts)}</b><span>الكل ${num(a.accountsAll)}</span></div><div class="tile"><span>إيميلات موافقة</span><b>${num(a.audience)}</b><span>جاهزة للإرسال</span></div></div>
+ <div class="o" style="padding:16px">${chart(a.daily)}</div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">${tbl('أكثر الصفحات زيارة',a.pages.map(p=>[PG[p.path]||esc(p.path),num(p.views)]))}${tbl('من وين جوا الزوار',a.refs.map(r=>[esc(r.ref),num(r.visitors)]))}${tbl('الأجهزة',a.devices.map(d=>[DEV[d.device]||esc(d.device),num(d.visitors)]))}${tbl('الأكثر إعجابًا',a.topLiked.map(x=>[x.item.startsWith('realm')?'Israr Realm':esc(x.item),num(x.n)]))}</div>
+ <p class="muted" style="font-size:13px">الإحصائيات بدون كوكيز وبدون حفظ عنوان IP. الزائر يُحسب مرة وحدة في الفترة حتى لو رجع.</p>`}
+function customers(){return `<div class="list">${data.customers.length?data.customers.map(c=>`<div class="o" style="padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.4fr) 90px 90px 110px;gap:12px;align-items:center"><span><b>${esc(c.name)}</b>${c.phone?`<br><span class="lat muted" dir="ltr">+966 ${esc(c.phone)}</span>`:''}</span><span class="lat" style="font-size:14px">${esc(c.email)}</span><span>${c.orders} طلب</span><span>${c.likes} ♡</span><span class="muted" style="font-size:13px">${c.marketing?'موافق على الرسائل':'بدون رسائل'}</span></div>`).join(''):'<p class="muted">ما فيه حسابات للحين.</p>'}</div>`}
+function audience(){const src={newsletter:'اشتراك',checkout:'من الطلب',account:'من الحساب'};return `<div class="bar"><span class="muted">${data.audience.length} إيميل وافق أصحابها يوصلهم جديدكم</span><a class="btn" href="/api/admin/audience.csv">تصدير Excel</a></div>
+ <div class="list">${data.audience.map(a=>`<div class="o" style="padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="lat">${esc(a.email)}</span><span class="muted" style="font-size:13px">${src[a.source]||esc(a.source)} · ${fmt(a.at)}</span></div>`).join('')||'<p class="muted">ما فيه إيميلات للحين.</p>'}</div>
+ <p class="muted" style="font-size:13px">ملف Excel فيه رابط إلغاء اشتراك خاص لكل إيميل، حطه في آخر كل رسالة ترسلها.</p>`}
 function render(){const s=data.stats;
- $('#root').innerHTML=`<header>${SIG}<div class="bar"><a href="/" style="color:#fff">المتجر ↗</a><button class="ghost" id="out" style="color:#fff">خروج</button></div></header><main>
+ $('#root').innerHTML=`<header>${SIG}<div class="bar"><a href="/" style="color:#fff">المتجر ↗</a><a href="/api/admin/backup" style="color:#fff">نسخة احتياطية ⬇</a><button class="ghost" id="out" style="color:#fff">خروج</button></div></header><main>
  <div class="tiles"><div class="tile"><span>الطلبات</span><b>${s.orders||0}</b></div><div class="tile"><span>المبيعات</span><b>${Number(s.revenue||0).toLocaleString('en')}</b><span>ر.س شامل الضريبة</span></div><div class="tile"><span>جديدة</span><b>${s.new||0}</b></div><div class="tile"><span>قيد التجهيز</span><b>${s.preparing||0}</b></div><div class="tile"><span>مشحونة</span><b>${s.shipped||0}</b></div></div>
- <div class="bar tabs">${[['orders','الطلبات'],['messages',`الرسائل (${data.messages.length})`],['subscribers',`المشتركين (${data.subscribers.length})`]].map(([k,v])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${v}</button>`).join('')}</div>
- ${tab==='orders'?orders():tab==='messages'?`<div class="list">${data.messages.map(m=>`<div class="o" style="padding:16px"><b>${esc(m.name)}</b> · <span class="muted">${esc(m.email)} · ${esc(m.topic)} · ${fmt(m.at)}</span><p style="margin:8px 0 0;white-space:pre-wrap">${esc(m.message)}</p></div>`).join('')||'<p class="muted">ما فيه رسائل.</p>'}</div>`
+ <div class="bar tabs">${[['stats','الإحصائيات'],['orders','الطلبات'],['customers',`العملاء (${data.customers.length})`],['emails',`الإيميلات (${data.audience.length})`],['messages',`الرسائل (${data.messages.length})`]].map(([k,v])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${v}</button>`).join('')}</div>
+ ${tab==='stats'?stats():tab==='customers'?customers():tab==='emails'?audience():tab==='orders'?orders():tab==='messages'?`<div class="list">${data.messages.map(m=>`<div class="o" style="padding:16px"><b>${esc(m.name)}</b> · <span class="muted">${esc(m.email)} · ${esc(m.topic)} · ${fmt(m.at)}</span><p style="margin:8px 0 0;white-space:pre-wrap">${esc(m.message)}</p></div>`).join('')||'<p class="muted">ما فيه رسائل.</p>'}</div>`
  :`<div class="o" style="padding:16px"><textarea readonly style="width:100%;min-height:200px;border:0;font:14px 'Montserrat'">${esc(data.subscribers.map(x=>x.email).join('\n'))}</textarea></div>`}</main>`;
  $('#q')?.addEventListener('input',e=>{q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.f){filter=b.dataset.f;render()}
  if(b.dataset.tab){tab=b.dataset.tab;render()}
+ if(b.dataset.days){days=+b.dataset.days;get('/api/admin/analytics?days='+days).then(a=>{data.an=a;render()})}
  if(b.id==='out')fetch('/api/admin/logout',{method:'POST'}).then(()=>login());
  if(b.dataset.save){const no=b.dataset.save;b.disabled=true;fetch('/api/admin/orders/'+encodeURIComponent(no),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:document.querySelector(`[data-s="${no}"]`).value,tracking:document.querySelector(`[data-t="${no}"]`).value})}).then(r=>r.json()).then(()=>load())}
 });

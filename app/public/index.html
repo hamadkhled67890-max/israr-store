@@ -172,6 +172,24 @@ section.s{padding:var(--sp) 0}
 .news input::placeholder{color:#8d8d88}
 .news button{font:600 12px 'Montserrat';letter-spacing:.24em;padding:0 8px;min-height:48px}
 
+/* account */
+.acc{max-width:980px;padding:24px clamp(16px,4vw,40px) 88px;display:grid;gap:40px}
+.acc:not(.in){max-width:460px}
+.atabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.atabs button{padding:14px;font-size:15px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.atabs button.on{color:var(--ink);border-color:var(--ink);font-weight:600}
+.aform{display:grid;gap:14px;align-content:start}.aform h3{font-size:var(--fs-lg)}
+.aerr{color:#B00020;font-size:14px;min-height:0;margin:0}.aerr:empty{display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6;cursor:pointer}.chk input{width:18px;height:18px;margin-top:3px;accent-color:#0A0A0A;flex:none}
+.asafe{display:flex;gap:10px;font-size:13px;color:var(--mute);line-height:1.7;border-top:1px solid var(--line);padding-top:18px}.asafe svg{width:18px;height:18px;flex:none;margin-top:3px}
+.acc section{display:grid;gap:16px}.acc h2{font-size:var(--fs-h3)}
+.olist{display:grid;border-top:1px solid var(--line)}.orow{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.orow>div{display:grid;gap:4px}.oright{justify-items:end;text-align:end}.pill2{font-size:12px;border:1px solid var(--ink);padding:3px 10px;justify-self:end}
+.two2{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px!important;border-top:1px solid var(--line);padding-top:32px}
+.adanger{border-top:1px solid var(--line);padding-top:24px;justify-items:start}.adanger summary{cursor:pointer;font-size:14px;color:var(--mute);text-decoration:underline}.adanger details form{margin-top:14px;max-width:420px}
+#accBtn.on::after{content:'';position:absolute;top:8px;inset-inline-end:8px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+@media(max-width:700px){.two2{grid-template-columns:minmax(0,1fr)}}
+.accg{grid-template-columns:repeat(4,minmax(0,1fr))!important}@media(max-width:700px){.accg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 /* footer */
 footer{background:var(--bg);border-top:1px solid var(--line);padding-top:64px}
 .fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
@@ -469,6 +487,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;background:var(--pape
     <div class="tools">
       <button class="lang" id="lang">EN</button>
       <button class="ib" id="sBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a class="ib" href="#account" aria-label="Account" id="accBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
       <a class="ib" href="#wishlist" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span class="cnt" id="wCnt"></span></a>
       <button class="ib" id="cBtn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cCnt"></span></button>
     </div>
@@ -500,6 +519,7 @@ const CAP='<svg viewBox="0 0 80 44" aria-hidden="true"><path d="M4 34 C3 16 15 5
 const SIG='<span>ISRĀR</span>'+CAP+'<span>CAPS</span>';
 const IC={
  x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
  heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>',
  truck:'<svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>',
  lock:'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
@@ -510,7 +530,7 @@ const IC={
 
 /* ---------- catalogue (prices are sample prices) ---------- */
 const P=[
- {id:'realm',name:{ar:'Israr Realm',en:'Israr Realm'},line:{ar:'Classic and Luxury · تطريز بارز',en:'Classic and Luxury · raised embroidery'},price:99,soon:false,
+ {id:'realm',name:{ar:'Israr Realm',en:'Israr Realm'},line:{ar:'Classic and Luxury · تطريز بارز',en:'Classic and Luxury · raised embroidery'},price:109,soon:false,
   colors:[{k:'cream',code:'IR-CP001',ar:'كريمي',en:'Cream',thread:{ar:'تطريز أخضر',en:'Green embroidery'},hex:'#ece6d6',img:'img/cap-original.webp'}],extra:null}
 ];
 const byId=id=>P.find(p=>p.id===id);
@@ -571,6 +591,15 @@ ar:{
  trackH:'تتبع طلبك',trackP:'اكتب رقم الطلب وآخر ٤ أرقام من جوالك.',trackPh:'آخر ٤ أرقام من الجوال',stLabels:{awaiting_transfer:'بانتظار التحويل',pending_payment:'بانتظار الدفع',payment_failed:'لم يكتمل الدفع',cancelled:'ملغي',refunded:'مسترجع'},payFailed:'ما اكتمل الدفع. جرّب مرة ثانية أو اختر طريقة ثانية.',orderErr:'ما قدرنا ننشئ الطلب، جرّب مرة ثانية.',sending:'جاري التحويل للدفع…',trackBtn:'تتبع',trackNo:'ما لقينا طلب بهذي البيانات.',
  tSteps:['تم استلام الطلب','جاري التجهيز والتطريز','تم الشحن','تم التوصيل'],
  contactH:'تواصل معنا',contactP:'فريقنا يرد خلال يوم عمل، من الأحد للخميس، ٩ص–٥م.',cName:'الاسم',cMsg:'رسالتك',cTopic:'الموضوع',topics:['استفسار عن طلب','المقاسات','الاسترجاع والاستبدال','طلبات الجملة والشركات','أخرى'],send:'إرسال',cOk:'وصلتنا رسالتك، بنرد عليك خلال يوم عمل.',cErr:'صار خطأ، جرّب مرة ثانية.',
+ accT:'حسابي',signIn:'تسجيل الدخول',signUp:'حساب جديد',accP:'طلباتك ومفضلتك محفوظة في مكان واحد.',
+ aEmail:'البريد الإلكتروني',aPass:'كلمة المرور',aPass8:'٨ حروف أو أكثر',aName:'الاسم',aPhone:'الجوال (اختياري)',
+ aMk:'أبي يوصلني جديد إصرار وعروضه على بريدي',aAgree:'بإنشاء الحساب توافق على <a href="#terms" style="text-decoration:underline">الشروط والخصوصية</a>',
+ aLogin:'دخول',aCreate:'إنشاء الحساب',aHi:n=>`أهلًا ${n}`,aOrders:'طلباتي',aNoOrders:'ما عندك طلبات للحين.',aLikes:'مفضلتي',aNoLikes:'ما فيه شي في مفضلتك.',
+ aProfile:'بياناتي',aSave:'حفظ',aSaved:'تم الحفظ',aPassH:'تغيير كلمة المرور',aCur:'كلمة المرور الحالية',aNew:'كلمة المرور الجديدة',aOut:'تسجيل الخروج',
+ aDel:'حذف حسابي',aDelP:'يحذف حسابك ومفضلتك نهائيًا. طلباتك السابقة تبقى عندنا للفواتير والضمان فقط.',aDelBtn:'احذف الحساب نهائيًا',
+ aErr:{wrong_login:'البريد أو كلمة المرور غير صحيحة.',email_taken:'هذا البريد مسجّل عندنا، سجّل دخولك.',weak_password:'كلمة المرور لازم تكون ٨ حروف أو أكثر.',invalid_fields:'تأكد من الاسم والبريد.',invalid_phone:'رقم الجوال لازم يبدأ بـ 5 ومن 9 أرقام.',wrong_password:'كلمة المرور الحالية غير صحيحة.',too_many_requests:'محاولات كثيرة، جرّب بعد شوي.'},
+ aSafe:'بياناتك مشفّرة ومحفوظة عندنا، وكلمة المرور ما يقدر أحد يشوفها حتى نحن. بيانات البطاقة ما تمر علينا أبدًا.',
+ coMk:'أبي يوصلني جديد إصرار وعروضه على بريدي',coAcc:'عندك حساب؟ سجّل دخولك عشان ينحفظ طلبك في حسابك',
  ways:[['واتساب','+966 5X XXX XXXX'],['البريد','hello@israr.sa'],['إنستقرام','@israr']],
 },
 en:{
@@ -625,6 +654,15 @@ en:{
  trackH:'Track your order',trackP:'Enter your order number and the last 4 digits of your mobile.',trackPh:'Last 4 digits of mobile',stLabels:{awaiting_transfer:'Awaiting transfer',pending_payment:'Awaiting payment',payment_failed:'Payment not completed',cancelled:'Cancelled',refunded:'Refunded'},payFailed:'Payment was not completed. Try again or choose another method.',orderErr:'We could not create the order, please try again.',sending:'Redirecting to payment…',trackBtn:'Track',trackNo:'No order matches these details.',
  tSteps:['Order received','Preparing and embroidering','Shipped','Delivered'],
  contactH:'Contact us',contactP:'Our team replies within one business day, Sunday to Thursday, 9am–5pm.',cName:'Name',cMsg:'Your message',cTopic:'Topic',topics:['Order question','Sizing','Returns & exchanges','Wholesale & corporate','Other'],send:'Send',cOk:'Message received. We’ll reply within one business day.',cErr:'Something went wrong, please try again.',
+ accT:'My account',signIn:'Sign in',signUp:'Create account',accP:'Your orders and favourites, saved in one place.',
+ aEmail:'Email',aPass:'Password',aPass8:'8 characters or more',aName:'Name',aPhone:'Mobile (optional)',
+ aMk:'Send me new Isrār releases and offers by email',aAgree:'By creating an account you agree to the <a href="#terms" style="text-decoration:underline">terms and privacy</a>',
+ aLogin:'Sign in',aCreate:'Create account',aHi:n=>`Hello ${n}`,aOrders:'My orders',aNoOrders:'No orders yet.',aLikes:'My favourites',aNoLikes:'Nothing in your favourites yet.',
+ aProfile:'My details',aSave:'Save',aSaved:'Saved',aPassH:'Change password',aCur:'Current password',aNew:'New password',aOut:'Sign out',
+ aDel:'Delete my account',aDelP:'Deletes your account and favourites permanently. Past orders are kept only for invoices and warranty.',aDelBtn:'Delete account permanently',
+ aErr:{wrong_login:'Wrong email or password.',email_taken:'This email is already registered, please sign in.',weak_password:'Password must be 8 characters or more.',invalid_fields:'Check your name and email.',invalid_phone:'Mobile must start with 5 and have 9 digits.',wrong_password:'Current password is wrong.',too_many_requests:'Too many attempts, try again shortly.'},
+ aSafe:'Your data is encrypted and stored with us, and nobody can read your password, not even us. Card details never pass through us.',
+ coMk:'Send me new Isrār releases and offers by email',coAcc:'Have an account? Sign in so this order is saved to it',
  ways:[['WhatsApp','+966 5X XXX XXXX'],['Email','hello@israr.sa'],['Instagram','@israr']],
 }};
 
@@ -638,24 +676,28 @@ const PAGES={
      en:{h:'Shipping & returns',lbl:'Shipping & returns',p:'We deliver across Saudi Arabia and the GCC.',body:`<table class="t stack"><thead><tr><th>Method</th><th>Time</th><th>Fee</th></tr></thead><tbody><tr><td>Standard (KSA)</td><td>2–4 business days</td><td>25 SAR · free on 2+ caps</td></tr><tr><td>Express</td><td>1–2 days · Riyadh, Jeddah, Dammam</td><td>39 SAR</td></tr><tr><td>GCC</td><td>5–7 business days</td><td>At checkout</td></tr></tbody></table><h2>Returns & exchanges</h2><ul><li>Return or exchange within 14 days of delivery.</li><li>Caps must be unworn, in original condition, with the Isrār pouch.</li><li>Returns are free within Saudi Arabia; we send a courier.</li><li>Refunds go back to the original payment method within 5–10 business days after inspection.</li></ul><h2>How do I start a return?</h2><p>Reach us on the <a class="link" href="#contact">contact page</a> with your order number and we will handle the rest.</p>`}},
  care:{ar:{h:'العناية بالكاب',lbl:'Care',p:'عشان يعيش معك سنين.',body:`<ul><li>امسح البقع بقطعة قماش رطبة وصابون خفيف.</li><li>لو احتجت غسيل كامل: يدويًا بماء بارد، بدون فرك على التطريز.</li><li>لا تحطه في الغسالة ولا المجفف، ولا تستخدم مبيض.</li><li>جففه على شكله، ويفضل على شي دائري، بعيد عن الشمس المباشرة.</li><li>خزّنه في علبته عشان يحافظ على شكل التاج.</li></ul>`},
      en:{h:'Cap care',lbl:'Care',p:'So it stays with you for years.',body:`<ul><li>Spot clean with a damp cloth and mild soap.</li><li>Full wash: by hand in cold water, without scrubbing the embroidery.</li><li>No washing machine, no dryer, no bleach.</li><li>Dry in shape, ideally on something round, away from direct sun.</li><li>Store it in its box to keep the crown shape.</li></ul>`}},
- terms:{ar:{h:'الشروط والخصوصية',lbl:'Terms & privacy',p:'باختصار وبوضوح.',body:`<h2>الطلبات والأسعار</h2><p>كل الأسعار بالريال السعودي وشاملة ضريبة القيمة المضافة 15%. نأكد الطلب بعد نجاح الدفع، ونحتفظ بحق إلغاء الطلبات المشبوهة مع إعادة المبلغ كامل.</p><h2>خصوصيتك</h2><p>نستخدم بياناتك (الاسم، الجوال، العنوان، البريد) لتوصيل طلبك والتواصل معك بخصوصه فقط. ما نبيع بياناتك لأي طرف. بيانات البطاقة تتم عبر بوابة دفع مرخصة ولا تُحفظ عندنا.</p><h2>التواصل التسويقي</h2><p>ما نرسل لك عروض إلا إذا اشتركت، وتقدر تلغي اشتراكك بأي وقت.</p><p class="muted">هذا نص مبدئي، ويُراجع قانونيًا قبل الإطلاق.</p>`},
-     en:{h:'Terms & privacy',lbl:'Terms & privacy',p:'Short and clear.',body:`<h2>Orders and prices</h2><p>All prices are in Saudi riyals and include 15% VAT. Orders are confirmed once payment succeeds; we may cancel suspicious orders with a full refund.</p><h2>Your privacy</h2><p>We use your name, mobile, address and email only to deliver your order and contact you about it. We never sell your data. Card details go through a licensed payment gateway and are never stored by us.</p><h2>Marketing</h2><p>We only send offers if you subscribe, and you can unsubscribe any time.</p><p class="muted">Draft text, to be reviewed legally before launch.</p>`}}
+ terms:{ar:{h:'الشروط والخصوصية',lbl:'Terms & privacy',p:'باختصار وبوضوح.',body:`<h2>الطلبات والأسعار</h2><p>كل الأسعار بالريال السعودي وشاملة ضريبة القيمة المضافة 15%. نأكد الطلب بعد نجاح الدفع، ونحتفظ بحق إلغاء الطلبات المشبوهة مع إعادة المبلغ كامل.</p><h2>خصوصيتك</h2><p>نستخدم بياناتك (الاسم، الجوال، العنوان، البريد) لتوصيل طلبك والتواصل معك بخصوصه فقط. ما نبيع بياناتك لأي طرف. بيانات البطاقة تتم عبر بوابة دفع مرخصة ولا تُحفظ عندنا.</p><h2>حسابك</h2><p>إذا سويت حساب، نحفظ اسمك وبريدك وجوالك وطلباتك ومفضلتك عشان تلقاها كل ما رجعت. كلمة المرور تُحفظ مشفّرة ولا يقدر أحد يقرأها. تقدر تعدّل بياناتك أو تحذف حسابك بأي وقت من صفحة حسابي.</p><h2>الإحصائيات</h2><p>نحسب عدد الزيارات والصفحات بدون ما نحفظ عنوان جهازك أو أي شي يعرّف عليك.</p><h2>التواصل التسويقي</h2><p>ما نرسل لك عروض إلا إذا وافقت، وكل رسالة فيها رابط تلغي فيه اشتراكك بأي وقت.</p><p class="muted">هذا نص مبدئي، ويُراجع قانونيًا قبل الإطلاق.</p>`},
+     en:{h:'Terms & privacy',lbl:'Terms & privacy',p:'Short and clear.',body:`<h2>Orders and prices</h2><p>All prices are in Saudi riyals and include 15% VAT. Orders are confirmed once payment succeeds; we may cancel suspicious orders with a full refund.</p><h2>Your privacy</h2><p>We use your name, mobile, address and email only to deliver your order and contact you about it. We never sell your data. Card details go through a licensed payment gateway and are never stored by us.</p><h2>Your account</h2><p>If you create an account we keep your name, email, mobile, orders and favourites so they are there whenever you return. Your password is stored hashed and nobody can read it. You can edit your details or delete your account any time from My account.</p><h2>Statistics</h2><p>We count visits and pages without storing your IP address or anything that identifies you.</p><h2>Marketing</h2><p>We only send offers if you agree, and every message has a link to unsubscribe any time.</p><p class="muted">Draft text, to be reviewed legally before launch.</p>`}}
 };
 const FAQ={
- ar:[['الطلب',[['كيف أطلب؟','اختر الكاب، أضفه للسلة، وكمّل الدفع. توصلك رسالة تأكيد برقم الطلب.'],['أقدر أعدّل طلبي بعد ما أأكده؟','تواصل معنا خلال ساعتين من الطلب وقبل ما يبدأ التجهيز، ونعدّله لك.'],['كيف يتغلف الكاب؟','كل كاب يصلك في كيس إصرار الرمادي بخيط أسود.']]],['الدفع',[['وش طرق الدفع المتوفرة؟','مدى، Apple Pay، فيزا وماستركارد، STC Bank، برق، والدفع عند الاستلام. تتوفر الطرق حسب ما يظهر لك في صفحة الدفع.'],['هل الأسعار شاملة الضريبة؟','نعم، كل الأسعار شاملة ضريبة القيمة المضافة 15%.']]],['الشحن',[['متى يوصلني الطلب؟','داخل السعودية ٢–٤ أيام عمل، والشحن السريع يوم إلى يومين للرياض وجدة والدمام.'],['كيف أتتبع طلبي؟','من صفحة تتبع الطلب برقم طلبك، أو من رابط التتبع اللي يوصلك على الجوال.']]],['المنتج',[['المقاس يناسبني؟','الكاب مقاس واحد بحزام قابل للتعديل من 54 إلى 62 سم، يناسب أغلب الرؤوس.'],['ليش السعر ٩٩ ريال بس؟','لأننا نبي الإصرار يكون بمتناول كل واحد. نبيع مباشرة بدون وسطاء، فالجودة نفسها بسعر أقل.']]]],
- en:[['Orders',[['How do I order?','Choose your cap, add it to the cart and check out. You will get a confirmation with your order number.'],['Can I change my order after confirming?','Contact us within two hours and before it is prepared, and we will update it.'],['Is gift wrapping available?','Every cap arrives in the grey Isrār pouch with a black drawstring.']]],['Payment',[['Which payment methods do you accept?','mada, Apple Pay, Visa and Mastercard, STC Bank, barq and cash on delivery. Available methods are shown at checkout.'],['Do prices include VAT?','Yes, all prices include 15% VAT.']]],['Shipping',[['When will my order arrive?','2–4 business days in Saudi Arabia; express is 1–2 days for Riyadh, Jeddah and Dammam.'],['How do I track my order?','Use the Track order page with your order number, or the link sent to your mobile.']]],['Product',[['Will it fit me?','One size with an adjustable strap from 54 to 62 cm. It fits most heads.'],['Why only 99 SAR?','Because persistence should be within everyone’s reach. We sell direct with no middlemen, so you get the same quality for less.']]]]
+ ar:[['الطلب',[['كيف أطلب؟','اختر الكاب، أضفه للسلة، وكمّل الدفع. توصلك رسالة تأكيد برقم الطلب.'],['أقدر أعدّل طلبي بعد ما أأكده؟','تواصل معنا خلال ساعتين من الطلب وقبل ما يبدأ التجهيز، ونعدّله لك.'],['كيف يتغلف الكاب؟','كل كاب يصلك في كيس إصرار الرمادي بخيط أسود.']]],['الدفع',[['وش طرق الدفع المتوفرة؟','مدى، Apple Pay، فيزا وماستركارد، STC Bank، برق، والدفع عند الاستلام. تتوفر الطرق حسب ما يظهر لك في صفحة الدفع.'],['هل الأسعار شاملة الضريبة؟','نعم، كل الأسعار شاملة ضريبة القيمة المضافة 15%.']]],['الشحن',[['متى يوصلني الطلب؟','داخل السعودية ٢–٤ أيام عمل، والشحن السريع يوم إلى يومين للرياض وجدة والدمام.'],['كيف أتتبع طلبي؟','من صفحة تتبع الطلب برقم طلبك، أو من رابط التتبع اللي يوصلك على الجوال.']]],['المنتج',[['المقاس يناسبني؟','الكاب مقاس واحد بحزام قابل للتعديل من 54 إلى 62 سم، يناسب أغلب الرؤوس.'],['ليش السعر ١٠٩ ريال؟','لأننا نبي الإصرار يكون بمتناول كل واحد. نبيع مباشرة بدون وسطاء، فالجودة نفسها بسعر أقل.']]]],
+ en:[['Orders',[['How do I order?','Choose your cap, add it to the cart and check out. You will get a confirmation with your order number.'],['Can I change my order after confirming?','Contact us within two hours and before it is prepared, and we will update it.'],['Is gift wrapping available?','Every cap arrives in the grey Isrār pouch with a black drawstring.']]],['Payment',[['Which payment methods do you accept?','mada, Apple Pay, Visa and Mastercard, STC Bank, barq and cash on delivery. Available methods are shown at checkout.'],['Do prices include VAT?','Yes, all prices include 15% VAT.']]],['Shipping',[['When will my order arrive?','2–4 business days in Saudi Arabia; express is 1–2 days for Riyadh, Jeddah and Dammam.'],['How do I track my order?','Use the Track order page with your order number, or the link sent to your mobile.']]],['Product',[['Will it fit me?','One size with an adjustable strap from 54 to 62 cm. It fits most heads.'],['Why 109 SAR?','Because persistence should be within everyone’s reach. We sell direct with no middlemen, so you get the same quality for less.']]]]
 };
 
 /* ---------- state ---------- */
 const ls={get(k,d){try{const v=localStorage.getItem('israr.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('israr.'+k,JSON.stringify(v))}catch(e){}}};
 let cfg={},L=ls.get('lang','ar'),cart=ls.get('cart',[]),wish=ls.get('wish',[]),orders=ls.get('orders',[]);
 cart=cart.filter(l=>byId(l.id)).map(l=>({...l,c:colorOf(byId(l.id),l.c).k}));wish=wish.filter(k=>P.some(p=>p.colors.some(c=>k===p.id+'-'+c.k)));
-let ui={filter:'all',sort:'f',color:{},img:0,step:0,form:{},ship:'std',pay:'mada',promo:''};
+let me=null,meOrders=[];
+let ui={mk:false,authTab:'in',filter:'all',sort:'f',color:{},img:0,step:0,form:{},ship:'std',pay:'mada',promo:''};
 const t=k=>T[L][k];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>`<span class="price">${(+n).toLocaleString('en-US',{maximumFractionDigits:2})} ${t('sar')}</span>`;
-const save=()=>{ls.set('cart',cart);ls.set('wish',wish);ls.set('orders',orders);counts()};
+let wishT;const save=()=>{ls.set('cart',cart);ls.set('wish',wish);ls.set('orders',orders);counts();if(me){clearTimeout(wishT);wishT=setTimeout(()=>fetch('/api/account/wishlist',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:wish})}),400)}};
+const loadMe=()=>fetch('/api/account/me',{cache:'no-store'}).then(r=>r.json()).then(d=>{me=d.me;meOrders=d.orders||[];if(me){const merged=[...new Set([...(d.wishlist||[]),...wish])].filter(k=>P.some(p=>p.colors.some(c=>k===p.id+'-'+c.k)));const extra=merged.length!==(d.wishlist||[]).length;wish=merged;ls.set('wish',wish);if(extra)save();else counts()}$('#accBtn')?.classList.toggle('on',!!me);if(['account','wishlist','checkout'].includes(location.hash.slice(1)))route(true)}).catch(()=>{});
+let vid=ls.get('vid','');if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());ls.set('vid',vid)}
+let firstHit=true;const hit=h=>{try{fetch('/api/hit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({vid,path:'#'+h.split('-')[0],ref:firstHit?document.referrer:''})});firstHit=false}catch(e){}};
 
 /* ---------- moods, daily, streak, drop ---------- */
 const MOODS={
@@ -762,30 +804,44 @@ contact(){return head('',t('contactH'),t('contactP'))+`<div class="wrap"><div cl
 track(){return head('',t('trackH'),t('trackP'))+`<div class="wrap" style="padding:40px clamp(16px,4vw,40px) 88px;max-width:640px"><form id="tF" class="code" style="flex-wrap:wrap"><input id="t_no" placeholder="ISR-000000" aria-label="${t('trackP')}" class="lat" style="min-width:160px"><input id="t_ph" inputmode="numeric" maxlength="4" placeholder="${t('trackPh')}" aria-label="${t('trackPh')}" style="max-width:190px"><button class="btn" style="min-height:46px">${t('trackBtn')}</button></form><div id="tOut"></div></div>`},
 
 checkout(){if(!cart.length)return head('',t('coH'))+`<div class="empty"><p>${t('empty')}</p><a class="btn" href="#shop">${t('shopNow')}</a></div>`;
- const s=ui.step,f=ui.form;
+ const s=ui.step,f=ui.form;if(me&&!f.name){f.name=me.name;f.email=me.email;if(me.phone)f.phone=me.phone}
  const fld=(id,lbl,type='text',extra='')=>`<div class="fld" data-f="${id}"><label for="f_${id}">${lbl}</label><input id="f_${id}" type="${type}" value="${esc(f[id]||'')}" ${extra}><small></small></div>`;
  let body='';
  if(s===0)body=`<div style="display:grid;gap:14px">${fld('name',t('fName'),'text','autocomplete="name"')}<div class="two"><div class="fld" data-f="phone"><label for="f_phone">${t('fPhone')}</label><div class="phone"><span>+966</span><input id="f_phone" type="tel" inputmode="numeric" placeholder="5X XXX XXXX" value="${esc(f.phone||'')}" autocomplete="tel-national"></div><small></small></div>${fld('email',t('fEmail'),'email','autocomplete="email"')}</div>
-  <div class="two"><div class="fld" data-f="city"><label for="f_city">${t('fCity')}</label><select id="f_city"><option value="">—</option>${t('cities').map((c,i)=>`<option value="${i}"${String(f.city)===String(i)?' selected':''}>${c}</option>`).join('')}</select><small></small></div>${fld('dist',t('fDist'))}</div>${fld('street',t('fStreet'),'text','autocomplete="street-address"')}<div class="two">${fld('short',t('fShort'),'text','placeholder="ABCD1234" class="lat"')}${fld('notes',t('fNotes'))}</div></div>`;
- if(s===1)body=`<div class="opts">${t('ships').map(([k,a,b,fee])=>`<label class="opt2"><input type="radio" name="ship" value="${k}"${ui.ship===k?' checked':''}><span class="g"><b>${a}</b><small>${b}</small></span>${k==='std'&&sub()>=198?`<b>${t('free')}</b>`:money(fee)}</label>`).join('')}</div>`;
+  <div class="two"><div class="fld" data-f="city"><label for="f_city">${t('fCity')}</label><select id="f_city"><option value="">—</option>${t('cities').map((c,i)=>`<option value="${i}"${String(f.city)===String(i)?' selected':''}>${c}</option>`).join('')}</select><small></small></div>${fld('dist',t('fDist'))}</div>${fld('street',t('fStreet'),'text','autocomplete="street-address"')}<div class="two">${fld('short',t('fShort'),'text','placeholder="ABCD1234" class="lat"')}${fld('notes',t('fNotes'))}</div>${me&&me.marketing?'':`<label class="chk"><input type="checkbox" id="f_mk"${ui.mk?' checked':''}><span>${t('coMk')}</span></label>`}${me?'':`<p class="muted" style="font-size:13px"><a href="#account" style="text-decoration:underline">${t('coAcc')}</a></p>`}</div>`;
+ if(s===1)body=`<div class="opts">${t('ships').map(([k,a,b,fee])=>`<label class="opt2"><input type="radio" name="ship" value="${k}"${ui.ship===k?' checked':''}><span class="g"><b>${a}</b><small>${b}</small></span>${k==='std'&&sub()>=218?`<b>${t('free')}</b>`:money(fee)}</label>`).join('')}</div>`;
  if(s===2)body=`<div class="opts">${t('pays').filter(([k])=>!cfg.pays||cfg.pays.includes(k)).map(([k,a,b])=>`<label class="opt2"><input type="radio" name="pay" value="${k}"${ui.pay===k?' checked':''}><span class="g"><b>${a}</b>${b?`<small>${b}</small>`:''}</span></label>`).join('')}</div><p class="muted" style="font-size:14px;margin-top:16px;display:flex;gap:10px">${IC.lock.replace('<svg','<svg style="width:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5"')}${t('payNote')}</p>`;
  return `<div class="wrap"><div class="crumbs"><a href="#home">${t('home')}</a> / ${t('coH')}</div><div class="co"><div>
   <div class="stp">${t('steps').map((x,i)=>`${i?'<i></i>':''}<span class="${i<=s?'on':''}"><b>${i+1}</b>${x}</span>`).join('')}</div>
   <form id="coF" novalidate>${body}<div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap">${s?`<button type="button" class="btn ghost" id="coBack">${t('back')}</button>`:''}<button class="btn" style="flex:1">${s<2?t('next'):t('place')}</button></div></form></div>
   <aside class="sum" id="sum">${summary()}</aside></div></div>`},
 
+account(){const fl=(id,lbl,type='text',extra='')=>`<div class="fld"><label for="${id}">${lbl}</label><input id="${id}" type="${type}" ${extra}><small></small></div>`;
+ if(!me)return head('',t('accT'),t('accP'))+`<div class="wrap acc"><div class="atabs"><button class="${ui.authTab==='in'?'on':''}" data-auth="in">${t('signIn')}</button><button class="${ui.authTab==='up'?'on':''}" data-auth="up">${t('signUp')}</button></div>
+ ${ui.authTab==='in'?`<form id="loginF" class="aform" novalidate>${fl('l_email',t('aEmail'),'email','autocomplete="email" required')}${fl('l_pass',t('aPass'),'password','autocomplete="current-password" required')}<p class="aerr" id="aErr"></p><button class="btn full">${t('aLogin')}</button></form>`
+ :`<form id="regF" class="aform" novalidate>${fl('r_name',t('aName'),'text','autocomplete="name" required')}${fl('r_email',t('aEmail'),'email','autocomplete="email" required')}${fl('r_pass',t('aPass')+' · '+t('aPass8'),'password','autocomplete="new-password" minlength="8" required')}<div class="fld"><label for="r_phone">${t('aPhone')}</label><div class="phone"><span>+966</span><input id="r_phone" type="tel" inputmode="numeric" placeholder="5X XXX XXXX" autocomplete="tel-national"></div></div><label class="chk"><input type="checkbox" id="r_mk"><span>${t('aMk')}</span></label><p class="muted" style="font-size:13px">${t('aAgree')}</p><p class="aerr" id="aErr"></p><button class="btn full">${t('aCreate')}</button></form>`}
+ <p class="asafe">${IC.lock}<span>${t('aSafe')}</span></p></div>`;
+ const st=o=>esc(t('stLabels')[o.status]||t('tSteps')[['received','preparing','shipped','delivered'].indexOf(o.status)]||o.status);
+ const liked=allCards().filter(({p,c})=>wish.includes(p.id+'-'+c.k));
+ return head('',t('aHi')(esc(me.name.split(' ')[0])),t('accP'))+`<div class="wrap acc in">
+ <section><h2>${t('aOrders')}</h2>${meOrders.length?`<div class="olist">${meOrders.map(o=>`<div class="orow"><div><b class="lat">${esc(o.no)}</b><small class="muted">${esc(o.created_at.slice(0,10))} · ${o.items.map(i=>esc(i.name)+' ×'+i.q).join('، ')}</small></div><div class="oright"><span class="pill2">${st(o)}</span>${money(o.total)}${o.tracking?`<small class="muted lat">${esc(o.tracking)}</small>`:''}</div></div>`).join('')}</div>`:`<p class="muted">${t('aNoOrders')} <a href="#shop" style="text-decoration:underline">${t('shopNow')}</a></p>`}</section>
+ <section><h2>${t('aLikes')}</h2>${liked.length?`<div class="grid accg">${liked.map(({p,c})=>card(p,c)).join('')}</div>`:`<p class="muted">${t('aNoLikes')}</p>`}</section>
+ <section class="two2"><form id="profF" class="aform" novalidate><h3>${t('aProfile')}</h3>${fl('p_name',t('aName'),'text',`value="${esc(me.name)}" autocomplete="name"`)}<div class="fld"><label>${t('aEmail')}</label><input value="${esc(me.email)}" disabled class="lat"></div><div class="fld"><label for="p_phone">${t('aPhone')}</label><div class="phone"><span>+966</span><input id="p_phone" type="tel" inputmode="numeric" value="${esc(me.phone)}"></div></div><label class="chk"><input type="checkbox" id="p_mk"${me.marketing?' checked':''}><span>${t('aMk')}</span></label><p class="aerr" id="pErr"></p><button class="btn">${t('aSave')}</button></form>
+ <form id="passF" class="aform" novalidate><h3>${t('aPassH')}</h3>${fl('pw_cur',t('aCur'),'password','autocomplete="current-password"')}${fl('pw_new',t('aNew')+' · '+t('aPass8'),'password','autocomplete="new-password"')}<p class="aerr" id="pwErr"></p><button class="btn ghost">${t('aSave')}</button></form></section>
+ <section class="adanger"><button class="btn ghost" id="logoutBtn">${t('aOut')}</button><details><summary>${t('aDel')}</summary><form id="delF" class="aform" novalidate><p class="muted" style="font-size:14px">${t('aDelP')}</p>${fl('d_pass',t('aPass'),'password','autocomplete="current-password"')}<p class="aerr" id="dErr"></p><button class="btn ghost">${t('aDelBtn')}</button></form></details></section></div>`},
+
 done(){const o=ui.done;if(!o)return `<div class="wrap done"><p class="muted">…</p></div>`;return `<div class="wrap done"><div class="ok">${IC.check}</div><h1 style="font-size:var(--fs-h1)">${t('doneH')}</h1><p class="muted">${t('doneP')}</p><div class="lat" style="font-size:28px;letter-spacing:.12em">${o.no}</div>${o.transfer?`<p class="xfer">${t('xferH')(o.pay==='barq'?(L==='ar'?'برق':'barq'):'STC Bank',o.total+' '+t('sar'),o.transfer,o.no)}</p>`:''}<p class="muted">${t('doneP2')}</p><div class="track">${t('tSteps').map((x,i)=>`<div class="${i===0?'on':''}"><span>${x}</span></div>`).join('')}</div><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn" href="#shop">${t('cont')}</a><a class="btn ghost" href="#track">${t('track')}</a></div></div>`}
 };
 
 /* ---------- cart maths ---------- */
 const sub=()=>cart.reduce((a,l)=>a+byId(l.id).price*l.q,0);
-const totals=()=>{const s=sub();const d=ui.promo==='ISRAR10'?Math.round(s*10)/100:0;const sh=ui.step>=1?(ui.ship==='exp'?39:(s>=198?0:25)):null;const cod=ui.pay==='cod'&&ui.step>=2?15:0;const tot=s-d+(sh||0)+cod;return{s,d,sh,cod,tot,vat:(tot-tot/1.15).toFixed(2)}};
+const totals=()=>{const s=sub();const d=ui.promo==='ISRAR10'?Math.round(s*10)/100:0;const sh=ui.step>=1?(ui.ship==='exp'?39:(s>=218?0:25)):null;const cod=ui.pay==='cod'&&ui.step>=2?15:0;const tot=s-d+(sh||0)+cod;return{s,d,sh,cod,tot,vat:(tot-tot/1.15).toFixed(2)}};
 function summary(){const x=totals();return `<h3 style="font-size:18px">${t('summary')}</h3>${cart.map(l=>{const p=byId(l.id),c=colorOf(p,l.c);return `<div class="row" style="align-items:center"><div style="display:flex;gap:12px;align-items:center"><div style="position:relative"><img src="${c.img}" alt="" style="width:56px;height:70px;object-fit:cover"><span class="cnt" style="top:-6px;inset-inline-end:-8px">${l.q}</span></div><div><b style="font-size:14px">${p.name[L]}</b><div class="muted" style="font-size:13px">${c[L]}</div></div></div>${money(p.price*l.q)}</div>`}).join('')}
  <form class="code" id="promoF"><input id="promo" placeholder="${t('promo')}" value="${esc(ui.promo)}" class="lat" aria-label="${t('promo')}"><button>${t('apply')}</button></form><small class="muted" id="promoMsg">${ui.promo?(ui.promo==='KEEPMOVING'?t('promoOk').replace('10','15'):t('promoOk')):t('promoHint')}</small>
  <div style="border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px;font-size:15px"><div class="row"><span>${t('sub')}</span>${money(x.s)}</div>${x.d?`<div class="row"><span>${t('disc')}</span><span class="price">−${x.d} ${t('sar')}</span></div>`:''}<div class="row"><span>${t('shipping')}</span>${x.sh===null?`<span class="muted" style="font-size:13px">${t('taxNote')}</span>`:x.sh===0?`<span>${t('free')}</span>`:money(x.sh)}</div>${x.cod?`<div class="row"><span>${t('codFee')}</span>${money(x.cod)}</div>`:''}</div>
  <div class="row" style="border-top:1px solid var(--ink);padding-top:14px;font-size:20px;font-weight:600"><span>${t('total')}</span>${money(x.tot)}</div><small class="muted">${t('vatInc')(x.vat)}</small>`}
 
-function renderCart(){const s=sub();const left=Math.max(0,198-s);
+function renderCart(){const s=sub();const left=Math.max(0,218-s);
  $('#cart').innerHTML=`<div class="dh"><b style="font-size:18px">${t('cart')} <span class="muted lat" style="font-weight:400">(${cart.reduce((a,l)=>a+l.q,0)})</span></b><button class="ib" data-close aria-label="Close">${IC.x}</button></div>
  ${cart.length?`<div style="padding:16px 24px 0"><small>${left?t('freeLeft')(left):t('freeOk')}</small><div class="prog"><i style="width:${Math.min(100,s/1.98)}%"></i></div></div><div class="db">${cart.map((l,i)=>{const p=byId(l.id),c=colorOf(p,l.c);return `<div class="ln"><a href="#${p.id}-${c.k}" data-close><img src="${c.img}" alt=""></a><div><h4>${p.name[L]}</h4><div class="muted" style="font-size:13px">${c[L]} · ${t('oneSize')}</div><div class="qty"><button data-q="${i}" data-d="-1" aria-label="-">−</button><span>${l.q}</span><button data-q="${i}" data-d="1" aria-label="+">+</button></div><div><button class="rm" data-rm="${i}">${t('remove')}</button></div></div>${money(p.price*l.q)}</div>`}).join('')}</div>
  <div class="df"><div class="row" style="font-size:17px;font-weight:600"><span>${t('sub')}</span>${money(s)}</div><small class="muted">${t('taxNote')}</small><a class="btn full" href="#checkout" data-close>${t('checkout')}</a><button class="btn ghost full" data-close>${t('cont')}</button></div>`
@@ -797,7 +853,7 @@ function counts(){const n=cart.reduce((a,l)=>a+l.q,0);$('#cCnt').textContent=n||
 function chrome(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
  $('#lang').textContent=L==='ar'?'EN':'عربي';$('#bar').innerHTML=t('bar');$('#sigHead').innerHTML=SIG;
  $('#nav').innerHTML=t('nav').map(([h,v])=>`<a href="#${h}" data-nav="${h}">${v}</a>`).join('');
- $('#menu').innerHTML=`<div class="dh"><span class="sig">${SIG}</span><button class="ib" data-close aria-label="Close">${IC.x}</button></div><div class="db mnav">${[['home',t('home')],...t('nav'),['size',t('sizeGuide')],['shipping',PAGES.shipping[L].h],['track',t('trackH')],['contact',t('contactH')]].map(([h,v])=>`<a href="#${h}" data-close>${v}</a>`).join('')}</div><div class="df"><button class="btn ghost" id="lang2">${L==='ar'?'English':'العربية'}</button></div>`;
+ $('#menu').innerHTML=`<div class="dh"><span class="sig">${SIG}</span><button class="ib" data-close aria-label="Close">${IC.x}</button></div><div class="db mnav">${[['home',t('home')],...t('nav'),['account',me?t('accT'):t('signIn')],['size',t('sizeGuide')],['shipping',PAGES.shipping[L].h],['track',t('trackH')],['contact',t('contactH')]].map(([h,v])=>`<a href="#${h}" data-close>${v}</a>`).join('')}</div><div class="df"><button class="btn ghost" id="lang2">${L==='ar'?'English':'العربية'}</button></div>`;
  $('#fbrand').innerHTML=`<img src="img/logo-k.svg" alt="إصرار ISRĀR"><p class="muted">${t('fAbout')}</p><div class="pay">${['mada','Apple Pay','VISA','Mastercard','STC Bank','barq'].map(x=>`<span>${x}</span>`).join('')}</div>`;$('#fg').innerHTML=t('f').map(([h,ls])=>`<div><h5>${h}</h5>${ls.map(([a,b])=>`<a href="#${a}">${b}</a>`).join('')}</div>`).join('');
  $('#note').textContent=t('note');$('#q').placeholder=t('search');renderCart();counts()}
 
@@ -814,7 +870,7 @@ function route(keep){const h=(location.hash||'#home').slice(1);const app=$('#app
  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===nav));
  const st=$('#sticky');if(m&&byId(m[1])&&!byId(m[1]).soon){st.innerHTML=`<div style="display:grid"><b style="font-size:14px">${byId(m[1]).name[L]}</b>${money(byId(m[1]).price)}</div><button class="btn" id="addBtn2">${t('add')}</button>`;}else{st.innerHTML='';st.classList.remove('on')}
  document.title=h==='home'?'ISRĀR Caps — إصرار':`${(app.querySelector('h1')?.textContent||'ISRĀR')} · ISRĀR Caps`;
- if(!keep)window.scrollTo(0,0);observe();after(h,m)}
+ if(!keep){window.scrollTo(0,0);hit(h)}observe();after(h,m)}
 
 function after(h,m){clearTimers();
  const hero=$('#hero');if(hero){let i=0;const go=n=>{i=n;hero.querySelectorAll('.slide').forEach((s,k)=>s.classList.toggle('on',k===i));hero.querySelectorAll('[data-slide]').forEach((b,k)=>b.classList.toggle('on',k===i));const tg=t('heroTags')[i];$('#hTag').textContent=tg[0];$('#hSub').textContent=L==='ar'?tg[1]:''};hero._go=go;
@@ -837,7 +893,7 @@ function sizeModal(){$('#mbox').innerHTML=`<button class="ib x" data-close aria-
 function search(){const q=$('#q').value.trim().toLowerCase();const r=q?allCards().filter(({p,c})=>[p.name.ar,p.name.en,c.ar,c.en,c.code].join(' ').toLowerCase().includes(q)):[];
  $('#sres').innerHTML=q?(r.length?r.map(({p,c})=>`<a href="#${p.id}-${c.k}" data-close><img src="${c.img}" alt=""><span><b>${p.name[L]}</b><br><span class="muted">${c[L]}</span></span><span style="margin-inline-start:auto">${money(p.price)}</span></a>`).join(''):`<p class="muted">${t('noRes')}</p>`):''}
 
-function validate(){const f=ui.form,errs={};const g=id=>$('#f_'+id)?.value.trim()||'';['name','phone','email','city','dist','street','short','notes'].forEach(k=>f[k]=g(k));
+function validate(){const f=ui.form,errs={};ui.mk=!!$('#f_mk')?.checked;const g=id=>$('#f_'+id)?.value.trim()||'';['name','phone','email','city','dist','street','short','notes'].forEach(k=>f[k]=g(k));
  if(!f.name)errs.name=t('req');const ph=f.phone.replace(/\D/g,'').replace(/^0/,'');if(!/^5\d{8}$/.test(ph))errs.phone=t('badPhone');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email))errs.email=t('badEmail');if(f.city==='')errs.city=t('req');if(!f.dist)errs.dist=t('req');if(!f.street)errs.street=t('req');
  document.querySelectorAll('[data-f]').forEach(el=>{const k=el.dataset.f;el.classList.toggle('err',!!errs[k]);el.querySelector('small').textContent=errs[k]||''});
  const first=Object.keys(errs)[0];if(first)$('#f_'+first).focus();return !first}
@@ -846,6 +902,8 @@ function validate(){const f=ui.form,errs={};const g=id=>$('#f_'+id)?.value.trim(
 document.addEventListener('click',e=>{const el=e.target.closest('button,a,[data-close]');if(!el)return;const d=el.dataset;
  if(d.close!==undefined){closeAll()}
  if(d.opencart!==undefined){e.preventDefault();open('cart');return}
+ if(d.auth){ui.authTab=d.auth;route(true);return}
+ if(e.target.closest('#logoutBtn')){api('/api/account/logout',{}).then(()=>{me=null;meOrders=[];$('#accBtn')?.classList.remove('on');route(true)});return}
  if(d.wish){e.preventDefault();const i=wish.indexOf(d.wish);i<0?wish.push(d.wish):wish.splice(i,1);save();document.querySelectorAll(`[data-wish="${d.wish}"]`).forEach(b=>b.classList.toggle('on',i<0));if(location.hash==='#wishlist')route(true);return}
  if(d.quick){const l=cart.find(x=>x.id==='realm');l?l.q++:cart.push({id:'realm',c:'cream',q:1});save();renderCart();open('cart');return}
  if(d.slide){$('#hero')._go(+d.slide);clearTimers();return}
@@ -871,13 +929,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();const th=
 document.addEventListener('change',e=>{if(e.target.id==='sortSel'){ui.sort=e.target.value;route(true)}if(e.target.name==='ship'){ui.ship=e.target.value;$('#sum').innerHTML=summary()}if(e.target.name==='pay'){ui.pay=e.target.value;$('#sum').innerHTML=summary()}});
 document.addEventListener('input',e=>{if(e.target.id==='q')search();if(e.target.id==='clarR')$('#stage').style.setProperty('--x',(L==='ar'?100-e.target.value:e.target.value)+'%')});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ const aerr=(id,e)=>{const el=$('#'+id);if(el)el.textContent=(t('aErr')[e&&e.error]||t('cErr'))};
+ const v=id=>($('#'+id)?.value||'').trim();
+ if(f.id==='loginF'){const b=f.querySelector('button');b.disabled=true;api('/api/account/login',{email:v('l_email'),password:$('#l_pass').value,wishlist:wish}).then(()=>loadMe()).catch(e=>{aerr('aErr',e);b.disabled=false});return}
+ if(f.id==='regF'){const b=f.querySelector('button');b.disabled=true;api('/api/account/register',{name:v('r_name'),email:v('r_email'),password:$('#r_pass').value,phone:v('r_phone'),marketing:$('#r_mk').checked,wishlist:wish}).then(()=>loadMe()).catch(e=>{aerr('aErr',e);b.disabled=false});return}
+ if(f.id==='profF'){fetch('/api/account',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('p_name'),phone:v('p_phone'),marketing:$('#p_mk').checked})}).then(r=>r.json().then(j=>r.ok?j:Promise.reject(j))).then(j=>{me=j.me;toast(t('aSaved'))}).catch(e=>aerr('pErr',e));return}
+ if(f.id==='passF'){api('/api/account/password',{current:$('#pw_cur').value,password:$('#pw_new').value}).then(()=>{f.reset();toast(t('aSaved'))}).catch(e=>aerr('pwErr',e));return}
+ if(f.id==='delF'){fetch('/api/account',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#d_pass').value})}).then(r=>r.ok?r.json():r.json().then(j=>Promise.reject(j))).then(()=>{me=null;meOrders=[];wish=[];save();location.hash='home'}).catch(e=>aerr('dErr',e));return}
  if(f.id==='newsF'){api('/api/subscribe',{email:$('#newsE').value}).then(()=>{$('#newsMsg').textContent=t('newsOk');f.reset()}).catch(()=>{$('#newsMsg').textContent=t('cErr')})}
  if(f.id==='promoF'){const v=$('#promo').value.trim().toUpperCase();ui.promo=v==='ISRAR10'?v:'';$('#sum').innerHTML=summary();if(v&&!ui.promo)$('#promoMsg').textContent=t('promoBad')}
  if(f.id==='cF'){let ok=true;[['c_name',v=>v],['c_email',v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)],['c_msg',v=>v]].forEach(([id,fn])=>{const el=$('#'+id),bad=!fn(el.value.trim());el.closest('.fld').classList.toggle('err',bad);if(bad)ok=false});if(ok){api('/api/contact',{name:$('#c_name').value,email:$('#c_email').value,topic:$('#c_topic').value,message:$('#c_msg').value}).then(()=>{$('#cMsgOut').textContent=t('cOk');f.reset()}).catch(()=>{$('#cMsgOut').textContent=t('cErr')})}}
  if(f.id==='tF'){const no=$('#t_no').value.trim().toUpperCase(),ph=$('#t_ph').value.trim();fetch(`/api/track?no=${encodeURIComponent(no)}&phone=${encodeURIComponent(ph)}`).then(r=>r.ok?r.json():Promise.reject()).then(o=>{$('#tOut').innerHTML=trackHtml(o)}).catch(()=>{$('#tOut').innerHTML=`<p class="muted" style="margin-top:20px">${t('trackNo')}</p>`})}
  if(f.id==='coF'){if(ui.step===0&&!validate())return;if(ui.step<2){ui.step++;route(true);window.scrollTo(0,0);return}
   const btn=f.querySelector('button.btn:not(#coBack)');btn.disabled=true;btn.textContent=t('sending');
-  api('/api/orders',{items:cart,customer:{...ui.form,city:T.ar.cities[+ui.form.city]||''},ship:ui.ship,pay:ui.pay,promo:ui.promo}).then(r=>{location.href=r.next}).catch(()=>{btn.disabled=false;btn.textContent=t('place');toast(t('orderErr'))})}
+  api('/api/orders',{items:cart,customer:{...ui.form,city:T.ar.cities[+ui.form.city]||''},ship:ui.ship,pay:ui.pay,promo:ui.promo,marketing:ui.mk}).then(r=>{location.href=r.next}).catch(()=>{btn.disabled=false;btn.textContent=t('place');toast(t('orderErr'))})}
 });
 $('#app').addEventListener('click',e=>{const m=e.target.closest('#mainImg');if(m)m.classList.toggle('z')});
 addEventListener('scroll',()=>{const st=$('#sticky'),b=$('#addBtn');if(st.innerHTML&&b)st.classList.toggle('on',b.getBoundingClientRect().bottom<0)},{passive:true});
@@ -886,6 +951,7 @@ addEventListener('hashchange',()=>{closeAll();route()});
 const qs=new URLSearchParams(location.search);
 if(qs.get('order')){cart=[];ui.promo='';ui.step=0;save();fetch('/api/order-summary?no='+encodeURIComponent(qs.get('order'))).then(r=>r.ok?r.json():null).then(o=>{ui.done=o;if(location.hash==='#done')route(true)});history.replaceState(null,'',location.pathname+location.hash)}
 if(qs.get('payment')==='failed'){history.replaceState(null,'',location.pathname+'#checkout');setTimeout(()=>toast(t('payFailed')),400)}
+loadMe();
 fetch('/api/config').then(r=>r.json()).then(c=>{cfg=c;if(!c.pays.includes(ui.pay))ui.pay=c.pays[0];if(!c.demo)$('#note').textContent='';if(location.hash==='#checkout')route(true)}).catch(()=>{});
 chrome();route();
 if(visit.total>1&&visit.n>1){const hb=$('#hello');hb.textContent=t('hello')(visit.n);hb.classList.add('on')}

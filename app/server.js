@@ -423,7 +423,8 @@ app.get('/api/admin/orders.csv', admin, async (req, res) => {
 app.get('/admin', async (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin.html')));
 
 /* ---------- static site ---------- */
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d', setHeaders: (r, p) => { if (p.endsWith('.html')) r.set('Cache-Control', 'no-cache'); } }));
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d', setHeaders: (r, p) => { if (/\.(html|webmanifest)$/.test(p) || p.endsWith('sw.js')) r.set('Cache-Control', 'no-cache'); } }));
+app.get('/favicon.ico', async (req, res) => res.redirect(301, '/img/favicon-48.png'));
 app.get('*', async (req, res) => /\.[a-z0-9]+$/i.test(req.path) ? res.status(404).end() : res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
 // Any unexpected error: log it, answer without details (never leak internals)

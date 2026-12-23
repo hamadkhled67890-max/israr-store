@@ -219,6 +219,7 @@ app.get('/unsubscribe', async (req, res) => {
 });
 
 /* ---------- public API ---------- */
+app.get('/api/health', async (req, res) => { await db.ready; res.json({ ok: true, storage: db.kind === 'postgres' ? 'permanent' : 'temporary', sessions: process.env.SESSION_SECRET ? 'kept' : 'reset_on_restart' }); });
 app.get('/api/config', async (req, res) => {
   res.json({ demo: DEMO, pays: PAY_METHODS, catalog: CATALOG, shipping: SHIPPING, codFee: COD_FEE });
 });

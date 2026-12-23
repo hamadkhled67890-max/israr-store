@@ -11,6 +11,8 @@ const moyasar = require('./lib/moyasar');
 
 const PORT = +process.env.PORT || 3000;
 const BASE_URL = (process.env.BASE_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
+// The site's own address: BASE_URL if set, otherwise taken from the request (works on Render without setting it)
+const site = req => process.env.BASE_URL ? BASE_URL : `${req.protocol}://${req.get('host')}`;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 if (!process.env.SESSION_SECRET) console.warn('WARNING: SESSION_SECRET is not set. Customers get signed out on every restart.');
@@ -262,17 +264,17 @@ app.post('/api/orders', limit(10, 60_000), async (req, res) => {
     shipping: q.shipping, cod_fee: q.codFee, total: q.total
   });
 
-  if (!online) return res.json({ no, next: `${BASE_URL}/?order=${no}#done` });
+  if (!online) return res.json({ no, next: `${site(req)}/?order=${no}#done` });
 
-  if (DEMO) return res.json({ no, next: `${BASE_URL}/pay-demo?no=${no}`, demo: true });
+  if (DEMO) return res.json({ no, next: `${site(req)}/pay-demo?no=${no}`, demo: true });
 
   try {
     const inv = await moyasar.createInvoice({
       amount: Math.round(q.total * 100),
       description: `ISRĀR Caps — ${no}`,
-      success_url: `${BASE_URL}/api/pay/return?no=${no}`,
-      back_url: `${BASE_URL}/#checkout`,
-      callback_url: `${BASE_URL}/api/moyasar/webhook`,
+      success_url: `${site(req)}/api/pay/return?no=${no}`,
+      back_url: `${site(req)}/#checkout`,
+      callback_url: `${site(req)}/api/moyasar/webhook`,
       metadata: { order_no: no }
     });
     await db.setInvoice(no, inv.id);
@@ -389,7 +391,7 @@ app.get('/api/admin/customers', admin, async (req, res) => res.json(await db.lis
 app.get('/api/admin/audience', admin, async (req, res) => res.json(await db.audience()));
 const csvq = v => '"' + String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
 app.get('/api/admin/audience.csv', admin, async (req, res) => {
-  const rows = (await db.audience()).map(a => [a.email, a.source, a.at, `${BASE_URL}/unsubscribe?e=${encodeURIComponent(a.email)}&t=${unsubToken(a.email)}`].map(csvq).join(','));
+  const rows = (await db.audience()).map(a => [a.email, a.source, a.at, `${site(req)}/unsubscribe?e=${encodeURIComponent(a.email)}&t=${unsubToken(a.email)}`].map(csvq).join(','));
   res.type('text/csv').set('Content-Disposition', 'attachment; filename="israr-emails.csv"').send('\ufeff' + ['email,source,date,unsubscribe_link'].concat(rows).join('\n'));
 });
 app.get('/api/admin/backup', admin, async (req, res) => {

@@ -48,7 +48,7 @@ const scriptHashes = ['index.html', 'admin.html'].flatMap(f => {
   return [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`);
 });
 const CSP = ["default-src 'self'", `script-src 'self' ${scriptHashes.join(' ')}`, "script-src-attr 'none'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src 'self' https://fonts.gstatic.com data:",
+  "style-src 'self' 'unsafe-inline'", "font-src 'self' data:",
   "img-src 'self' data: blob:", "media-src 'self'", "connect-src 'self'", "frame-ancestors 'none'", "base-uri 'self'",
   "object-src 'none'", "form-action 'self' https://*.moyasar.com", ...(HTTPS ? ['upgrade-insecure-requests'] : [])].join('; ');
 app.use((req, res, next) => {
@@ -423,6 +423,7 @@ app.get('/api/admin/orders.csv', admin, async (req, res) => {
 app.get('/admin', async (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin.html')));
 
 /* ---------- static site ---------- */
+app.use('/fonts', express.static(path.join(__dirname, 'public', 'fonts'), { maxAge: '365d', immutable: true }));
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d', setHeaders: (r, p) => { if (/\.(html|webmanifest)$/.test(p) || p.endsWith('sw.js')) r.set('Cache-Control', 'no-cache'); } }));
 app.get('/favicon.ico', async (req, res) => res.redirect(301, '/img/favicon-48.png'));
 app.get('*', async (req, res) => /\.[a-z0-9]+$/i.test(req.path) ? res.status(404).end() : res.sendFile(path.join(__dirname, 'public', 'index.html')));

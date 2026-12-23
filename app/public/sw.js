@@ -1,7 +1,7 @@
 // ISRĀR app service worker.
 // Pages: always from the network (fresh prices, orders, account), the saved copy only when offline.
 // Images: from the cache for speed. /api and /admin: never cached.
-const V = 'israr-v1';
+const V = 'israr-v2';
 const STATIC = ['/', '/manifest.webmanifest', '/img/icon-192.png', '/img/logo-k.svg', '/img/cap-original.webp'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(STATIC)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match('/')));
     return;
   }
-  if (same && /\.(png|jpe?g|webp|svg|ico)$/.test(u.pathname)) {
+  if (same && /\.(png|jpe?g|webp|svg|ico|woff2)$/.test(u.pathname)) {
     e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => {
       if (res.status === 200) { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); }
       return res;
